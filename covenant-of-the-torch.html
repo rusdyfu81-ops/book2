@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#07060a">
+<title>Perjanjian Obor — 692 Tahun Kesetiaan Allah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#07060a;
+  --deep:#100e14;
+  --ember:#c4622d;
+  --flame:#e8843a;
+  --gold:#c9a84c;
+  --gold-lt:#e8c97a;
+  --parch:#d4c9b0;
+  --ash:#8a7e6e;
+  --fog:#3a3540;
+  /* parchment palette */
+  --pc-light:#e4d8b8;
+  --pc-mid:#cfc09a;
+  --pc-dark:#b8a478;
+  --pc-edge:#8a7048;
+  --pc-ink:#3a2a08;
+  --pc-red:#6b1a1a;
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--parch);font-family:'EB Garamond',serif;overflow-x:hidden}
+
+/* ════════════════════════════════════
+   HERO
+════════════════════════════════════ */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:60px 24px 110px;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse 100% 55% at 50% 100%, rgba(196,98,45,.22) 0%, transparent 65%);
+}
+/* starfield */
+.hero::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 7% 17%,rgba(255,255,255,.22) 0%,transparent 100%),
+    radial-gradient(1px 1px at 93% 11%,rgba(255,255,255,.16) 0%,transparent 100%),
+    radial-gradient(1px 1px at 44% 7%,rgba(255,255,255,.13) 0%,transparent 100%),
+    radial-gradient(2px 2px at 21% 44%,rgba(255,255,255,.1) 0%,transparent 100%),
+    radial-gradient(1px 1px at 79% 37%,rgba(255,255,255,.12) 0%,transparent 100%),
+    radial-gradient(1px 1px at 56% 71%,rgba(255,255,255,.08) 0%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 34% 86%,rgba(255,255,255,.1) 0%,transparent 100%),
+    radial-gradient(1px 1px at 87% 64%,rgba(255,255,255,.07) 0%,transparent 100%),
+    radial-gradient(1px 1px at 14% 64%,rgba(255,255,255,.09) 0%,transparent 100%),
+    radial-gradient(1px 1px at 66% 27%,rgba(255,255,255,.11) 0%,transparent 100%),
+    radial-gradient(1px 1px at 31% 54%,rgba(255,255,255,.06) 0%,transparent 100%),
+    radial-gradient(1px 1px at 73% 83%,rgba(255,255,255,.08) 0%,transparent 100%),
+    radial-gradient(1px 1px at 51% 42%,rgba(255,255,255,.07) 0%,transparent 100%),
+    radial-gradient(1px 1px at 18% 28%,rgba(255,255,255,.09) 0%,transparent 100%);
+}
+.h-torch{
+  font-size:54px;margin-bottom:36px;position:relative;z-index:1;
+  filter:drop-shadow(0 0 28px rgba(232,132,58,.85)) drop-shadow(0 0 56px rgba(196,98,45,.5));
+  opacity:0;animation:fup 1s ease forwards .2s,tfl 3.2s ease-in-out 1.2s infinite;
+}
+@keyframes tfl{
+  0%,100%{transform:translateY(0) rotate(-3deg);filter:drop-shadow(0 0 28px rgba(232,132,58,.85))}
+  50%{transform:translateY(-14px) rotate(3deg);filter:drop-shadow(0 0 42px rgba(232,132,58,1)) drop-shadow(0 0 70px rgba(196,98,45,.7))}
+}
+.h-ey{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.4em;color:var(--ember);text-transform:uppercase;margin-bottom:18px;position:relative;z-index:1;opacity:0;animation:fup 1s ease forwards .4s}
+.h-title{font-family:'Cormorant Garamond',serif;font-size:clamp(46px,9vw,108px);font-weight:300;line-height:1;color:var(--parch);position:relative;z-index:1;opacity:0;animation:fup 1.2s ease forwards .6s}
+.h-title em{font-style:italic;color:var(--gold-lt);display:block}
+.h-num{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(80px,18vw,180px);font-weight:300;line-height:.85;
+  color:transparent;-webkit-text-stroke:1px rgba(201,168,76,.22);letter-spacing:-.03em;
+  margin:8px 0 16px;position:relative;z-index:1;opacity:0;animation:fup 1.2s ease forwards .8s;
+}
+.h-sub{font-size:clamp(16px,2.5vw,20px);font-style:italic;color:var(--ash);max-width:500px;line-height:1.8;position:relative;z-index:1;opacity:0;animation:fup 1s ease forwards 1s}
+.h-box{
+  margin-top:30px;padding:17px 26px;border:1px solid rgba(196,98,45,.35);background:rgba(196,98,45,.07);
+  max-width:490px;font-size:17px;line-height:1.8;color:var(--parch);position:relative;z-index:1;
+  opacity:0;animation:fup 1s ease forwards 1.2s;
+}
+.h-box strong{color:var(--gold-lt);font-weight:500}
+.h-verse{font-style:italic;line-height:2;font-size:16px;color:var(--parch)}
+.h-verse-ref{margin-top:14px;font-family:'Cinzel',serif;font-size:9px;letter-spacing:.25em;color:var(--gold);text-transform:uppercase}
+.h-cue{
+  position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2;
+  opacity:0;animation:fup 1s ease forwards 1.9s;
+}
+.h-cue span{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.25em;color:var(--fog);text-transform:uppercase}
+.h-cue-line{width:1px;height:50px;position:relative;overflow:hidden}
+.h-cue-line::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,var(--ember),transparent);animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{0%{transform:translateY(-100%);opacity:1}80%{transform:translateY(100%);opacity:1}100%{transform:translateY(100%);opacity:0}}
+@keyframes fup{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* ════════════════════════════════════
+   PARCHMENT SECTION
+════════════════════════════════════ */
+.parch-sect{
+  padding:70px 0 90px;
+  background:linear-gradient(180deg, var(--black) 0%, #0c0a10 100%);
+}
+.parch-sect-hd{text-align:center;padding:0 24px 52px}
+.sect-ey{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.35em;color:var(--ember);text-transform:uppercase;margin-bottom:14px;display:block}
+.parch-sect-hd h2{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,4vw,46px);font-weight:300;color:var(--parch);margin-bottom:10px}
+.parch-sect-hd p{font-size:17px;font-style:italic;color:var(--ash);max-width:480px;margin:0 auto}
+
+/* ── THE SCROLL OBJECT ── */
+.scroll-stage{
+  max-width:1080px;margin:0 auto;padding:0 24px;
+  perspective:1200px;
+}
+
+.scroll-obj{
+  position:relative;
+  /* 3D subtle tilt for depth */
+  transform:rotateX(3deg);
+  transform-style:preserve-3d;
+  filter:drop-shadow(0 32px 64px rgba(0,0,0,.75)) drop-shadow(0 8px 20px rgba(0,0,0,.5));
+}
+
+/* ── WOODEN ROLLERS ── */
+.roller{
+  position:relative;height:40px;z-index:20;
+  background:linear-gradient(180deg,
+    #4a3218 0%,
+    #7a5830 10%,
+    #b08040 28%,
+    #d4a85a 42%,
+    #e8bc6a 50%,
+    #d4a85a 58%,
+    #b08040 72%,
+    #7a5830 90%,
+    #4a3218 100%
+  );
+  box-shadow:
+    0 4px 16px rgba(0,0,0,.6),
+    0 2px 6px rgba(0,0,0,.4),
+    inset 0 1px 0 rgba(255,255,255,.15),
+    inset 0 -1px 0 rgba(0,0,0,.3);
+  border-radius:4px;
+}
+@media(max-width:480px){
+  .roller{height:28px}
+  .roller-knob{width:14px;height:14px}
+  .roller-knob.l{left:8px}.roller-knob.r{right:8px}
+  .roller-knob2{width:10px;height:10px}
+  .roller-knob2.l{left:26px}.roller-knob2.r{right:26px}
+}
+/* wood grain lines */
+.roller::after{
+  content:'';position:absolute;inset:0;border-radius:4px;
+  background:repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 18px,
+    rgba(0,0,0,.06) 18px,
+    rgba(0,0,0,.06) 19px
+  );
+}
+/* end caps */
+.roller::before{
+  content:'';position:absolute;top:50%;transform:translateY(-50%);
+  left:0;right:0;height:6px;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),transparent,rgba(0,0,0,.15));
+}
+.roller-knob{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:20px;height:20px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #e8c068, #6a4018);
+  box-shadow:0 2px 6px rgba(0,0,0,.5);
+}
+.roller-knob.l{left:14px}
+.roller-knob.r{right:14px}
+.roller-knob2{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:14px;height:14px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #c8a040, #5a3010);
+  box-shadow:0 1px 4px rgba(0,0,0,.4);
+}
+.roller-knob2.l{left:38px}
+.roller-knob2.r{right:38px}
+
+/* ── PARCHMENT PAPER ── */
+.parch-paper{
+  position:relative;
+  /* THE PARCHMENT — layered to look real */
+  background:
+    /* fine horizontal grain (printed paper lines effect) */
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 18px,
+      rgba(100,75,30,.045) 18px,
+      rgba(100,75,30,.045) 19px
+    ),
+    /* subtle vertical fiber */
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 3px,
+      rgba(100,75,30,.018) 3px,
+      rgba(100,75,30,.018) 4px
+    ),
+    /* aged color variation */
+    radial-gradient(ellipse 30% 60% at 8% 50%, rgba(180,140,80,.14) 0%, transparent 100%),
+    radial-gradient(ellipse 25% 50% at 92% 30%, rgba(160,120,60,.1) 0%, transparent 100%),
+    radial-gradient(ellipse 40% 40% at 50% 80%, rgba(140,100,50,.08) 0%, transparent 100%),
+    /* base parchment */
+    linear-gradient(180deg,
+      #ddd0b0 0%,
+      #d4c8a4 8%,
+      #cbc09c 22%,
+      #c6b896 45%,
+      #c4b694 55%,
+      #c8bc9a 72%,
+      #d0c6a2 88%,
+      #d8ceac 100%
+    );
+  /* inner shadow for curl illusion */
+  box-shadow:
+    inset 0 0 40px rgba(80,55,20,.18),
+    inset 10px 0 30px rgba(80,55,20,.14),
+    inset -10px 0 30px rgba(80,55,20,.14);
+  padding:48px 44px 42px;
+}
+
+/* aged stains */
+.parch-paper::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 70px 45px at 9% 35%, rgba(110,80,30,.1) 0%, transparent 100%),
+    radial-gradient(ellipse 100px 55px at 82% 65%, rgba(90,65,22,.08) 0%, transparent 100%),
+    radial-gradient(ellipse 50px 80px at 47% 18%, rgba(80,58,18,.07) 0%, transparent 100%),
+    radial-gradient(ellipse 120px 30px at 90% 82%, rgba(100,72,25,.09) 0%, transparent 100%),
+    radial-gradient(ellipse 60px 60px at 22% 78%, rgba(95,68,22,.08) 0%, transparent 100%),
+    radial-gradient(ellipse 40px 40px at 60% 42%, rgba(85,62,20,.05) 0%, transparent 100%);
+}
+/* edge darkening (curl effect) */
+.parch-paper::after{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:
+    linear-gradient(to right, rgba(70,48,16,.18) 0%, transparent 6%, transparent 94%, rgba(70,48,16,.18) 100%),
+    linear-gradient(to bottom, rgba(60,40,12,.08) 0%, transparent 4%, transparent 96%, rgba(60,40,12,.08) 100%);
+}
+
+.parch-content{position:relative;z-index:2}
+
+/* ── LEGEND on parchment ── */
+.p-legend{
+  display:flex;gap:24px;justify-content:center;margin-bottom:28px;flex-wrap:wrap;
+  font-family:'Cinzel',serif;font-size:9px;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(50,35,8,.65);
+}
+.p-leg{display:flex;align-items:center;gap:8px}
+.p-leg-ln{width:30px;height:0;flex-shrink:0}
+.p-leg-ln.d{border-top:2.5px solid #8b6010}
+.p-leg-ln.h{border-top:2px dashed #8b1a1a}
+.p-leg-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.p-leg-dot.d{background:#8b6010}
+.p-leg-dot.h{background:#8b1a1a}
+.p-leg-dot.m{background:#2d5a2d}
+
+/* ── CANVAS ── */
+#tc{display:block;width:100%}
+
+.canvas-note{
+  max-width:900px;margin:0 auto 16px;padding:10px 18px;
+  background:rgba(201,168,76,.04);border:1px solid rgba(201,168,76,.12);
+  font-size:13px;line-height:1.7;color:var(--ash);text-align:center;
+}
+.canvas-note span{color:var(--gold);margin-right:6px}
+.canvas-note em{color:var(--parch)}
+
+/* ── Year strip ── */
+.year-strip{
+  display:flex;justify-content:space-between;
+  padding:6px 2px 0;
+  font-family:'Cinzel',serif;font-size:9px;letter-spacing:.1em;
+  color:rgba(50,35,8,.5);
+}
+
+/* ── Replay ── */
+.replay-btn{
+  display:block;margin:22px auto 0;
+  font-family:'Cinzel',serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--parch);background:none;border:1px solid var(--fog);padding:14px 28px;
+  cursor:pointer;transition:all .25s;
+  touch-action:manipulation;min-height:44px;
+}
+.replay-btn:hover{border-color:var(--ember);color:var(--gold-lt)}
+
+/* ════════════════════════════════════
+   MOBILE TOUCH HINT (canvas)
+════════════════════════════════════ */
+.canvas-touch-hint{
+  display:none;
+  text-align:center;margin-top:10px;
+  font-family:'Cinzel',serif;font-size:9px;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--fog);
+}
+@media(max-width:700px){
+  .canvas-touch-hint{display:block}
+}
+
+/* ════════════════════════════════════
+   COMPREHENSIVE MOBILE FIXES
+════════════════════════════════════ */
+
+/* Hero: huge 692 number — scale down on mobile */
+@media(max-width:480px){
+  .h-num{font-size:clamp(64px,22vw,120px) !important}
+  .h-torch{font-size:40px}
+  .h-box{padding:14px 18px;font-size:15px}
+  .hero{padding:48px 20px 90px}
+}
+
+/* Parchment: reduce inner padding on small screens */
+@media(max-width:600px){
+  .parch-paper{padding:28px 20px 26px !important}
+  .scroll-stage{padding:0 12px}
+  .parch-sect-hd{padding:0 16px 36px}
+}
+
+/* Legend: wrap tighter on mobile */
+@media(max-width:480px){
+  .p-legend{gap:10px 14px;font-size:8.5px}
+  .p-leg-ln{width:22px}
+}
+
+/* Year strip: prevent overlap */
+@media(max-width:400px){
+  .year-strip{font-size:7.5px;letter-spacing:0}
+}
+
+/* Landmark cards: reduce padding on mobile */
+@media(max-width:480px){
+  .lmc{padding:28px 20px}
+  .lmc-n{font-size:52px}
+  .lmc-name{font-size:clamp(20px,5.5vw,34px)}
+  .lmc-dates span:last-child{font-size:16px}
+  .lmc-dh{flex-direction:column;gap:3px}
+  .lmc-dh span:last-child{font-size:9px;color:var(--ember)}
+  .lms{padding:52px 16px 40px}
+}
+
+/* Clause cards: single column on very small screens */
+@media(max-width:400px){
+  .clauses-grid{grid-template-columns:1fr !important}
+}
+@media(max-width:560px){
+  .clause-card{padding:22px 16px}
+  .cc-num{font-size:40px}
+}
+
+/* Ritual section: fix visual overflow */
+@media(max-width:760px){
+  .torch-scene{width:140px}
+  .ts-gap{width:120px}
+  .cot-ritual{padding:0 16px}
+}
+@media(max-width:480px){
+  .ritual-step{padding:18px 0}
+  .ritual-step h3{font-size:19px}
+}
+
+/* Calc flow: arrows on mobile */
+@media(max-width:800px){
+  .calc-arrow{font-size:18px;padding:4px 0}
+  .calc-step{padding:18px 14px}
+  .cot-692{padding:0 16px 16px}
+  .cot-clauses{padding:0 16px}
+}
+
+/* KA chain: better wrap on mobile */
+@media(max-width:540px){
+  .ka-chain{gap:4px 3px;padding:0 12px}
+  .ka-chain-item{font-size:8px;padding:6px 10px}
+  .ka-chain-arrow{font-size:12px}
+  .ka-grid{padding:0 12px}
+  .ka-card{padding:28px 20px}
+}
+
+/* Closing section */
+@media(max-width:480px){
+  .closing{padding:52px 20px 72px}
+  .cverse{padding:18px 18px;font-size:17px}
+  .ccta{gap:10px}
+  .btn-gd,.btn-gh{padding:14px 20px;font-size:9.5px;width:100%;text-align:center;box-sizing:border-box}
+}
+
+/* Footer book CTA */
+@media(max-width:480px){
+  .closing > div:last-child{padding:20px 18px !important;max-width:100% !important}
+}
+
+/* Tip/tooltip: hide on touch (tap handled separately) */
+@media(hover:none){
+  .tip{display:none}
+}
+
+/* ════════════════════════════════════
+   LANDMARK CARDS
+════════════════════════════════════ */
+.lms{padding:80px 24px 60px;max-width:1020px;margin:0 auto}
+.lms-hd{text-align:center;margin-bottom:52px}
+.lms-hd h2{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,4vw,48px);font-weight:300;color:var(--parch);margin-bottom:10px}
+.lms-hd p{font-size:17px;font-style:italic;color:var(--ash);max-width:500px;margin:0 auto}
+.lms-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--fog)}
+@media(max-width:680px){.lms-grid{grid-template-columns:1fr}}
+.lmc{background:#0f0d12;padding:40px 32px;position:relative;overflow:hidden;transition:background .4s}
+.lmc:hover{background:#16131c}
+.lmc-glow{position:absolute;top:-70px;right:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(196,98,45,.1) 0%,transparent 70%);opacity:0;transition:opacity .5s;pointer-events:none}
+.lmc:hover .lmc-glow{opacity:1}
+.lmc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:transparent;transition:background .4s}
+.lmc:hover::before{background:linear-gradient(to right,var(--ember),transparent)}
+.lmc-n{font-family:'Cormorant Garamond',serif;font-size:72px;font-weight:300;color:rgba(196,98,45,.1);line-height:.85;margin-bottom:14px;transition:color .4s;position:relative;z-index:1}
+.lmc:hover .lmc-n{color:rgba(196,98,45,.18)}
+.lmc-meta{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px;position:relative;z-index:1}
+.lmc-name{font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3vw,34px);font-weight:400;color:var(--parch)}
+.lmc-dates{text-align:right}
+.lmc-dates span:first-child{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.1em;color:var(--ember);display:block}
+.lmc-dates span:last-child{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;color:var(--fog)}
+.lmc-role{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.2em;color:var(--ember);text-transform:uppercase;margin-bottom:22px;display:block;position:relative;z-index:1}
+.lmc-div{height:1px;background:rgba(255,255,255,.05);margin-bottom:20px}
+.lmc-row{margin-bottom:16px;position:relative;z-index:1}
+.lmc-rh{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.lmc-rh::before{content:'';width:18px;height:1px;flex-shrink:0}
+.lmc-rh.dv{color:var(--gold)}
+.lmc-rh.dv::before{background:var(--gold)}
+.lmc-rh.hm{color:rgba(139,58,58,.85)}
+.lmc-rh.hm::before{background:rgba(139,58,58,.7)}
+.lmc-rb{font-size:14.5px;line-height:1.75;color:var(--ash);padding-left:26px}
+.lmc-sec{margin-top:18px;padding:15px 18px;background:rgba(58,140,110,.07);border-left:2px solid rgba(90,172,142,.4);position:relative;z-index:1}
+.lmc-sh{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#5aac8e;margin-bottom:7px;display:block}
+.lmc-sb{font-size:14.5px;font-style:italic;line-height:1.75;color:var(--parch)}
+.lmc-sb strong{color:#5aac8e;font-style:normal;font-weight:500}
+.lmc-del{margin-top:18px;position:relative;z-index:1}
+.lmc-dh{display:flex;justify-content:space-between;font-family:'Cinzel',serif;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--fog);margin-bottom:7px}
+.lmc-dh span:last-child{color:rgba(139,58,58,.7)}
+.lmc-dt{height:2px;background:rgba(255,255,255,.05)}
+.lmc-db{height:100%;background:linear-gradient(to right,rgba(139,58,58,.8),rgba(139,58,58,.2));width:0%;transition:width 1.4s cubic-bezier(.16,1,.3,1)}
+
+/* ════════════════════════════════════
+   KERAJAAN ALLAH SECTION
+════════════════════════════════════ */
+.ka-sect{
+  padding:80px 0 70px;
+  background:linear-gradient(180deg,#0c0a10 0%,#100e16 50%,#0c0a10 100%);
+  border-top:1px solid rgba(201,168,76,.12);
+}
+.ka-inner{max-width:680px;margin:0 auto;padding:0 24px 52px;text-align:center}
+.ka-h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,4.5vw,52px);font-weight:300;
+  color:var(--parch);line-height:1.08;margin-bottom:16px;
+}
+.ka-h2 em{font-style:italic;color:var(--gold-lt);display:block}
+.ka-intro{
+  font-size:17px;font-style:italic;color:var(--ash);
+  line-height:1.9;max-width:600px;margin:0 auto 48px;
+}
+
+/* Arrow chain */
+.ka-chain{
+  display:flex;align-items:center;justify-content:center;
+  flex-wrap:wrap;gap:6px 4px;
+  margin:0 auto 56px;max-width:760px;padding:0 24px;
+}
+.ka-chain-item{
+  font-family:'Cinzel',serif;font-size:9px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--parch);
+  background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.2);
+  padding:7px 14px;white-space:nowrap;
+}
+.ka-chain-arrow{
+  font-size:14px;color:rgba(201,168,76,.4);flex-shrink:0;
+}
+
+/* 4-card grid */
+.ka-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:2px;
+  max-width:1020px;margin:0 auto;padding:0 24px;
+}
+@media(max-width:640px){.ka-grid{grid-template-columns:1fr}}
+
+.ka-card{
+  background:#0f0d12;padding:36px 28px;
+  position:relative;overflow:hidden;
+  border-top:2px solid transparent;
+  transition:background .35s,border-color .35s;
+}
+.ka-card:hover{background:#16131c;border-color:var(--gold)}
+.ka-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:transparent;transition:background .35s;
+}
+.ka-card:hover::before{background:linear-gradient(to right,var(--gold),transparent)}
+.ka-glow{
+  position:absolute;top:-70px;right:-70px;width:220px;height:220px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(201,168,76,.09) 0%,transparent 70%);
+  opacity:0;transition:opacity .5s;pointer-events:none;
+}
+.ka-card:hover .ka-glow{opacity:1}
+
+.ka-num{
+  font-family:'Cormorant Garamond',serif;font-size:64px;font-weight:300;
+  color:rgba(201,168,76,.1);line-height:.85;margin-bottom:14px;
+  transition:color .35s;position:relative;z-index:1;
+}
+.ka-card:hover .ka-num{color:rgba(201,168,76,.2)}
+
+.ka-tag{
+  font-family:'Cinzel',serif;font-size:9px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:14px;display:block;position:relative;z-index:1;
+}
+.ka-card h4{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2.5vw,28px);
+  font-weight:400;color:var(--parch);margin-bottom:14px;
+  line-height:1.2;position:relative;z-index:1;
+}
+.ka-card p{
+  font-size:15px;line-height:1.85;color:var(--ash);
+  position:relative;z-index:1;
+}
+.ka-card p strong{color:var(--parch);font-weight:500}
+.ka-card p em{color:var(--gold-lt);font-style:italic}
+
+.ka-ref{
+  margin-top:16px;font-family:'Cinzel',serif;font-size:9px;
+  letter-spacing:.15em;color:rgba(201,168,76,.5);
+  text-transform:uppercase;display:block;position:relative;z-index:1;
+}
+
+/* Closing statement bar */
+.ka-footer{
+  max-width:760px;margin:2px auto 0;padding:0 24px;
+}
+.ka-footer-bar{
+  background:rgba(201,168,76,.04);
+  border:1px solid rgba(201,168,76,.2);
+  border-left:3px solid var(--gold);
+  padding:24px 28px;
+}
+.ka-footer-bar p{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(17px,2.2vw,22px);font-style:italic;
+  color:var(--parch);line-height:1.75;margin-bottom:12px;
+}
+.ka-footer-bar cite{
+  font-style:normal;font-family:'Cinzel',serif;
+  font-size:9px;letter-spacing:.18em;color:var(--gold);
+  text-transform:uppercase;display:block;
+}
+
+/* ════════════════════════════════════
+   CLOSING
+════════════════════════════════════ */
+.closing{border-top:1px solid var(--fog);padding:80px 24px 100px;max-width:680px;margin:0 auto;text-align:center}
+.closing h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,52px);font-weight:300;color:var(--parch);line-height:1.1;margin-bottom:28px}
+.closing h2 em{font-style:italic;color:var(--gold-lt)}
+.cverse{font-size:19px;font-style:italic;color:var(--parch);line-height:1.8;padding:22px 28px;border:1px solid rgba(201,168,76,.2);background:rgba(201,168,76,.04);border-left:3px solid var(--gold);text-align:left;margin-bottom:28px}
+.cverse cite{display:block;font-style:normal;font-family:'Cinzel',serif;font-size:9px;letter-spacing:.15em;color:var(--gold);margin-top:12px;text-transform:uppercase}
+.closing p{font-size:17px;color:var(--ash);line-height:1.9;margin-bottom:14px}
+.ccta{margin-top:40px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-gd{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--black);background:var(--gold);border:none;padding:13px 26px;cursor:pointer;text-decoration:none;transition:all .25s;display:inline-block}
+.btn-gd:hover{background:var(--gold-lt)}
+.btn-gh{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ash);background:none;border:1px solid var(--fog);padding:13px 26px;cursor:pointer;text-decoration:none;transition:all .25s;display:inline-block}
+.btn-gh:hover{color:var(--parch);border-color:var(--ember)}
+
+/* ════════════════════════════════════
+   COVENANT OF THE TORCH SECTION
+════════════════════════════════════ */
+.cot-sect{
+  padding:80px 0 60px;
+  background:linear-gradient(180deg,#07060a 0%,#0e0c13 40%,#100e16 100%);
+  border-top:1px solid rgba(196,98,45,.12);
+}
+.cot-inner{text-align:center;padding:0 24px 52px;max-width:700px;margin:0 auto}
+.cot-h2{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,5vw,58px);font-weight:300;color:var(--parch);line-height:1.05;margin-bottom:18px}
+.cot-h2 em{color:var(--gold-lt);font-style:italic;display:block}
+.cot-intro{font-size:17px;font-style:italic;color:var(--ash);line-height:1.9;max-width:580px;margin:0 auto}
+
+/* ── Ritual 3-column ── */
+.cot-ritual{
+  display:grid;grid-template-columns:1fr auto 1fr;gap:0 32px;
+  max-width:1060px;margin:0 auto 60px;padding:0 24px;
+  align-items:start;
+}
+@media(max-width:760px){
+  .cot-ritual{grid-template-columns:1fr;gap:32px}
+  .ritual-center{order:-1}
+}
+.ritual-col{display:flex;flex-direction:column;gap:28px}
+.ritual-step{padding:24px 0;border-top:1px solid rgba(255,255,255,.05)}
+.ritual-step:first-child{border-top:none;padding-top:0}
+.rstep-num{
+  font-family:'Cinzel',serif;font-size:10px;letter-spacing:.3em;
+  color:var(--ember);margin-bottom:10px;display:block
+}
+.ritual-step h3{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--parch);margin-bottom:10px}
+.ritual-step p{font-size:15px;line-height:1.8;color:var(--ash)}
+.ritual-step p strong{color:var(--gold-lt);font-weight:500}
+.ritual-step p em{color:var(--parch);font-style:italic}
+
+/* ── Torch Scene ── */
+.ritual-center{display:flex;justify-content:center;align-items:flex-start;padding-top:8px}
+.torch-scene{
+  position:relative;width:160px;
+  display:flex;flex-direction:column;align-items:center;gap:0;
+}
+.ts-smoke{
+  position:absolute;width:2px;border-radius:99px;
+  background:linear-gradient(to top, rgba(180,130,60,.6), transparent);
+  animation:smokeRise 2.4s ease-in-out infinite;
+  top:0;
+}
+.ts-s1{height:40px;left:66px;animation-delay:0s}
+.ts-s2{height:28px;left:74px;animation-delay:.7s;opacity:.6}
+.ts-s3{height:36px;left:58px;animation-delay:1.3s;opacity:.4}
+@keyframes smokeRise{
+  0%{transform:translateY(0);opacity:.7}
+  100%{transform:translateY(-28px);opacity:0}
+}
+.ts-furnace{
+  position:relative;margin-bottom:16px;text-align:center;
+  font-size:36px;
+  filter:drop-shadow(0 0 18px rgba(232,132,58,.8)) drop-shadow(0 0 36px rgba(196,98,45,.4));
+  animation:furnacePulse 2s ease-in-out infinite;
+}
+@keyframes furnacePulse{
+  0%,100%{filter:drop-shadow(0 0 18px rgba(232,132,58,.8))}
+  50%{filter:drop-shadow(0 0 32px rgba(232,132,58,1)) drop-shadow(0 0 56px rgba(196,98,45,.7))}
+}
+.ts-gap{
+  display:flex;align-items:center;gap:0;margin-bottom:16px;
+  width:140px;
+}
+.ts-animal{
+  flex:1;height:32px;
+  background:linear-gradient(135deg, rgba(80,55,20,.5), rgba(60,40,14,.3));
+  border:1px solid rgba(139,96,16,.3);
+  border-radius:3px;
+  position:relative;
+}
+.ts-animal::after{
+  content:'';position:absolute;inset:4px;
+  background:repeating-linear-gradient(45deg,transparent,transparent 4px,rgba(100,70,20,.15) 4px,rgba(100,70,20,.15) 5px);
+}
+.ts-path{
+  width:32px;height:4px;flex-shrink:0;
+  background:linear-gradient(to right,rgba(232,132,58,.3),rgba(232,132,58,.8),rgba(232,132,58,.3));
+  box-shadow:0 0 8px rgba(232,132,58,.5);
+}
+.ts-torch{
+  font-size:28px;
+  filter:drop-shadow(0 0 12px rgba(232,132,58,.9));
+  animation:torchWalk 3.2s ease-in-out infinite;
+}
+@keyframes torchWalk{
+  0%,100%{transform:translateX(-18px) rotate(-5deg)}
+  50%{transform:translateX(18px) rotate(5deg)}
+}
+.ts-caption{
+  font-family:'Cinzel',serif;font-size:9px;letter-spacing:.15em;
+  color:var(--ember);text-transform:uppercase;text-align:center;
+  margin-top:14px;line-height:1.7;
+}
+
+/* ── 5 Clauses ── */
+.cot-clauses{max-width:1060px;margin:0 auto 56px;padding:0 24px}
+.clauses-hd{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3vw,34px);font-weight:300;color:var(--parch);margin-bottom:28px;text-align:center}
+.clauses-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+@media(max-width:900px){.clauses-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.clauses-grid{grid-template-columns:1fr 1fr}}
+.clause-card{
+  background:#0f0d12;padding:28px 20px;position:relative;
+  border-top:2px solid transparent;
+  transition:background .3s, border-color .3s;
+}
+.clause-card:hover{background:#16131c;border-color:var(--ember)}
+.cc-num{
+  font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;
+  color:rgba(196,98,45,.1);line-height:.85;margin-bottom:12px;
+  transition:color .3s;
+}
+.clause-card:hover .cc-num{color:rgba(196,98,45,.2)}
+.clause-card h4{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400;color:var(--parch);margin-bottom:10px}
+.clause-card p{font-size:13.5px;line-height:1.75;color:var(--ash)}
+.clause-card p em{color:var(--parch)}
+.cc-ref{
+  margin-top:14px;font-family:'Cinzel',serif;font-size:9px;letter-spacing:.15em;
+  color:var(--ember);text-transform:uppercase;
+}
+
+/* ── 692 Calculator ── */
+.cot-692{max-width:1060px;margin:0 auto;padding:0 24px 20px}
+.calc-flow{
+  display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;
+  gap:0 12px;align-items:center;margin:28px 0 24px;
+}
+@media(max-width:800px){
+  .calc-flow{grid-template-columns:1fr;gap:0}
+  .calc-arrow{transform:rotate(90deg);text-align:center;padding:8px 0}
+}
+.calc-step{
+  background:#0f0d12;border:1px solid rgba(255,255,255,.05);
+  padding:22px 18px;text-align:center;transition:background .3s;
+}
+.calc-step:hover{background:#16131c}
+.cs-mid{border-color:rgba(196,98,45,.15)}
+.cs-end{border-color:rgba(201,168,76,.3);background:rgba(201,168,76,.03)}
+.cs-year{
+  font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;
+  color:var(--gold-lt);margin-bottom:6px;
+}
+.cs-title{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.18em;color:var(--ember);text-transform:uppercase;margin-bottom:10px}
+.cs-desc{font-size:13px;line-height:1.7;color:var(--ash)}
+.cs-desc em{color:var(--parch)}
+.calc-arrow{font-size:20px;color:rgba(196,98,45,.4);text-align:center;flex-shrink:0}
+.calc-note{
+  display:flex;gap:14px;align-items:flex-start;
+  background:rgba(201,168,76,.04);border:1px solid rgba(201,168,76,.15);
+  border-left:3px solid rgba(201,168,76,.4);
+  padding:16px 20px;margin-top:8px;
+}
+.cn-icon{font-size:18px;color:var(--gold);flex-shrink:0;margin-top:1px}
+.calc-note p{font-size:14px;line-height:1.8;color:var(--ash)}
+.calc-note p strong{color:var(--gold-lt);font-weight:500}
+.calc-note p em{color:var(--parch)}
+
+/* fade-in */
+.fi{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.fi.in{opacity:1;transform:none}
+
+/* tooltip */
+.tip{position:fixed;background:#1a1620;border:1px solid rgba(196,98,45,.45);padding:13px 17px;pointer-events:none;z-index:9999;max-width:270px;opacity:0;transition:opacity .15s;box-shadow:0 10px 28px rgba(0,0,0,.55)}
+.tip.show{opacity:1}
+.tip-t{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.15em;color:var(--ember);text-transform:uppercase;margin-bottom:5px;display:block}
+.tip-y{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--gold-lt);display:block;margin-bottom:5px}
+.tip-b{font-size:14px;line-height:1.7;color:var(--ash)}
+.tip-k{margin-top:8px;font-family:'Cinzel',serif;font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;display:inline-block}
+.tip-k.dv{color:#9a7a10;border:1px solid rgba(154,122,16,.4);background:rgba(154,122,16,.08)}
+.tip-k.hm{color:#8b2020;border:1px solid rgba(139,32,32,.4);background:rgba(139,32,32,.08)}
+.tip-k.ms{color:#2d6b2d;border:1px solid rgba(45,107,45,.4);background:rgba(45,107,45,.08)}
+
+/* ── Mobile bottom-sheet tooltip ── */
+.mobile-tip{
+  display:none;
+  position:fixed;bottom:0;left:0;right:0;
+  background:#1a1620;border-top:1px solid rgba(196,98,45,.45);
+  padding:20px 22px 32px;z-index:9999;
+  transform:translateY(100%);transition:transform .28s cubic-bezier(.16,1,.3,1);
+  box-shadow:0 -8px 32px rgba(0,0,0,.6);
+}
+.mobile-tip.show{transform:translateY(0)}
+.mtip-close{
+  position:absolute;top:14px;right:18px;
+  background:none;border:none;color:var(--fog);font-size:16px;
+  cursor:pointer;padding:6px;touch-action:manipulation;line-height:1;
+}
+@media(max-width:700px){
+  .mobile-tip{display:block}
+}
+/* ─── GLOBAL MOBILE: font size & touch targets ─── */
+@media(max-width:600px){
+  /* Cinzel 9px terlalu kecil di mobile — naik ke 10px */
+  .sect-ey,.lmc-rh,.lmc-role,.lmc-dh,.ka-tag,.ka-ref,
+  .tip-t,.tip-k,.rstep-num,.ts-caption,
+  .cc-ref,.cs-title,.h-ey,.h-verse-ref,
+  .ka-footer-bar cite,.cverse cite{
+    font-size:10px !important;
+    letter-spacing:.12em !important;
+  }
+  /* Minimum touch target 44px */
+  .replay-btn,.btn-gd,.btn-gh{min-height:44px}
+  /* Prevent horizontal overflow dari parchment roller */
+  .scroll-obj{max-width:100%;overflow:hidden}
+}
+@media(max-width:380px){
+  .h-box{margin-top:20px;padding:12px 16px}
+  .h-num{margin:4px 0 10px}
+  .h-sub{font-size:15px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="h-torch">🔥</div>
+  <p class="h-ey">Abraham Park · The Covenant of the Torch</p>
+  <h1 class="h-title">Perjanjian Obor<em>&amp; Kesetiaan Allah</em></h1>
+  <div class="h-num">692</div>
+  <p class="h-sub">tahun berlalu sejak janji itu diratifikasi hingga penggenapannya — bukti bahwa Allah tidak pernah berubah, meski manusia berulang kali menyimpang.</p>
+  <div class="h-box">
+    <div class="h-verse">
+      "Ia ingat untuk selama-lamanya akan perjanjian-Nya,<br>
+      firman yang diperintahkan-Nya kepada seribu angkatan,<br>
+      yang diikat-Nya dengan Abraham,<br>
+      dan akan sumpah-Nya kepada Ishak;<br>
+      diadakan-Nya hal itu menjadi ketetapan bagi Yakub,<br>
+      menjadi perjanjian kekal bagi Israel."
+    </div>
+    <div class="h-verse-ref">Mazmur 105:8–10</div>
+  </div>
+  <div class="h-cue">
+    <span>Gulir ke bawah</span>
+    <div class="h-cue-line"></div>
+  </div>
+</section>
+
+<!-- ══ WHAT IS THE COVENANT OF THE TORCH ══ -->
+<section class="cot-sect">
+  <div class="cot-inner fi">
+    <span class="sect-ey">Kejadian 15 · Apa Itu Perjanjian Obor?</span>
+    <h2 class="cot-h2">Bukan sebuah kontrak.<br><em>Sebuah sumpah mati.</em></h2>
+    <p class="cot-intro">Perjanjian Obor adalah salah satu momen paling dramatis dalam seluruh Alkitab — dan paling sering dilewatkan begitu saja. Sebelum kita melihat 692 tahunnya, kita perlu memahami <em>apa yang terjadi pada malam itu</em> di Kejadian 15.</p>
+  </div>
+
+  <!-- The Ritual Explained -->
+  <div class="cot-ritual fi">
+    <div class="ritual-col ritual-left">
+      <div class="ritual-step">
+        <div class="rstep-num">I</div>
+        <h3>Hewan Dibelah Dua</h3>
+        <p>Allah memerintahkan Abraham membelah <strong>lima jenis persembahan</strong>: seekor lembu betina, seekor kambing betina, seekor domba jantan — masing-masing berumur tiga tahun — serta seekor burung tekukur dan seekor anak merpati (Kej 15:9). Tiga hewan pertama dibelah dua dan diletakkan berhadapan; <em>burung-burung tidak dibelah</em>. Ini adalah <em>ritual perjanjian kuno</em> yang dikenal di seluruh Timur Tengah. Para pihak yang membuat perjanjian akan berjalan melewati celah di antara potongan hewan itu, artinya: <strong>"Biarlah aku menjadi seperti hewan ini jika aku mengingkari janji."</strong></p>
+      </div>
+      <div class="ritual-step">
+        <div class="rstep-num">II</div>
+        <h3>Abraham Tertidur</h3>
+        <p>Ketika hari mulai gelap, Allah membuat Abraham <em>tertidur lelap</em> — suatu tidur yang dalam dan menakutkan (tardemah). Abraham tidak bisa berdiri. Tidak bisa berjalan. Sepenuhnya pasif. Ini bukan kecelakaan — ini adalah rancangan. Perjanjian ini tidak boleh bergantung pada kemampuan manusia untuk menjaganya.</p>
+      </div>
+    </div>
+
+    <!-- Center: Visual of the torch -->
+    <div class="ritual-center">
+      <div class="torch-scene">
+        <div class="ts-smoke ts-s1"></div>
+        <div class="ts-smoke ts-s2"></div>
+        <div class="ts-smoke ts-s3"></div>
+        <div class="ts-furnace">
+          <div class="ts-glow"></div>
+          <div class="ts-furnace-body">&#x1F525;</div>
+        </div>
+        <div class="ts-gap">
+          <div class="ts-animal ts-left"></div>
+          <div class="ts-path"></div>
+          <div class="ts-animal ts-right"></div>
+        </div>
+        <div class="ts-torch">
+          <div class="ts-flame">🔥</div>
+        </div>
+        <p class="ts-caption">Allah berjalan sendirian.<br>Abraham tidak ikut.</p>
+      </div>
+    </div>
+
+    <div class="ritual-col ritual-right">
+      <div class="ritual-step">
+        <div class="rstep-num">III</div>
+        <h3>Tungku &amp; Suluh Api</h3>
+        <p>Hanya <em>tungku berasap</em> dan <em>suluh api</em> yang berjalan melewati potongan-potongan hewan itu. Park menjelaskan keduanya berbeda makna: <strong>tungku berasap</strong> melambangkan penderitaan berat yang akan dialami Israel di Mesir — seperti "dapur peleburan besi" (Ul 4:20) yang memurnikan. <strong>Suluh api</strong> adalah kehadiran Allah sendiri yang aktif dan berjalan — simbol yang sama dengan tiang api di padang gurun (Kel 13:21). Kata Ibrani untuk suluh adalah <strong>לַפִּיד (lapid)</strong> — obor yang menyala, bukan sekadar lilin. Panas. Mengkonsumsi. Tidak bisa diabaikan.</p>
+      </div>
+      <div class="ritual-step">
+        <div class="rstep-num">IV</div>
+        <h3>Perjanjian Sepihak</h3>
+        <p>Ini adalah poin yang mengubah segalanya: <strong>hanya Allah yang berjalan</strong>. Dalam ritual normal, kedua pihak harus melewati celah. Di sini, Allah berjalan sendirian — artinya Dia memikul kewajiban <em>kedua belah pihak</em>. Jika perjanjian gagal, Dia sendiri yang menanggung akibatnya. Bukan Abraham. Bukan keturunannya. <em>Allah.</em></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ISI PERJANJIAN — the 5 clauses -->
+  <div class="cot-clauses fi">
+    <h3 class="clauses-hd"><span class="sect-ey" style="display:block;margin-bottom:10px">Isi Perjanjian</span>Lima Poin Utama yang Diucapkan Allah <span style="font-family:'EB Garamond',serif;font-weight:300;font-size:0.7em;color:var(--ash)">(ringkasan dari Kej 15:13–21)</span></h3>
+    <div class="clauses-grid">
+      <div class="clause-card">
+        <div class="cc-num">1</div>
+        <h4>Kepada Siapa</h4>
+        <p>Keturunan Abraham — bukan Abraham sendiri. Perjanjian ini melampaui satu generasi dan menatap ratusan tahun ke depan.</p>
+        <div class="cc-ref">Kej 15:18</div>
+      </div>
+      <div class="clause-card">
+        <div class="cc-num">2</div>
+        <h4>Tanah Yang Dijanjikan</h4>
+        <p>Dari <em>sungai Mesir</em> hingga <em>sungai Efrat</em> — wilayah 10 suku bangsa: Keni, Kenas, Kadmon, Het, Feris, Refaim, Amori, Kanaan, Girgasi, dan Yebus.</p>
+        <div class="cc-ref">Kej 15:18–21</div>
+      </div>
+      <div class="clause-card">
+        <div class="cc-num">3</div>
+        <h4>Pengasingan 400 Tahun</h4>
+        <p>Keturunannya akan menjadi orang asing di negeri orang, diperbudak dan dianiaya selama 400 tahun. Allah menyebut ini jauh sebelum terjadi.</p>
+        <div class="cc-ref">Kej 15:13</div>
+      </div>
+      <div class="clause-card">
+        <div class="cc-num">4</div>
+        <h4>Penghakiman atas Penindas</h4>
+        <p>Bangsa yang memperbudak mereka akan dihakimi Allah. Keturunan Abraham akan keluar dengan kekayaan yang besar.</p>
+        <div class="cc-ref">Kej 15:14</div>
+      </div>
+      <div class="clause-card">
+        <div class="cc-num">5</div>
+        <h4>Generasi Keempat Kembali</h4>
+        <p>Pada generasi keempat mereka akan kembali — karena kejahatan orang Amori belum genap. Allah menunggu sampai penghakiman-Nya atas bangsa Amori menjadi adil sepenuhnya. Bukan menunggu pertobatan mereka, melainkan menunggu titik di mana hukuman-Nya tidak bisa lagi dipertanyakan.</p>
+        <div class="cc-ref">Kej 15:16</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASAL ANGKA 692 -->
+  <div class="cot-692 fi">
+    <h3 class="clauses-hd"><span class="sect-ey" style="display:block;margin-bottom:10px">Dari Mana Angka 692?</span>Cara Menghitung Penggenapan</h3>
+    <div class="calc-flow">
+      <div class="calc-step">
+        <div class="cs-year">2082 SM</div>
+        <div class="cs-title">Perjanjian Obor</div>
+        <div class="cs-desc">Abraham berusia <strong>84 tahun</strong> (tahun ke-10 di Kanaan). Buku Park menetapkan ini berdasarkan: ia masuk Kanaan usia 75 tahun (Kej 12:4), dan Kej 16:3 mencatat Hagar diambil setelah <em>10 tahun tinggal di Kanaan</em> — berarti Abraham berusia 85 saat Hagar diambil. Perjanjian Obor terjadi sebelum itu, di usia <strong>84 tahun (2082 SM)</strong>. Dua tahun kemudian Ismael lahir (2080 SM), dan 16 tahun kemudian Ishak lahir (2066 SM). Titik <em>mulai</em> janji.</div>
+      </div>
+      <div class="calc-arrow">→</div>
+      <div class="calc-step cs-mid">
+        <div class="cs-year">1876 SM</div>
+        <div class="cs-title">Israel Masuk Mesir</div>
+        <div class="cs-desc">70 jiwa keluarga Yakub turun ke Mesir. 400 tahun perbudakan dimulai.</div>
+      </div>
+      <div class="calc-arrow">→</div>
+      <div class="calc-step cs-mid">
+        <div class="cs-year">1446 SM</div>
+        <div class="cs-title">Keluaran Besar</div>
+        <div class="cs-desc">Keluaran 12:41 — "Tepat pada hari itu juga" keluar dari Mesir. 430 tahun sejak Abraham masuk Kanaan (Kel 12:40).</div>
+      </div>
+      <div class="calc-arrow">→</div>
+      <div class="calc-step cs-end">
+        <div class="cs-year">1390 SM</div>
+        <div class="cs-title">Tulang Yusuf di Sikhem</div>
+        <div class="cs-desc">Yosua 24:32. Bukan sekadar penguburan — ini <em>segel fisik</em> penggenapan janji Yusuf: "Allah pasti akan memperhatikan kamu." (Kej 50:24). Titik <em>selesai</em> janji.</div>
+      </div>
+    </div>
+    <div class="calc-note">
+      <span class="cn-icon">ℹ</span>
+      <p><strong>Catatan Kronologi:</strong> Tanggal-tanggal ini mengikuti kronologi Abraham Park (aliran <em>early date Exodus</em>, 1446 SM) yang lazim digunakan dalam studi Alkitab Reformed. Sarjana lain menggunakan <em>late date</em> (~1279 SM) atau kronologi berbeda. Yang tidak berubah adalah <em>urutan peristiwa dan makna teologisnya</em> — bukan angka tahunnya secara mutlak.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PARCHMENT SCROLL SECTION ══ -->
+<section class="parch-sect">
+  <div class="parch-sect-hd fi">
+    <span class="sect-ey">Peta Kesetiaan · 2082 SM — 1390 SM</span>
+    <h2>Gulungan Perkamen 692 Tahun</h2>
+    <p>Garis emas: janji Allah yang tak bergeser. Garis merah berliku: perjalanan manusia yang selalu kembali ke titik yang sama.</p>
+  </div>
+
+  <div class="scroll-stage fi" id="scrollStage">
+    <!-- Visual clarification note -->
+    <div class="canvas-note fi">
+      <span>ⓘ</span> Garis merah mewakili <em>pola kolektif kelemahan manusia</em> — bukan satu orang, melainkan rangkaian pilihan dari Abraham hingga Yosua yang memengaruhi lintasan perjanjian. Garis emas mewakili janji Allah yang tidak pernah bergeser dari tempat-Nya.
+    </div>
+    <div class="scroll-obj">
+
+      <!-- TOP ROLLER -->
+      <div class="roller">
+        <div class="roller-knob l"></div>
+        <div class="roller-knob r"></div>
+        <div class="roller-knob2 l"></div>
+        <div class="roller-knob2 r"></div>
+      </div>
+
+      <!-- PARCHMENT PAPER -->
+      <div class="parch-paper">
+        <div class="parch-content">
+
+          <!-- Legend -->
+          <div class="p-legend">
+            <div class="p-leg"><div class="p-leg-ln d"></div><span>Janji Allah — tidak berubah</span></div>
+            <div class="p-leg"><div class="p-leg-ln h"></div><span>Perjalanan Manusia — berliku</span></div>
+            <div class="p-leg"><div class="p-leg-dot d"></div><span>Kesetiaan Allah</span></div>
+            <div class="p-leg"><div class="p-leg-dot h"></div><span>Kelemahan Manusia</span></div>
+            <div class="p-leg"><div class="p-leg-dot m"></div><span>Tonggak Sejarah</span></div>
+          </div>
+
+          <!-- Timeline Canvas -->
+          <canvas id="tc"></canvas>
+
+          <!-- Year strip -->
+          <div class="year-strip">
+            <span>2082 SM</span>
+            <span>1876 SM</span>
+            <span>1446 SM</span>
+            <span>1390 SM</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- BOTTOM ROLLER -->
+      <div class="roller">
+        <div class="roller-knob l"></div>
+        <div class="roller-knob r"></div>
+        <div class="roller-knob2 l"></div>
+        <div class="roller-knob2 r"></div>
+      </div>
+
+    </div><!-- /scroll-obj -->
+
+    <button class="replay-btn" id="rBtn">↺ Putar Ulang Animasi</button>
+    <p class="canvas-touch-hint">Ketuk titik pada grafik untuk detail</p>
+  </div><!-- /scroll-stage -->
+</section>
+
+<!-- ══ LANDMARK CARDS ══ -->
+<section class="lms">
+  <div class="lms-hd fi">
+    <span class="sect-ey">Enam Landmark Hidup</span>
+    <h2>Manusia yang Membuat Jalannya Memutar<br>— dan Tetap Dikasihi</h2>
+    <p>Di setiap kelemahan manusia, Allah menunjukkan kesetiaan yang jauh lebih dalam. Dari Abraham hingga Yosua — enam generasi, satu janji yang tidak pernah bergeser.</p>
+  </div>
+  <div class="lms-grid">
+
+    <div class="lmc fi">
+      <div class="lmc-glow"></div>
+      <div class="lmc-n">01</div>
+      <div class="lmc-meta">
+        <div class="lmc-name">Abraham</div>
+        <div class="lmc-dates"><span>2166 — 1991 SM</span><span>175 thn</span></div>
+      </div>
+      <span class="lmc-role">Landmark Keberanian Memulai</span>
+      <div class="lmc-div"></div>
+      <div class="lmc-row"><div class="lmc-rh dv">Kesetiaan Allah</div><p class="lmc-rb">Memanggil penyembah berhala dari Ur-Kasdim. Menjanjikan keturunan sebanyak bintang kepada orang yang belum punya seorang anak pun.</p></div>
+      <div class="lmc-row"><div class="lmc-rh hm">Kelemahan Manusia</div><p class="lmc-rb">Meragukan waktu Tuhan. Mengambil Hagar — solusi manusia yang melahirkan Ismael. Perlu dicatat: Allah juga memberkati Ismael (Kej 17:20), tapi jalur perjanjian mengalir melalui Ishak.</p></div>
+      <div class="lmc-sec"><span class="lmc-sh">Pesan Rahasia</span><p class="lmc-sb">Perjanjian Obor dimulai saat Abraham <strong>tertidur</strong> — pasif, tidak berdaya. Langkah pertama keselamatan selalu dari Allah, bukan dari usaha kita.</p></div>
+      <div class="lmc-del">
+        <div class="lmc-dh"><span>Delay yang dibuat manusia</span><span>~14 tahun</span></div>
+        <div class="lmc-dt"><div class="lmc-db" data-w="28"></div></div>
+      </div>
+    </div>
+
+    <div class="lmc fi">
+      <div class="lmc-glow"></div>
+      <div class="lmc-n">02</div>
+      <div class="lmc-meta">
+        <div class="lmc-name">Ishak</div>
+        <div class="lmc-dates"><span>2066 — 1886 SM</span><span>180 thn</span></div>
+      </div>
+      <span class="lmc-role">Landmark Penyerahan Total</span>
+      <div class="lmc-div"></div>
+      <div class="lmc-row"><div class="lmc-rh dv">Kesetiaan Allah</div><p class="lmc-rb">Menyelamatkan Ishak di Gunung Moria. Menyediakan domba pengganti — "Yehovah Jireh." Janji Allah tidak mati di tangan maut.</p></div>
+      <div class="lmc-row"><div class="lmc-rh hm">Kelemahan Manusia</div><p class="lmc-rb">Dibutakan oleh kasih kepada Esau yang berburu — hampir memberikan berkat perjanjian kepada yang meremehkan hak sulung. Bukan kejahatan, tapi kelemahan kasih yang tidak terarah dengan benar.</p></div>
+      <div class="lmc-sec"><span class="lmc-sh">Pesan Rahasia</span><p class="lmc-sb">Allah mengalirkan perjanjian-Nya melalui seorang ayah yang <strong>hampir salah memilih ahli waris</strong> — bukan karena ia jahat, tapi karena ia manusia. Kesetiaan-Nya lebih kuat dari kelemahan kita yang paling dalam.</p></div>
+      <div class="lmc-del">
+        <div class="lmc-dh"><span>Delay yang dibuat manusia</span><span>Krisis pemilihan ahli waris</span></div>
+        <div class="lmc-dt"><div class="lmc-db" data-w="16"></div></div>
+      </div>
+    </div>
+
+    <div class="lmc fi">
+      <div class="lmc-glow"></div>
+      <div class="lmc-n">03</div>
+      <div class="lmc-meta">
+        <div class="lmc-name">Yakub</div>
+        <div class="lmc-dates"><span>2006 — 1859 SM</span><span>147 thn</span></div>
+      </div>
+      <span class="lmc-role">Landmark Pemurnian Karakter</span>
+      <div class="lmc-div"></div>
+      <div class="lmc-row"><div class="lmc-rh dv">Kesetiaan Allah</div><p class="lmc-rb">Menjumpai "si penipu" di Betel. Menjaganya 20 tahun di pengasingan Laban. Bergumul dengannya di Peniel sampai hatinya hancur.</p></div>
+      <div class="lmc-row"><div class="lmc-rh hm">Kelemahan Manusia</div><p class="lmc-rb">Mengandalkan kecerdasan dan tipu daya — bukan kejahatan murni, tapi kepercayaan diri yang salah arah. Melupakan nazarnya untuk kembali ke Betel bertahun-tahun setelah pulang dari Padan-Aram.</p></div>
+      <div class="lmc-sec"><span class="lmc-sh">Pesan Rahasia</span><p class="lmc-sb">Nama "Israel" muncul karena Allah <strong>tidak menyerah sampai hati Yakub hancur</strong>. Allah lebih gigih mengejar kita daripada kita dalam menghindari-Nya.</p></div>
+      <div class="lmc-del">
+        <div class="lmc-dh"><span>Delay yang dibuat manusia</span><span>20 tahun melarikan diri</span></div>
+        <div class="lmc-dt"><div class="lmc-db" data-w="58"></div></div>
+      </div>
+    </div>
+
+    <div class="lmc fi">
+      <div class="lmc-glow"></div>
+      <div class="lmc-n">04</div>
+      <div class="lmc-meta">
+        <div class="lmc-name">Yusuf</div>
+        <div class="lmc-dates"><span>1916 — 1806 SM</span><span>110 thn</span></div>
+      </div>
+      <span class="lmc-role">Landmark Ketekunan Penantian</span>
+      <div class="lmc-div"></div>
+      <div class="lmc-row"><div class="lmc-rh dv">Kesetiaan Allah</div><p class="lmc-rb">Menggunakan kejahatan saudara-saudaranya untuk menempatkan Yusuf di Mesir sebagai "penyelamat hidup" seluruh keluarga perjanjian.</p></div>
+      <div class="lmc-row"><div class="lmc-rh hm">Kelemahan Manusia</div><p class="lmc-rb">Saudara-saudaranya — didorong iri dan ketakutan — menjual adik kandung sebagai budak seharga 20 keping perak. Alkitab tidak menyembunyikan kegelapan ini, dan justru menunjukkan bagaimana Allah bekerja <em>melaluinya</em>, bukan mengabaikannya.</p></div>
+      <div class="lmc-sec"><span class="lmc-sh">Pesan Rahasia — Harta Terbesar</span><p class="lmc-sb">Dengan meminta tulangnya dibawa keluar, Yusuf memaku janji Allah di hati setiap orang Israel: <strong>"Allah pasti akan menjumpai kalian kembali."</strong></p></div>
+      <div class="lmc-del">
+        <div class="lmc-dh"><span>Delay yang dibuat manusia</span><span>13 tahun pencobaan</span></div>
+        <div class="lmc-dt"><div class="lmc-db" data-w="44"></div></div>
+      </div>
+    </div>
+
+    <!-- MUSA -->
+    <div class="lmc fi">
+      <div class="lmc-glow"></div>
+      <div class="lmc-n">05</div>
+      <div class="lmc-meta">
+        <div class="lmc-name">Musa</div>
+        <div class="lmc-dates"><span>1526 — 1406 SM</span><span>120 thn</span></div>
+      </div>
+      <span class="lmc-role">Landmark Keberanian Membebaskan</span>
+      <div class="lmc-div"></div>
+      <div class="lmc-row"><div class="lmc-rh dv">Kesetiaan Allah</div><p class="lmc-rb">Allah mendengar rintihan Israel setelah 400 tahun (Kel 2:24) dan mengutus Musa — mantan buangan yang bersembunyi di Midian — sebagai instrumen pembebasan. Sepuluh tulah, Laut Merah terbelah, Hukum di Sinai: semuanya langkah Allah menggenapi janji-Nya.</p></div>
+      <div class="lmc-row"><div class="lmc-rh hm">Kelemahan Manusia</div><p class="lmc-rb">40 tahun padang gurun bukan hukuman atas Musa — itu hukuman atas <em>bangsa Israel</em> yang menolak masuk di Kadesh-Barnea (Bil 14). Musa justru adalah satu dari dua orang yang percaya dan ingin masuk (Bil 14:6–9). Kelemahan Musa sendiri muncul di akhir: memukul batu dua kali di Meriba (Bil 20:10–12) — dan itu yang menghalanginya masuk Kanaan. Pemimpin terbesar Israel pun tidak luput, tapi dosanya berbeda dari dosa umatnya.</p></div>
+      <div class="lmc-sec"><span class="lmc-sh">Pesan Rahasia</span><p class="lmc-sb">Allah tidak butuh Musa yang sempurna. Dia butuh Musa yang <strong>mau kembali</strong> setelah lari. Pembebas Israel adalah seorang yang gagap bicara dan takut (Kel 4:10) — karena kemuliaan harus jelas dari Allah, bukan dari pemimpinnya.</p></div>
+      <div class="lmc-del">
+        <div class="lmc-dh"><span>Hukuman atas ketidakpercayaan Israel</span><span>40 tahun padang gurun</span></div>
+        <div class="lmc-dt"><div class="lmc-db" data-w="100"></div></div>
+      </div>
+    </div>
+
+    <!-- YOSUA -->
+    <div class="lmc fi">
+      <div class="lmc-glow"></div>
+      <div class="lmc-n">06</div>
+      <div class="lmc-meta">
+        <div class="lmc-name">Yosua</div>
+        <div class="lmc-dates"><span>~1490 — 1370 SM</span><span>110 thn</span></div>
+      </div>
+      <span class="lmc-role">Landmark Penggenapan Fisik</span>
+      <div class="lmc-div"></div>
+      <div class="lmc-row"><div class="lmc-rh dv">Kesetiaan Allah</div><p class="lmc-rb">Yosua 1:3 — "Setiap tempat yang akan diinjak telapak kakimu Kuberikan kepadamu." Sungai Yordan terbelah. Yerikho runtuh tanpa tombak. Tujuh tahun penaklukan Kanaan. Dan pada akhirnya, Yosua 24:32 — tulang Yusuf dikuburkan di Sikhem. 692 tahun selesai.</p></div>
+      <div class="lmc-row"><div class="lmc-rh hm">Kelemahan Manusia</div><p class="lmc-rb">Israel tidak mengusir semua bangsa Kanaan sebagaimana diperintahkan — kompromi yang akan menjadi duri selama ratusan tahun ke depan (Hak 2:1–3). Bahkan di momen kemenangan, ketidaktaatan parsial sudah menanam benih kesulitan masa depan.</p></div>
+      <div class="lmc-sec"><span class="lmc-sh">Pesan Rahasia — Penutup 692 Tahun</span><p class="lmc-sb">Tulang Yusuf dikuburkan bukan di akhir perang besar, tapi secara sederhana, diam-diam, di Sikhem. <strong>Allah menggenapi janji-Nya tidak selalu dengan dentuman trompet</strong> — kadang dengan satu bungkusan tulang yang akhirnya menemukan tanah yang dijanjikan.</p></div>
+      <div class="lmc-del">
+        <div class="lmc-dh"><span>Penggenapan janji</span><span>✦ 1390 SM</span></div>
+        <div class="lmc-dt"><div class="lmc-db" data-w="100" style="background:linear-gradient(to right,rgba(58,139,110,.8),rgba(58,139,110,.2))"></div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ KERAJAAN ALLAH SECTION ══ -->
+<section class="ka-sect">
+
+  <div class="ka-inner fi">
+    <span class="sect-ey">Makna Teologis · Lebih dari Sejarah</span>
+    <h2 class="ka-h2">Perjanjian Obor adalah<br><em>Janji tentang Kerajaan Allah</em></h2>
+    <p class="ka-intro">Abraham Park menunjukkan bahwa perjanjian suluh bukan sekadar kontrak tanah dengan satu bangsa. Ia adalah cetak biru Allah untuk seluruh rencana penebusan — dari Abraham hingga Kristus, dari Kanaan hingga Kerajaan Surga yang kekal.</p>
+
+    <!-- Arrow chain — the throughline -->
+    <div class="ka-chain">
+      <span class="ka-chain-item">Perjanjian Suluh</span>
+      <span class="ka-chain-arrow">→</span>
+      <span class="ka-chain-item">Janji Keturunan &amp; Tanah</span>
+      <span class="ka-chain-arrow">→</span>
+      <span class="ka-chain-item">Pembentukan Bangsa Israel</span>
+      <span class="ka-chain-arrow">→</span>
+      <span class="ka-chain-item">Penggenapan dalam Kristus</span>
+      <span class="ka-chain-arrow">→</span>
+      <span class="ka-chain-item">Kerajaan Allah yang Kekal</span>
+    </div>
+  </div>
+
+  <!-- 4 cards -->
+  <div class="ka-grid">
+
+    <div class="ka-card fi">
+      <div class="ka-glow"></div>
+      <div class="ka-num">1</div>
+      <span class="ka-tag">Inti Rencana Penebusan Allah</span>
+      <h4>Perjanjian Paling Signifikan dalam Perjanjian Lama</h4>
+      <p>Abraham Park menegaskan bahwa perjanjian suluh di Kejadian 15 adalah perjanjian yang <strong>paling jelas dan paling menyeluruh</strong> mencerminkan rencana penebusan Allah sepanjang sejarah. Di sinilah seluruh administrasi keselamatan Allah dirangkum — bukan di Sinai, bukan di Daud, melainkan pada malam ketika Allah sendiri berjalan sendirian melewati potongan daging itu.</p>
+      <span class="ka-ref">Kejadian 15 · Dasar Sejarah Penebusan</span>
+    </div>
+
+    <div class="ka-card fi">
+      <div class="ka-glow"></div>
+      <div class="ka-num">2</div>
+      <span class="ka-tag">Fondasi Kerajaan Allah</span>
+      <h4>Janji Keturunan = Gambaran Bagaimana Kerajaan Allah Dibangun</h4>
+      <p>Janji tentang keturunan Abraham (Kej. 15:4–5) bukan sekadar janji demografis. Abraham Park menunjukkan bahwa keturunan yang saleh dari <strong>satu orang</strong> akan membentuk satu bangsa, memenuhi seluruh bumi, dan menjadi fondasi Kerajaan Allah yang sempurna. Bintang-bintang di langit bukan sekadar metafora indah — mereka adalah cetak biru komunitas umat Allah.</p>
+      <span class="ka-ref">Kejadian 15:4–5 · Bab 3</span>
+    </div>
+
+    <div class="ka-card fi">
+      <div class="ka-glow"></div>
+      <div class="ka-num">3</div>
+      <span class="ka-tag">Gambaran Kerajaan Surga</span>
+      <h4>Tanah Kanaan Bukan Tujuan Akhir</h4>
+      <p>Perjanjian suluh tidak berhenti pada keturunan jasmani Abraham. Abraham Park menjelaskan bahwa janji "<em>tanah Kanaan</em>" adalah gambaran bagi <em>Kerajaan Surga</em> yang dijanjikan kepada semua keturunan rohani Abraham — yaitu mereka yang menerima keselamatan melalui iman kepada Yesus Kristus. Jika Allah berjanji memberikan Kanaan kepada keturunan Abraham selamanya, maka janji itu <strong>masih berlaku hari ini</strong> bagi mereka yang telah menerima janji Kerajaan Surga.</p>
+      <span class="ka-ref">Roma 9:7–8 · Galatia 3:27–29 · Mazmur 105:8–11</span>
+    </div>
+
+    <div class="ka-card fi">
+      <div class="ka-glow"></div>
+      <div class="ka-num">4</div>
+      <span class="ka-tag">Perjanjian yang Masih Berlaku</span>
+      <h4>Bukan Warisan Masa Lalu — Janji yang Hidup</h4>
+      <p>Abraham Park menegaskan: perjanjian suluh bukan sekadar perjanjian kuno yang sudah selesai. Ia adalah perjanjian yang <strong>akan digenapi melalui orang-orang kudus yang merindukan Kerajaan Allah</strong> dan percaya kepada Yesus Kristus sebagai Tuhan dan Juruselamat mereka. Setiap orang yang membaca kisah 692 tahun ini bukan sekadar membaca sejarah — mereka membaca janji yang masih berjalan menuju penggenapannya.</p>
+      <span class="ka-ref">Penggenapan Kekal · Kerajaan yang Akan Datang</span>
+    </div>
+
+  </div>
+
+  <!-- Footer bar -->
+  <div class="ka-footer fi">
+    <div class="ka-footer-bar">
+      <p>Perjanjian suluh adalah gambaran dan fondasi dari seluruh janji Kerajaan Allah — dari panggilan Abraham di Ur-Kasdim hingga kedatangan Kristus yang kedua kali, satu benang merah yang tidak pernah putus.</p>
+      <cite>Abraham Park · The Covenant of the Torch</cite>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══ CLOSING ══ -->
+<section class="closing fi">
+  <span class="sect-ey">Penggenapan — 1390 SM</span>
+  <h2>Tidak satu kata pun<br>yang jatuh ke <em>tanah</em></h2>
+  <div class="cverse">
+    "Allah mendengar rintihan mereka; dan Allah mengingat perjanjian-Nya dengan Abraham, dengan Ishak, dan dengan Yakub."
+    <cite>Keluaran 2:24 — setelah 400 tahun keheningan</cite>
+  </div>
+  <p>692 tahun. Enam tokoh utama, semuanya dengan kelemahan nyata. 40 tahun padang gurun yang seharusnya beberapa minggu. Dan satu tulang yang dibawa melewati Laut Merah, 42 kemah, dan perang penaklukan Kanaan — untuk akhirnya menemukan tanah yang dijanjikan.</p>
+  <p>Ini bukan cerita tentang betapa setia manusia. Ini cerita tentang betapa <em style="color:var(--gold-lt)">tekun</em> Allah — yang sanggup menggenapi janji-Nya meskipun manusia berulang kali gagal.</p>
+  <p style="font-size:15px;margin-top:6px">Jika hidupmu terasa "berputar-putar" karena kesalahan masa lalu — perhatikan tulang Yusuf. Dibawa melewati 40 tahun padang gurun, 42 kemah, dan perang penaklukan Kanaan, hanya untuk menemukan tempat istirahatnya. Allah tidak membuang sejarahmu. Dia membawanya sampai ke tempat yang dijanjikan.</p>
+  <div class="ccta">
+    <a href="42-camps.html" class="btn-gd">Jelajahi 42 Kemah →</a>
+    <a href="reading-journey.html" class="btn-gh">Reading Companion</a>
+    <a href="index.html" class="btn-gh">← Beranda</a>
+  </div>
+  <div style="margin-top:28px;text-align:center;padding:24px 28px;background:rgba(201,168,76,.04);border:1px solid rgba(201,168,76,.15);max-width:480px;margin-left:auto;margin-right:auto;">
+    <div style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);opacity:.7;margin-bottom:10px">Dapatkan Bukunya</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:300;color:var(--parch);line-height:1.5;margin-bottom:16px">Seri 2 — <em>The Covenant of the Torch</em><br>Abraham Park</div>
+    <a href="https://sejarahpenebusan.com/product/seri-2-edisi-2-pertemuan-yang-terlupakan/" target="_blank" style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--black);background:var(--gold);border:none;padding:12px 28px;cursor:pointer;text-decoration:none;transition:all .25s;display:inline-block">Beli Buku →</a>
+  </div>
+</section>
+
+<!-- ══ TOOLTIP (desktop hover) ══ -->
+<div class="tip" id="tip">
+  <span class="tip-t" id="tipT"></span>
+  <span class="tip-y" id="tipY"></span>
+  <p class="tip-b" id="tipB"></p>
+  <span class="tip-k" id="tipK"></span>
+</div>
+
+<!-- ══ MOBILE TAP TOOLTIP (bottom sheet) ══ -->
+<div class="mobile-tip" id="mobileTip">
+  <button class="mtip-close" id="mTipClose" aria-label="Tutup">✕</button>
+  <span class="tip-t" id="mTipT"></span>
+  <span class="tip-y" id="mTipY"></span>
+  <p class="tip-b" id="mTipB"></p>
+  <span class="tip-k" id="mTipK"></span>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════
+   TIMELINE ENGINE
+══════════════════════════════════════════════════════ */
+const cv  = document.getElementById('tc');
+const cx  = cv.getContext('2d');
+const tip = document.getElementById('tip');
+
+// All years are BC — stored as positive numbers for math
+const YS = 2082, YE = 1390, YSPAN = YS - YE; // 692
+
+// Events: year (BC positive), label, tooltip body, type, hy (human Y offset -1..+1)
+// Note: hy values represent COLLECTIVE human deviation pattern — not a single person's journey
+const EVS = [
+  {y:2082, l:'Perjanjian Obor',      b:'Allah berjalan sendirian melewati potongan daging — perjanjian sepihak yang total. Abraham tertidur, tidak bisa berbuat apa-apa. Lima klausa janji diucapkan.',  t:'cv', hy: 0.00},
+  {y:2080, l:'Ismael lahir',          b:'Solusi Abraham — 2 tahun setelah perjanjian, 14 tahun sebelum Ishak lahir. Ketidaksabaran yang melahirkan kerumitan, meski Allah tetap memberkati Ismael (Kej 17:20). Abraham berusia 86 tahun (Kej 16:16).',                     t:'hm', hy: 0.72},
+  {y:2066, l:'Ishak lahir',           b:'Abraham 100 tahun, Sara 90 tahun. Secara manusiawi mustahil — tapi Allah menepati janji-Nya dengan tepat waktu. (Kej 21:5)',                  t:'dv', hy: 0.12},
+  {y:2006, l:'Yakub & Esau lahir',    b:'Generasi ketiga. Dua bersaudara, satu pewaris perjanjian. Konflik dimulai sejak dalam kandungan — namun Allah sudah menetapkan sebelumnya.',                                t:'ms', hy: 0.06},
+  {y:2041, l:'Gunung Moria',          b:'Allah meminta Ishak sebagai korban — lalu menyediakan domba. "Yehovah Jireh." Perjanjian dikonfirmasi. Park memperkirakan 2041–2030 SM (Ishak usia 25–36). Titik tanda ini mengambil tahun awal estimasi.',       t:'dv', hy:-0.28},
+  {y:1966, l:'Yakub melarikan diri',  b:'Mencuri berkat dengan tipu daya, melarikan diri ke Padan-Aram. 20 tahun pengasingan — namun Allah menjumpainya di Betel bahkan saat ia melarikan diri.',                             t:'hm', hy: 0.82},
+  {y:1946, l:'Peniel',               b:'Bergumul dengan Allah semalaman. Yakub menjadi Israel — "yang bergumul dengan Allah." Titik balik karakter: dari penipu menjadi patriark.',                     t:'dv', hy: 0.08},
+  {y:1916, l:'Yusuf lahir',          b:'Generasi keempat — yang akan menggenapi 692 tahun perjanjian — lahir.',                                                           t:'ms', hy: 0.04},
+  {y:1899, l:'Yusuf dijual',         b:'Saudara-saudaranya — didorong iri — menjual Yusuf seharga 20 keping perak. Yusuf berusia 17 tahun (Kej 37:2). Allah tidak mengabaikan kejahatan ini; Dia bekerja melaluinya.',          t:'hm', hy: 0.92},
+  {y:1886, l:'Yusuf naik takhta',    b:'13 tahun pencobaan (penjara & perbudakan), satu hari ke posisi Perdana Menteri Mesir. Yusuf berusia 30 tahun (Kej 41:46). Tangan Allah yang tidak terlihat — tapi nyata.',                     t:'dv', hy:-0.40},
+  {y:1876, l:'Israel masuk Mesir',   b:'70 jiwa masuk Mesir. 400 tahun perbudakan dimulai. Keheningan Allah yang panjang — bukan ketidakhadiran, tapi penantian yang terencana.',                   t:'ms', hy: 0.26},
+  {y:1806, l:'Yusuf wafat',         b:'"Bawalah tulang-tulangku dari sini." Iman terakhir yang menjadi jangkar harapan 400 tahun ke depan. Perintah yang dibawa melewati Laut Merah dan 42 kemah.',                              t:'dv', hy: 0.10},
+  {y:1526, l:'Musa lahir',          b:'Di tengah perintah Firaun membunuh bayi laki-laki, Musa lahir dan diselamatkan melalui cara yang tidak terduga. Allah menyiapkan pembebas jauh sebelum saatnya.',  t:'ms', hy: 0.18},
+  {y:1446, l:'Keluaran Besar',       b:'"Allah mengingat perjanjian-Nya." Keluaran 2:24. Setelah 400 tahun keheningan — Allah tidak pernah lupa. "Tepat pada hari itu juga" (Kel 12:41) mereka keluar.',                        t:'cv', hy:-0.55},
+  {y:1406, l:'Masuk Kanaan',         b:'Yosua memimpin. 40 tahun padang gurun berakhir — harga dari ketidakpercayaan di Kadesh-Barnea. Generasi baru yang percaya menginjakkan kaki di tanah perjanjian.',                     t:'ms', hy:-0.13},
+  {y:1390, l:'Tulang Yusuf di Sikhem', b:'Yosua 24:32. Perjanjian Obor digenapi. 692 tahun selesai. Tidak satu kata pun yang jatuh ke tanah. Sebuah bungkusan tulang akhirnya menemukan tanah yang dijanjikan. ✦',                          t:'fl', hy: 0.00},
+];
+
+// Layout
+let W, H, PAD, DY, AMP, DPR;
+let prog = 0, rafId = null, animDone = false, hovI = null;
+const DUR = 5800; // animation ms
+
+function setup() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  const parentW = cv.parentElement.clientWidth;
+  W = parentW;
+  H = window.innerWidth < 600 ? 250 : (window.innerWidth < 900 ? 290 : 340);
+  cv.style.width  = W + 'px';
+  cv.style.height = H + 'px';
+  cv.width  = Math.round(W * DPR);
+  cv.height = Math.round(H * DPR);
+  cx.scale(DPR, DPR);
+
+  PAD = {l: 22, r: 22, t: 46, b: 34};
+  DY  = H * 0.40;            // divine line Y position
+  AMP = (H - PAD.t - PAD.b) * 0.44; // human path amplitude
+}
+
+function xOf(yr) {
+  return PAD.l + ((YS - yr) / YSPAN) * (W - PAD.l - PAD.r);
+}
+function hyOf(ev) {
+  return DY + ev.hy * AMP;
+}
+
+// Smooth Catmull-Rom curve through points
+function cr(p0, p1, p2, p3, t) {
+  const t2 = t*t, t3 = t2*t;
+  return {
+    x: .5*((2*p1.x)+(-p0.x+p2.x)*t+(2*p0.x-5*p1.x+4*p2.x-p3.x)*t2+(-p0.x+3*p1.x-3*p2.x+p3.x)*t3),
+    y: .5*((2*p1.y)+(-p0.y+p2.y)*t+(2*p0.y-5*p1.y+4*p2.y-p3.y)*t2+(-p0.y+3*p1.y-3*p2.y+p3.y)*t3)
+  };
+}
+
+function draw(p) {
+  cx.clearRect(0, 0, W, H);
+
+  const revX = PAD.l + p * (W - PAD.l - PAD.r);  // how far right animation has drawn
+
+  /* ── Parchment ruled lines (aged ink lines on paper) ── */
+  cx.strokeStyle = 'rgba(90,65,22,.1)';
+  cx.lineWidth = .5;
+  cx.setLineDash([]);
+  for (let y = PAD.t; y <= H - PAD.b; y += 20) {
+    cx.beginPath(); cx.moveTo(PAD.l, y); cx.lineTo(W - PAD.r, y); cx.stroke();
+  }
+
+  /* ── 400yr slavery shading ── */
+  if (p > 0.53) {
+    const x1 = xOf(1876), x2 = xOf(1446);
+    const a  = Math.min(.13, (p - .53) * .7);
+    cx.fillStyle = `rgba(130,50,50,${a})`;
+    cx.fillRect(x1, PAD.t, x2 - x1, H - PAD.t - PAD.b);
+    if (a > .05) {
+      cx.save();
+      cx.font = 'italic 11px "EB Garamond", serif';
+      cx.fillStyle = `rgba(100,38,38,${Math.min(1, a * 9)})`;
+      cx.textAlign = 'center';
+      cx.fillText('400 tahun perbudakan', (x1+x2)/2, PAD.t + 16);
+      cx.font = '9px "Cinzel", serif';
+      cx.fillStyle = `rgba(70,35,20,${Math.min(1, a * 7)})`;
+      cx.letterSpacing = '1px';
+      cx.fillText('bukan Allah yang menunda', (x1+x2)/2, PAD.t + 30);
+      cx.restore();
+    }
+  }
+
+  /* ── DIVINE LINE (golden ink) ── */
+  cx.save();
+  cx.strokeStyle = '#8b6010';
+  cx.lineWidth = 2.8;
+  cx.shadowColor = 'rgba(139,96,16,.5)';
+  cx.shadowBlur  = 8;
+  cx.setLineDash([]);
+  cx.beginPath();
+  cx.moveTo(PAD.l, DY);
+  cx.lineTo(Math.min(revX, W - PAD.r), DY);
+  cx.stroke();
+  cx.shadowBlur = 0;
+  cx.restore();
+
+  /* Divine label */
+  cx.save();
+  cx.font = 'italic 11px "EB Garamond", serif';
+  cx.fillStyle = 'rgba(75,52,10,.72)';
+  cx.fillText('Janji Allah — tidak pernah berubah', PAD.l, DY - 11);
+  cx.restore();
+
+  /* ── HUMAN PATH (red dashed ink) ── */
+  if (p > .005) {
+    const pts = EVS.map(ev => ({x: xOf(ev.y), y: hyOf(ev)}));
+
+    cx.save();
+    cx.strokeStyle = '#7b1a1a';
+    cx.lineWidth   = 2;
+    cx.setLineDash([8, 5]);
+    cx.globalAlpha = .78;
+    cx.beginPath();
+
+    let started = false;
+    for (let i = 0; i < pts.length; i++) {
+      if (pts[i].x > revX + 1) break;
+      if (!started) { cx.moveTo(pts[i].x, pts[i].y); started = true; continue; }
+
+      // draw smooth segment from i-1 to i using catmull-rom
+      const p0 = pts[Math.max(0, i-2)];
+      const p1 = pts[i-1];
+      const p2 = pts[i];
+      const p3 = pts[Math.min(pts.length-1, i+1)];
+      const steps = 36;
+      for (let s = 1; s <= steps; s++) {
+        const pt = cr(p0, p1, p2, p3, s/steps);
+        if (pt.x <= revX + 1) cx.lineTo(pt.x, pt.y);
+      }
+    }
+
+    // partial last segment
+    let li = -1;
+    for (let i = pts.length-1; i >= 0; i--) { if (pts[i].x <= revX) { li = i; break; } }
+    if (li >= 0 && li < pts.length - 1) {
+      const p0 = pts[Math.max(0,li-1)];
+      const p1 = pts[li];
+      const p2 = pts[li+1];
+      const p3 = pts[Math.min(pts.length-1, li+2)];
+      for (let s = 1; s <= 36; s++) {
+        const pt = cr(p0, p1, p2, p3, s/36);
+        if (pt.x <= revX + 1) cx.lineTo(pt.x, pt.y); else break;
+      }
+    }
+
+    cx.stroke();
+    cx.setLineDash([]);
+    cx.globalAlpha = 1;
+    cx.restore();
+
+    /* human path label at bottom */
+    cx.save();
+    cx.font = 'italic 10px "EB Garamond", serif';
+    cx.fillStyle = 'rgba(90,32,32,.55)';
+    cx.fillText('Perjalanan manusia — berliku, tapi selalu kembali', PAD.l, H - PAD.b + 22);
+    cx.restore();
+  }
+
+  /* ── Vertical connectors (deviation indicators) ── */
+  EVS.forEach(ev => {
+    if (xOf(ev.y) > revX || Math.abs(ev.hy) < .12) return;
+    cx.save();
+    cx.strokeStyle = 'rgba(80,52,16,.16)';
+    cx.lineWidth = 1;
+    cx.setLineDash([2,3]);
+    cx.beginPath();
+    cx.moveTo(xOf(ev.y), DY);
+    cx.lineTo(xOf(ev.y), hyOf(ev));
+    cx.stroke();
+    cx.setLineDash([]);
+    cx.restore();
+  });
+
+  /* ── EVENT DOTS ── */
+  EVS.forEach((ev, i) => {
+    const ex = xOf(ev.y);
+    if (ex > revX) return;
+    const isH = hovI === i;
+
+    /* Glow halo for covenant / fulfillment */
+    if (ev.t === 'cv' || ev.t === 'fl') {
+      const g = cx.createRadialGradient(ex, DY, 0, ex, DY, 26);
+      g.addColorStop(0, 'rgba(139,96,16,.3)');
+      g.addColorStop(1, 'transparent');
+      cx.fillStyle = g;
+      cx.beginPath(); cx.arc(ex, DY, 26, 0, Math.PI*2); cx.fill();
+    }
+
+    /* Main dot on divine line */
+    cx.save();
+    const r = ev.t==='cv'||ev.t==='fl' ? 8 : ev.t==='dv' ? 5.5 : 4;
+    if      (ev.t==='cv'||ev.t==='fl') { cx.fillStyle='#c8a028'; cx.shadowColor='rgba(200,160,40,.75)'; cx.shadowBlur=isH?18:12; }
+    else if (ev.t==='dv')              { cx.fillStyle='#9a7818'; cx.shadowBlur=0; }
+    else if (ev.t==='ms')              { cx.fillStyle='#3a6e2a'; cx.shadowBlur=0; }
+    else                               { cx.fillStyle='rgba(85,45,14,.42)'; cx.shadowBlur=0; }
+    cx.beginPath(); cx.arc(ex, DY, isH ? r+2 : r, 0, Math.PI*2); cx.fill();
+    cx.shadowBlur = 0;
+    cx.restore();
+
+    /* Human dot (for strongly deviated human events) */
+    if (ev.t==='hm' && Math.abs(ev.hy) > .1) {
+      cx.save();
+      cx.fillStyle = '#8b1a1a';
+      cx.shadowColor = 'rgba(139,26,26,.6)'; cx.shadowBlur = isH ? 14 : 7;
+      cx.beginPath(); cx.arc(ex, hyOf(ev), isH ? 7 : 5.5, 0, Math.PI*2); cx.fill();
+      cx.shadowBlur = 0;
+      cx.restore();
+    }
+
+    /* Label (always for key events, + hover) */
+    const show = ev.t==='cv'||ev.t==='fl'||ev.t==='ms'||isH;
+    if (show) {
+      const above = ev.hy > .22;
+      cx.save();
+      cx.font = (ev.t==='cv'||ev.t==='fl') ? 'italic 12px "Cormorant Garamond", serif' : '10px "Cinzel", serif';
+      cx.fillStyle = (ev.t==='cv'||ev.t==='fl') ? 'rgba(110,78,8,.95)' : 'rgba(48,34,8,.75)';
+      cx.textAlign = 'center';
+      // prevent label overflow
+      const lx = Math.max(PAD.l + 30, Math.min(W - PAD.r - 30, ex));
+      cx.fillText(ev.l, lx, above ? DY - 22 : DY - 15);
+      cx.restore();
+    }
+  });
+
+  /* ── End span brace ── */
+  if (p > .97) {
+    const fa = Math.min(1, (p-.97)/.03);
+    const by = H - PAD.b - 6;
+    cx.save();
+    cx.strokeStyle = `rgba(110,78,8,${.28*fa})`;
+    cx.lineWidth = 1;
+    cx.beginPath(); cx.moveTo(PAD.l, by); cx.lineTo(W-PAD.r, by); cx.stroke();
+    cx.font = 'italic bold 14px "Cormorant Garamond", serif';
+    cx.fillStyle = `rgba(110,78,8,${.85*fa})`;
+    cx.textAlign = 'center';
+    cx.fillText('692 tahun kesetiaan Allah ✦', W/2, by - 6);
+    cx.restore();
+  }
+}
+
+/* ── ANIMATION ── */
+let animStart = null;
+
+function startAnim() {
+  if (rafId) cancelAnimationFrame(rafId);
+  animStart = null; prog = 0; animDone = false;
+
+  function tick(now) {
+    if (!animStart) animStart = now;
+    const raw = Math.min(1, (now - animStart) / DUR);
+    // cubic ease-in-out
+    prog = raw < .5 ? 4*raw*raw*raw : 1 - Math.pow(-2*raw+2,3)/2;
+    draw(prog);
+    if (raw < 1) { rafId = requestAnimationFrame(tick); }
+    else {
+      prog = 1; animDone = true;
+      // trigger delay bars
+      document.querySelectorAll('.lmc-db').forEach(b => { b.style.width = b.dataset.w + '%'; });
+    }
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ── MOUSE HOVER ── */
+cv.addEventListener('mousemove', e => {
+  const rect = cv.getBoundingClientRect();
+  const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+
+  let found = null;
+  EVS.forEach((ev, i) => {
+    const ex = xOf(ev.y);
+    if (ex > W - PAD.r) return;
+    // Check divine dot
+    if (Math.hypot(mx-ex, my-DY) < 18) { found = i; return; }
+    // Check human dot
+    if (Math.abs(ev.hy) > .1 && Math.hypot(mx-ex, my-hyOf(ev)) < 15) found = i;
+  });
+
+  if (found !== hovI) {
+    hovI = found;
+    draw(animDone ? 1 : prog);
+
+    if (found !== null) {
+      const ev = EVS[found];
+      document.getElementById('tipT').textContent = ev.l;
+      document.getElementById('tipY').textContent = ev.y + ' SM';
+      document.getElementById('tipB').textContent = ev.b;
+      const kEl = document.getElementById('tipK');
+      kEl.textContent = ev.t==='hm' ? 'Kelemahan Manusia' : ev.t==='dv' ? 'Kesetiaan Allah' : ev.t==='cv'||ev.t==='fl' ? 'Perjanjian' : 'Tonggak Sejarah';
+      kEl.className = 'tip-k ' + (ev.t==='hm' ? 'hm' : ev.t==='ms' ? 'ms' : 'dv');
+      tip.classList.add('show');
+      cv.style.cursor = 'pointer';
+    } else {
+      tip.classList.remove('show');
+      cv.style.cursor = 'default';
+    }
+  }
+
+  if (found !== null) {
+    let tx = e.clientX + 18, ty = e.clientY - 10;
+    if (tx + 275 > window.innerWidth) tx = e.clientX - 285;
+    if (ty + 120 > window.innerHeight) ty = e.clientY - 130;
+    tip.style.left = tx + 'px';
+    tip.style.top  = ty + 'px';
+  }
+});
+cv.addEventListener('mouseleave', () => {
+  hovI = null;
+  tip.classList.remove('show');
+  draw(animDone ? 1 : prog);
+});
+
+/* ── TOUCH SUPPORT for mobile ── */
+cv.addEventListener('touchstart', e => {
+  e.preventDefault();
+  const rect = cv.getBoundingClientRect();
+  const touch = e.touches[0];
+  const mx = touch.clientX - rect.left, my = touch.clientY - rect.top;
+
+  let found = null;
+  EVS.forEach((ev, i) => {
+    const ex = xOf(ev.y);
+    if (ex > W - PAD.r) return;
+    if (Math.hypot(mx - ex, my - DY) < 26) { found = i; return; }
+    if (Math.abs(ev.hy) > .1 && Math.hypot(mx - ex, my - hyOf(ev)) < 22) found = i;
+  });
+
+  if (found !== null) {
+    hovI = found;
+    draw(animDone ? 1 : prog);
+    const ev = EVS[found];
+    // Show mobile tooltip as bottom sheet style
+    const mTip = document.getElementById('mobileTip');
+    document.getElementById('mTipT').textContent = ev.l;
+    document.getElementById('mTipY').textContent = ev.y + ' SM';
+    document.getElementById('mTipB').textContent = ev.b;
+    const kEl = document.getElementById('mTipK');
+    kEl.textContent = ev.t === 'hm' ? 'Kelemahan Manusia' : ev.t === 'dv' ? 'Kesetiaan Allah' : ev.t === 'cv' || ev.t === 'fl' ? 'Perjanjian' : 'Tonggak Sejarah';
+    kEl.className = 'tip-k ' + (ev.t === 'hm' ? 'hm' : ev.t === 'ms' ? 'ms' : 'dv');
+    mTip.classList.add('show');
+  }
+}, {passive: false});
+
+/* ── AUTO-TRIGGER when section visible ── */
+let triggered = false;
+const io = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting && !triggered) {
+    triggered = true;
+    setTimeout(startAnim, 600);
+  }
+}, {threshold: 0.25});
+io.observe(document.getElementById('scrollStage'));
+
+/* ── REPLAY button ── */
+document.getElementById('rBtn').addEventListener('click', () => {
+  triggered = true;
+  prog = 0; animDone = false;
+  document.querySelectorAll('.lmc-db').forEach(b => b.style.width = '0%');
+  setTimeout(startAnim, 80);
+});
+
+/* ── FADE-IN observer ── */
+const fiObs = new IntersectionObserver(entries => {
+  entries.forEach((en, idx) => {
+    if (en.isIntersecting) {
+      setTimeout(() => en.target.classList.add('in'), idx * 80);
+      fiObs.unobserve(en.target);
+    }
+  });
+}, {threshold: .1, rootMargin: '0px 0px -40px 0px'});
+document.querySelectorAll('.fi').forEach(el => fiObs.observe(el));
+
+/* ── Delay bar observer (per card) ── */
+document.querySelectorAll('.lmc').forEach(card => {
+  const co = new IntersectionObserver(ens => {
+    ens.forEach(en => {
+      if (en.isIntersecting) {
+        setTimeout(() => en.target.querySelectorAll('.lmc-db').forEach(b => b.style.width = b.dataset.w+'%'), 350);
+        co.unobserve(en.target);
+      }
+    });
+  }, {threshold: .3});
+  co.observe(card);
+});
+
+/* ── RESIZE ── */
+window.addEventListener('resize', () => {
+  clearTimeout(window._rt);
+  window._rt = setTimeout(() => {
+    setup();
+    draw(animDone ? 1 : prog);
+  }, 150);
+});
+
+/* ── INIT ── */
+setup();
+draw(0);
+
+/* ── Mobile tip close ── */
+document.getElementById('mTipClose').addEventListener('click', () => {
+  document.getElementById('mobileTip').classList.remove('show');
+  hovI = null;
+  draw(animDone ? 1 : prog);
+});
+</script>
+</body>
+</html>

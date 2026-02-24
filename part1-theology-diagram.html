@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Struktur Teologi — Bagian 1: Covenant of the Torch</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8CC8A;
+    --gold-dim: #8B7035;
+    --ember: #E85D2F;
+    --parchment: #F5EDD8;
+    --parchment-dark: #E8D9B5;
+    --smoke: #6B5A3E;
+    --bg: #0D0A04;
+    --bg-mid: #1A1408;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--parchment);
+    font-family: 'Crimson Pro', Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.05) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(232,93,47,0.04) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* HEADER */
+  header { text-align: center; margin-bottom: 52px; animation: fadeDown 0.8s ease both; }
+  .book-label {
+    font-family: 'Crimson Pro', serif; font-style: italic;
+    font-size: 12px; letter-spacing: 0.2em; color: var(--gold-dim);
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+  h1 {
+    font-family: 'Cinzel', serif; font-size: clamp(20px, 5vw, 36px);
+    font-weight: 600; color: var(--gold-light); letter-spacing: 0.06em;
+    line-height: 1.3; margin-bottom: 8px;
+  }
+  .subtitle { font-size: clamp(13px, 3vw, 15px); color: var(--smoke); font-style: italic; padding: 0 8px; }
+  .divider {
+    display: flex; align-items: center; gap: 16px;
+    margin: 24px auto; max-width: 280px; width: 100%;
+  }
+  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--gold-dim)); }
+  .divider::after { background: linear-gradient(to left, transparent, var(--gold-dim)); }
+  .divider-icon { color: var(--gold); font-size: 18px; }
+
+  /* SECTIONS */
+  .section { margin-bottom: 48px; animation: fadeUp 0.7s ease both; }
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.2s; }
+  .section:nth-child(4) { animation-delay: 0.3s; }
+  .section-title {
+    font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(to right, var(--gold-dim), transparent); }
+
+  .tap-hint {
+    display: none; font-size: 12px; color: var(--gold-dim); font-style: italic;
+    text-align: center; margin-bottom: 14px; letter-spacing: 0.04em;
+  }
+
+  /* INTERACTIVE ELEMENTS */
+  [data-tt] { -webkit-tap-highlight-color: rgba(201,168,76,0.15); touch-action: manipulation; }
+  [data-tt].tapped { outline: 1.5px solid var(--gold); outline-offset: 2px; }
+
+  /* CENTER NODE */
+  .center-diagram { display: flex; flex-direction: column; align-items: center; }
+  .center-node {
+    background: radial-gradient(ellipse at 40% 30%, rgba(201,168,76,0.2), rgba(201,168,76,0.05));
+    border: 1.5px solid var(--gold); border-radius: 6px; padding: 18px 28px;
+    text-align: center; cursor: pointer; transition: all 0.3s ease;
+    box-shadow: 0 0 30px rgba(201,168,76,0.1), inset 0 1px 0 rgba(201,168,76,0.2);
+    width: 100%; max-width: 360px;
+  }
+  .center-node:hover, .center-node.tapped {
+    box-shadow: 0 0 50px rgba(201,168,76,0.25), inset 0 1px 0 rgba(201,168,76,0.3);
+    transform: translateY(-2px);
+  }
+  .center-node .node-icon { font-size: 26px; margin-bottom: 6px; }
+  .center-node .node-title { font-family: 'Cinzel', serif; font-size: 15px; color: var(--gold-light); letter-spacing: 0.08em; }
+  .center-node .node-sub { font-size: 12px; font-style: italic; color: var(--smoke); margin-top: 4px; }
+
+  .connector-v { width: 2px; height: 24px; background: linear-gradient(to bottom, var(--gold-dim), transparent); margin: 0 auto; }
+
+  /* BRANCH ROW */
+  .branch-row { display: grid; grid-template-columns: 1fr auto 1fr; width: 100%; max-width: 800px; align-items: start; }
+  .branch-col { display: flex; flex-direction: column; align-items: center; }
+  .connector-h-wrapper { display: flex; align-items: flex-start; height: 30px; }
+  .connector-h { height: 2px; background: linear-gradient(to right, var(--gold-dim), transparent); width: 100%; margin-top: 14px; }
+  .connector-h.reverse { background: linear-gradient(to left, var(--gold-dim), transparent); }
+
+  .branch-node {
+    border: 1px solid var(--gold-dim); border-radius: 6px; padding: 14px 16px;
+    text-align: center; cursor: pointer; transition: all 0.3s ease;
+    background: rgba(201,168,76,0.03); width: 100%;
+    min-height: 48px; display: flex; flex-direction: column; justify-content: center;
+  }
+  .branch-node:hover, .branch-node.tapped {
+    border-color: var(--gold); background: rgba(201,168,76,0.08);
+    transform: translateY(-2px); box-shadow: 0 4px 20px rgba(201,168,76,0.12);
+  }
+  .branch-node .node-title { font-family: 'Cinzel', serif; font-size: 13px; color: var(--gold-light); letter-spacing: 0.05em; margin-bottom: 6px; }
+  .branch-node .node-desc { font-size: 13px; color: var(--smoke); line-height: 1.5; font-style: italic; }
+  .branch-node .verse-tag {
+    display: inline-block; font-size: 11px; background: rgba(201,168,76,0.12);
+    color: var(--gold-dim); border-radius: 3px; padding: 2px 7px; margin-top: 7px; letter-spacing: 0.04em;
+  }
+
+  /* REKONSILIASI CHILD */
+  .child-connector { display: flex; align-items: flex-start; gap: 0; margin-top: 10px; padding-left: 20px; width: 100%; }
+  .child-line { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; padding-top: 2px; }
+  .child-line-v  { width: 2px; height: 14px; background: var(--gold-dim); }
+  .child-line-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold-dim); }
+  .child-line-v2 { width: 2px; height: 8px; background: var(--gold-dim); }
+  .child-content { flex: 1; padding-left: 10px; }
+  .child-label { font-size: 10px; color: var(--ember); letter-spacing: 0.12em; margin-bottom: 4px; font-family: 'Cinzel', serif; }
+
+  /* COVENANT CARDS */
+  .covenant-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .covenant-card {
+    border: 1px solid; border-radius: 6px; padding: 18px 16px;
+    cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden; min-height: 48px;
+  }
+  .covenant-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
+  .covenant-card.karya { border-color: rgba(100,160,230,0.3); background: rgba(100,160,230,0.04); }
+  .covenant-card.karya::before { background: linear-gradient(to right, transparent, #64A0E6, transparent); }
+  .covenant-card.karya .card-icon { color: #64A0E6; }
+  .covenant-card.karya .card-title { color: #9BC5F0; }
+  .covenant-card.penebusan { border-color: rgba(232,93,47,0.3); background: rgba(232,93,47,0.04); }
+  .covenant-card.penebusan::before { background: linear-gradient(to right, transparent, var(--ember), transparent); }
+  .covenant-card.penebusan .card-icon { color: var(--ember); }
+  .covenant-card.penebusan .card-title { color: #F0956B; }
+  .covenant-card.anugerah { border-color: rgba(201,168,76,0.35); background: rgba(201,168,76,0.05); }
+  .covenant-card.anugerah::before { background: linear-gradient(to right, transparent, var(--gold), transparent); }
+  .covenant-card.anugerah .card-icon { color: var(--gold); }
+  .covenant-card.anugerah .card-title { color: var(--gold-light); }
+  .covenant-card:hover, .covenant-card.tapped { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+  .card-icon { font-size: 22px; margin-bottom: 8px; }
+  .card-title { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 0.06em; margin-bottom: 6px; }
+  .card-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--smoke); margin-bottom: 8px; }
+  .card-desc { font-size: 13px; color: var(--smoke); line-height: 1.6; }
+  .card-parties { margin-top: 10px; font-size: 12px; color: var(--gold-dim); font-style: italic; }
+
+  /* TIMELINE */
+  .timeline { position: relative; }
+  .timeline-line {
+    position: absolute; left: 50%; top: 20px; bottom: 20px; width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--gold-dim) 10%, var(--gold-dim) 90%, transparent);
+    transform: translateX(-50%);
+  }
+  .timeline-items { display: flex; flex-direction: column; gap: 8px; position: relative; }
+  .timeline-item {
+    display: grid; grid-template-columns: 1fr 48px 1fr;
+    align-items: center; cursor: pointer; transition: all 0.2s ease; min-height: 48px;
+  }
+  .timeline-item:hover .tl-content,
+  .timeline-item.tapped .tl-content { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+  .tl-content { border: 1px solid var(--gold-dim); border-radius: 5px; padding: 10px 13px; background: rgba(201,168,76,0.03); transition: all 0.25s ease; }
+  .tl-content.right { text-align: right; }
+  .tl-content.empty { border: none; background: transparent; }
+  .tl-title { font-family: 'Cinzel', serif; font-size: 12px; color: var(--gold-light); margin-bottom: 3px; }
+  .tl-text { font-size: 12px; color: var(--smoke); font-style: italic; line-height: 1.4; }
+  .tl-ref { font-size: 11px; color: var(--gold-dim); margin-top: 3px; }
+  .tl-dot-wrapper { display: flex; justify-content: center; align-items: center; }
+  .tl-dot {
+    width: 10px; height: 10px; border-radius: 50%; background: var(--gold-dim);
+    border: 2px solid var(--bg); box-shadow: 0 0 0 1px var(--gold-dim);
+    transition: all 0.25s ease; flex-shrink: 0;
+  }
+  .tl-dot.special { width: 14px; height: 14px; background: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 0 12px rgba(201,168,76,0.5); }
+  .timeline-item:hover .tl-dot,
+  .timeline-item.tapped .tl-dot { background: var(--gold); box-shadow: 0 0 12px rgba(201,168,76,0.5), 0 0 0 1px var(--gold); }
+
+  /* 7 UCAPAN DI SALIB */
+  .cross-section { display: flex; gap: 28px; align-items: flex-start; }
+  .cross-visual { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; padding-top: 40px; }
+  .cross-svg { width: 80px; opacity: 0.85; }
+  .sayings-list { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+  .saying-legend {
+    font-size: 12px; color: var(--gold-dim); font-style: italic; margin-bottom: 10px;
+    padding: 6px 10px; border-left: 2px solid var(--gold-dim); line-height: 1.5;
+    background: rgba(201,168,76,0.03); border-radius: 0 4px 4px 0;
+  }
+  .saying-item {
+    display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px;
+    border-left: 2px solid transparent; border-radius: 0 5px 5px 0;
+    transition: all 0.25s ease; cursor: pointer; background: rgba(201,168,76,0.02); min-height: 48px;
+  }
+  .saying-item:hover, .saying-item.tapped { border-left-color: var(--ember); background: rgba(232,93,47,0.05); }
+  .saying-num { font-family: 'Cinzel', serif; font-size: 11px; color: var(--ember); width: 22px; flex-shrink: 0; padding-top: 3px; line-height: 1.2; }
+  .saying-text { flex: 1; }
+  .saying-quote { font-size: 13px; font-style: italic; color: var(--parchment-dark); line-height: 1.5; margin-bottom: 3px; }
+  .saying-ref { font-size: 12px; color: var(--gold-dim); letter-spacing: 0.03em; }
+
+  /* MAKNA GRID */
+  .meaning-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  /* MODAL (mobile bottom sheet) */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 200;
+    display: flex; align-items: flex-end; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+  }
+  .modal-overlay.visible { opacity: 1; pointer-events: all; }
+  .modal-sheet {
+    background: var(--bg-mid); border: 1px solid var(--gold-dim); border-bottom: none;
+    border-radius: 16px 16px 0 0; padding: 20px 24px;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+    width: 100%; max-width: 640px; max-height: 65vh; overflow-y: auto;
+    transform: translateY(100%); transition: transform 0.3s ease;
+    position: relative;
+  }
+  .modal-overlay.visible .modal-sheet { transform: translateY(0); }
+  .modal-handle { width: 36px; height: 4px; background: var(--gold-dim); border-radius: 2px; margin: 0 auto 16px; }
+  .modal-title { font-family: 'Cinzel', serif; font-size: 13px; color: var(--gold); letter-spacing: 0.08em; margin-bottom: 12px; line-height: 1.5; padding-right: 28px; }
+  .modal-body { font-size: 15px; color: var(--parchment-dark); line-height: 1.75; }
+  .modal-close { position: absolute; top: 20px; right: 20px; background: none; border: none; color: var(--gold-dim); font-size: 20px; cursor: pointer; padding: 4px; line-height: 1; }
+
+  /* DESKTOP TOOLTIP */
+  .tooltip {
+    position: fixed; background: var(--bg-mid); border: 1px solid var(--gold-dim);
+    border-radius: 8px; padding: 14px 18px; max-width: 300px;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.6); pointer-events: none;
+    opacity: 0; transition: opacity 0.2s ease; z-index: 100;
+    font-size: 13px; line-height: 1.6; color: var(--parchment-dark);
+  }
+  .tooltip.visible { opacity: 1; }
+  .tooltip-title { font-family: 'Cinzel', serif; font-size: 12px; color: var(--gold); margin-bottom: 6px; letter-spacing: 0.08em; }
+
+  /* FOOTER */
+  footer { text-align: center; margin-top: 60px; padding-top: 24px; border-top: 1px solid rgba(201,168,76,0.1); font-size: 12px; color: var(--gold-dim); font-style: italic; letter-spacing: 0.08em; line-height: 1.6; }
+  .footer-mobile { display: none; }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp   { from { opacity: 0; transform: translateY(20px);  } to { opacity: 1; transform: translateY(0); } }
+  .flame { display: inline-block; animation: flicker 2s ease-in-out infinite alternate; }
+  @keyframes flicker {
+    0%   { filter: drop-shadow(0 0 6px rgba(232,93,47,0.8)); }
+    100% { filter: drop-shadow(0 0 14px rgba(201,168,76,0.9)); }
+  }
+
+  /* ── TABLET ≤768px ── */
+  @media (max-width: 768px) {
+    .page { padding: 32px 16px 72px; }
+    .covenant-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .meaning-grid  { grid-template-columns: 1fr 1fr; gap: 12px; }
+  }
+
+  /* ── MOBILE ≤600px ── */
+  @media (max-width: 600px) {
+    .page { padding: 28px 14px 64px; }
+    .tap-hint { display: block; }
+    .footer-desktop { display: none; }
+    .footer-mobile  { display: inline; }
+
+    .covenant-grid { grid-template-columns: 1fr; gap: 10px; }
+    .meaning-grid  { grid-template-columns: 1fr; gap: 10px; }
+
+    /* Branch diagram → vertical stack */
+    .branch-row { grid-template-columns: 1fr; gap: 10px; max-width: 100%; }
+    .connector-h-wrapper { display: none; }
+    .branch-center-dot   { display: none !important; }
+
+    /* Child node: less indent */
+    .child-connector { padding-left: 8px; }
+
+    /* Cross section → stack */
+    .cross-section { flex-direction: column; gap: 12px; }
+    .cross-visual { padding-top: 0; flex-direction: row; gap: 14px; align-items: center; }
+    .cross-svg { width: 50px; }
+
+    /* Timeline → single-column */
+    .timeline-line { display: none; }
+    .timeline-item { grid-template-columns: 28px 1fr; min-height: unset; }
+    .tl-dot-wrapper { grid-column: 1; grid-row: 1; align-items: flex-start; padding-top: 14px; }
+    .tl-content { grid-column: 2; grid-row: 1; text-align: left !important; }
+    .tl-content.empty { display: none; }
+
+    /* Font minimums */
+    .tl-title  { font-size: 13px; }
+    .tl-text   { font-size: 13px; }
+    .tl-ref    { font-size: 12px; }
+    .card-label { font-size: 12px; }
+    .saying-ref { font-size: 12px; }
+    .section-title { font-size: 11px; letter-spacing: 0.15em; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Desktop tooltip -->
+<div class="tooltip" id="tooltip">
+  <div class="tooltip-title" id="tt-title"></div>
+  <div id="tt-body"></div>
+</div>
+
+<!-- Mobile bottom-sheet modal -->
+<div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-text">
+  <div class="modal-sheet">
+    <button class="modal-close" id="modal-close" aria-label="Tutup">✕</button>
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="modal-title-text"></div>
+    <div class="modal-body"  id="modal-body"></div>
+  </div>
+</div>
+
+<div class="page">
+
+  <header>
+    <div class="book-label">The Covenant of the Torch — Abraham Park</div>
+    <h1>Struktur Teologi<br>Bagian Satu</h1>
+    <p class="subtitle">Perjanjian Obor dan Administrasi Allah dalam Sejarah Penebusan</p>
+    <div class="divider"><span class="divider-icon flame">🔥</span></div>
+  </header>
+
+  <!-- ═══ BAB 1: PUSAT PENEBUSAN ═══ -->
+  <div class="section">
+    <div class="section-title">Bab 1 — Pusat Administrasi Penebusan</div>
+    <div class="tap-hint">Ketuk setiap elemen untuk keterangan lebih lanjut</div>
+
+    <div class="center-diagram">
+      <div class="center-node"
+           data-tt-title="Yesus Kristus — Pusat Sejarah Penebusan"
+           data-tt="Seluruh sejarah berpusat, terpenuhi, dan akan diselesaikan melalui Yesus Kristus. Ia adalah 'misteri Allah' (Kol 1:26–27) — tersembunyi sejak zaman dahulu, namun kini dinyatakan kepada orang-orang kudus.">
+        <div class="node-icon flame">✝</div>
+        <div class="node-title">Yesus Kristus</div>
+        <div class="node-sub">Pusat Administrasi Penebusan • Kol 1:26–27</div>
+      </div>
+
+      <div class="connector-v"></div>
+
+      <div class="branch-row">
+        <!-- Kiri: Karya Pendamaian + Rekonsiliasi sebagai hasil -->
+        <div class="branch-col">
+          <div class="connector-h-wrapper" style="justify-content:flex-end">
+            <div class="connector-h reverse" style="width:80%"></div>
+          </div>
+          <div class="connector-v" style="height:14px"></div>
+          <div class="branch-node"
+               data-tt-title="Karya Pendamaian (Atonement)"
+               data-tt="Yesus menanggung hukuman dosa di kayu salib — menggenapi seluruh rencana keselamatan. 'It is finished' (Yoh 19:30) bukan akhir yang tidak lengkap, melainkan penyempurnaan penuh dari rencana yang telah ditetapkan.">
+            <div class="node-title">Karya Pendamaian</div>
+            <div class="node-desc">Penebusan melalui darah-Nya yang berharga — sekali untuk selamanya</div>
+            <span class="verse-tag">Ibr 9:12 · 1Ptr 1:18–19</span>
+          </div>
+          <div class="child-connector">
+            <div class="child-line">
+              <div class="child-line-v"></div>
+              <div class="child-line-dot"></div>
+              <div class="child-line-v2"></div>
+            </div>
+            <div class="child-content">
+              <div class="branch-node"
+                   style="border-color:rgba(201,168,76,0.2);background:rgba(201,168,76,0.02);"
+                   data-tt-title="Rekonsiliasi Allah–Manusia — Hasil Karya Pendamaian"
+                   data-tt="Rekonsiliasi adalah HASIL dari Karya Pendamaian — bukan konsep yang berdiri sendiri. Dosa menjadikan manusia musuh Allah (Rm 5:10). Melalui darah Kristus di kayu salib, permusuhan itu dihapus dan manusia diperdamaikan dengan Allah (2Kor 5:18; Kol 1:20–22).">
+                <div class="child-label">↳ HASIL</div>
+                <div class="node-title">Rekonsiliasi</div>
+                <div class="node-desc">Manusia yang tadinya musuh Allah kini diperdamaikan</div>
+                <span class="verse-tag">2Kor 5:18 · Kol 1:20</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tengah dot (desktop only) -->
+        <div class="branch-center-dot" style="display:flex;flex-direction:column;align-items:center;padding-top:28px">
+          <div style="width:2px;height:100%;background:linear-gradient(to bottom,var(--gold-dim),transparent)"></div>
+        </div>
+
+        <!-- Kanan: Predestinasi & Injil -->
+        <div class="branch-col">
+          <div class="connector-h-wrapper" style="justify-content:flex-start">
+            <div class="connector-h" style="width:80%"></div>
+          </div>
+          <div class="connector-v" style="height:14px"></div>
+          <div class="branch-node"
+               data-tt-title="Predestinasi Kekal"
+               data-tt="Sebelum dunia dijadikan, Allah telah memilih orang-orang yang akan diselamatkan dalam Kristus (Ef 1:4–5). Ini bukan berdasarkan perbuatan manusia, melainkan kehendak Allah yang berdaulat semata.">
+            <div class="node-title">Predestinasi Kekal</div>
+            <div class="node-desc">Dipilih dalam Kristus sebelum dunia dijadikan</div>
+            <span class="verse-tag">Ef 1:4–5 · Rm 8:29–30</span>
+          </div>
+          <div class="connector-v" style="height:12px"></div>
+          <div class="branch-node"
+               data-tt-title="Pemberitaan Injil kepada Bangsa-Bangsa"
+               data-tt="Karya Kristus tidak terbatas pada bangsa Yahudi. Allah menghendaki kekayaan misteri-Nya dinyatakan di antara bangsa-bangsa (Kol 1:27). Baik Yahudi maupun Yunani, satu dalam Kristus (Gal 3:28).">
+            <div class="node-title">Injil untuk Segala Bangsa</div>
+            <div class="node-desc">Keselamatan melintasi batas suku dan bangsa</div>
+            <span class="verse-tag">Gal 3:28 · Rm 1:16</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 7 UCAPAN DI SALIB ═══ -->
+  <div class="section">
+    <div class="section-title">Tujuh Ucapan Kristus di Kayu Salib</div>
+
+    <div class="cross-section">
+      <div class="cross-visual">
+        <svg class="cross-svg" viewBox="0 0 90 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cg" x1="45" y1="0" x2="45" y2="130" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#C9A84C"/>
+              <stop offset="100%" stop-color="#8B7035"/>
+            </linearGradient>
+            <filter id="glow2">
+              <feGaussianBlur stdDeviation="2" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <rect x="38" y="10" width="14" height="110" rx="2" fill="url(#cg)" opacity="0.7"/>
+          <rect x="10" y="34" width="70" height="14" rx="2" fill="url(#cg)" opacity="0.7"/>
+          <circle cx="45" cy="41" r="8" fill="rgba(232,93,47,0.2)" filter="url(#glow2)"/>
+        </svg>
+        <div style="font-size:12px;color:var(--smoke);font-style:italic;text-align:center;margin-top:10px;line-height:1.5;">6 jam<br>di salib<br>Yoh 19:30</div>
+      </div>
+
+      <div class="sayings-list">
+        <div class="saying-legend">★ = dibahas eksplisit dalam Bagian 1 &nbsp;·&nbsp; Lainnya: tradisi teologi (Alkitab)</div>
+
+        <div class="saying-item" data-tt-title="★ Ucapan ke-1: Pengampunan — dibahas dalam Bagian 1" data-tt="Dibahas eksplisit oleh Abraham Park sebagai 'proklamasi pendamaian pertama' — proklamasi agape tanpa syarat. Yesus mendoakan pengampunan bahkan untuk orang-orang yang menyalibkan-Nya (Luk 23:34).">
+          <div class="saying-num" style="color:var(--gold)">I ★</div>
+          <div class="saying-text">
+            <div class="saying-quote">"Bapa, ampunilah mereka, sebab mereka tidak tahu apa yang mereka perbuat."</div>
+            <div class="saying-ref">Luk 23:34 — Proklamasi Pengampunan</div>
+          </div>
+        </div>
+
+        <div class="saying-item" data-tt-title="Ucapan ke-2: Keselamatan" data-tt="Kepada penjahat yang bertobat di sebelah-Nya. Menunjukkan bahwa keselamatan tersedia bahkan di detik terakhir kehidupan. [Tidak dibahas secara eksplisit dalam Bagian 1 buku ini]">
+          <div class="saying-num">II</div>
+          <div class="saying-text">
+            <div class="saying-quote">"Hari ini engkau akan bersama Aku di dalam Firdaus."</div>
+            <div class="saying-ref">Luk 23:43 — Janji Keselamatan</div>
+          </div>
+        </div>
+
+        <div class="saying-item" data-tt-title="Ucapan ke-3: Kasih kepada Ibu" data-tt="Yesus menyerahkan Maria kepada Yohanes untuk dirawat. Bahkan di saat penderitaan-Nya sendiri, Ia memikirkan orang lain. [Tidak dibahas secara eksplisit dalam Bagian 1 buku ini]">
+          <div class="saying-num">III</div>
+          <div class="saying-text">
+            <div class="saying-quote">"Ibu, inilah anakmu... Inilah ibumu."</div>
+            <div class="saying-ref">Yoh 19:26–27 — Kasih &amp; Tanggung Jawab</div>
+          </div>
+        </div>
+
+        <div class="saying-item" data-tt-title="Ucapan ke-4: Ditinggalkan" data-tt="Antara jam ke-6 dan ke-9, kegelapan meliputi bumi. Yesus menanggung penghakiman ilahi — dipisahkan dari Bapa karena dosa manusia. [Tidak dibahas secara eksplisit dalam Bagian 1 buku ini]">
+          <div class="saying-num">IV</div>
+          <div class="saying-text">
+            <div class="saying-quote">"Allah-Ku, Allah-Ku, mengapa Engkau meninggalkan Aku?"</div>
+            <div class="saying-ref">Mat 27:46 — Menanggung Murka Ilahi</div>
+          </div>
+        </div>
+
+        <div class="saying-item" data-tt-title="Ucapan ke-5: Haus" data-tt="Menggenapi nubuat Mazmur 69:21. Penderitaan fisik Yesus adalah nyata — Ia benar-benar menjadi manusia untuk menebus manusia. [Tidak dibahas secara eksplisit dalam Bagian 1 buku ini]">
+          <div class="saying-num">V</div>
+          <div class="saying-text">
+            <div class="saying-quote">"Aku haus."</div>
+            <div class="saying-ref">Yoh 19:28 — Menggenapi Nubuat (Mzm 69:21)</div>
+          </div>
+        </div>
+
+        <div class="saying-item" data-tt-title="★ Ucapan ke-6: Selesai — dibahas dalam Bagian 1" data-tt="Dibahas eksplisit oleh Abraham Park. Kata 'τετέλεσται' adalah perfect tense — bukan akhir yang tidak lengkap, melainkan penyempurnaan penuh rencana yang telah ditetapkan. Karya penebusan tuntas dan berlaku untuk selamanya (Yoh 19:30).">
+          <div class="saying-num" style="color:var(--gold)">VI ★</div>
+          <div class="saying-text">
+            <div class="saying-quote">"Sudah selesai." (τετέλεσται)</div>
+            <div class="saying-ref">Yoh 19:30 — Penyempurnaan Penebusan</div>
+          </div>
+        </div>
+
+        <div class="saying-item" data-tt-title="Ucapan ke-7: Penyerahan Diri" data-tt="Yesus menyerahkan roh-Nya kepada Bapa secara sukarela. Ia tidak direnggut kematian — Ia sendiri yang memilih saat itu (Luk 23:46). [Disebutkan singkat dalam Bagian 1, tidak dibahas mendalam]">
+          <div class="saying-num">VII</div>
+          <div class="saying-text">
+            <div class="saying-quote">"Bapa, ke dalam tangan-Mu Kuserahkan nyawa-Ku."</div>
+            <div class="saying-ref">Luk 23:46 — Penyerahan yang Sukarela</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 3 JENIS PERJANJIAN ═══ -->
+  <div class="section">
+    <div class="section-title">Bab 2 — Tiga Jenis Perjanjian dalam Sejarah Penebusan</div>
+
+    <div class="covenant-grid">
+      <div class="covenant-card karya"
+           data-tt-title="Perjanjian Karya (Covenant of Works)"
+           data-tt="Dibuat antara Allah dan Adam (mewakili seluruh umat manusia). Adam melanggarnya dengan memakan buah yang dilarang. Akibatnya: penghakiman, pengusiran dari Eden, dan kematian (Kej 3:24). Perjanjian ini tidak dapat lagi dipenuhi oleh manusia yang jatuh.">
+        <div class="card-icon">🌿</div>
+        <div class="card-label">Perjanjian Pertama</div>
+        <div class="card-title">Perjanjian Karya</div>
+        <div class="card-desc">Kehidupan Adam tergantung pada ketaatannya. Dilanggar → kejatuhan manusia.</div>
+        <div class="card-parties">Allah ↔ Adam · Hos 6:7 · Kej 2:17</div>
+      </div>
+
+      <div class="covenant-card penebusan"
+           data-tt-title="Perjanjian Penebusan (Covenant of Redemption)"
+           data-tt="Dibuat antara Allah Bapa dan Yesus Kristus sejak kekekalan. Allah Bapa menuntut dua hal dari Yesus Kristus: (1) menjadi manusia sebagai benih perempuan (Gal 4:4–5), dan (2) menanggung hukuman dosa di kayu salib sehingga memenuhi tuntutan hukum (Gal 3:10–13). Inisiatif sepenuhnya dari Allah Bapa — bukan dari Kristus sendiri.">
+        <div class="card-icon flame">🔥</div>
+        <div class="card-label">Perjanjian Kekal</div>
+        <div class="card-title">Perjanjian Penebusan</div>
+        <div class="card-desc">Allah Bapa menuntut dua hal dari Kristus untuk menyelamatkan manusia yang jatuh.</div>
+        <div class="card-parties">Allah Bapa ↔ Kristus · Ef 1:4 · Ibr 7:22</div>
+      </div>
+
+      <div class="covenant-card anugerah"
+           data-tt-title="Perjanjian Anugerah (Covenant of Grace)"
+           data-tt="Dibuat antara Allah dan manusia yang berdosa. Berlandaskan Perjanjian Penebusan — diselamatkan semata oleh iman kepada Yesus Kristus. Bahkan iman itu pun adalah anugerah Allah (Ef 2:8). Perjanjian ini muncul dalam berbagai bentuk sepanjang sejarah penebusan — dari PL hingga PB.">
+        <div class="card-icon">✨</div>
+        <div class="card-label">Sepanjang Sejarah Penebusan</div>
+        <div class="card-title">Perjanjian Anugerah</div>
+        <div class="card-desc">Keselamatan diberikan cuma-cuma melalui iman kepada Kristus. Murni anugerah.</div>
+        <div class="card-parties">Allah ↔ Manusia Berdosa · Ef 2:8 · Yoh 3:15</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 7 PERJANJIAN ABRAHAM ═══ -->
+  <div class="section">
+    <div class="section-title">Tujuh Perjanjian Allah dengan Abraham</div>
+
+    <div class="timeline">
+      <div class="timeline-line"></div>
+      <div class="timeline-items">
+
+        <div class="timeline-item" data-tt-title="Panggilan &amp; Janji Pertama (Kej 12:1–3)" data-tt="Allah memanggil Abraham keluar dari Ur-Kasdim dan berjanji menjadikannya bangsa yang besar, memberkati dia, dan menjadikan namanya termasyhur. 'Semua kaum di muka bumi akan mendapat berkat melaluimu.'">
+          <div class="tl-content right">
+            <div class="tl-title">Panggilan &amp; Janji Pertama</div>
+            <div class="tl-text">Keluar dari Ur-Kasdim — janji menjadi bangsa besar</div>
+            <div class="tl-ref">Kejadian 12:1–3</div>
+          </div>
+          <div class="tl-dot-wrapper"><div class="tl-dot"></div></div>
+          <div class="tl-content empty"></div>
+        </div>
+
+        <div class="timeline-item" data-tt-title="Janji Tanah Kanaan Pertama (Kej 12:7)" data-tt="Setelah Abraham tiba di Sikhem, Allah menampakkan diri dan berjanji memberikan tanah itu kepada keturunannya.">
+          <div class="tl-content empty"></div>
+          <div class="tl-dot-wrapper"><div class="tl-dot"></div></div>
+          <div class="tl-content">
+            <div class="tl-title">Janji Tanah Kanaan I</div>
+            <div class="tl-text">Penampakan Allah di Sikhem</div>
+            <div class="tl-ref">Kejadian 12:7</div>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-tt-title="Janji Tanah &amp; Keturunan (Kej 13:15–18)" data-tt="Allah mengkonfirmasi ulang janji tanah dan keturunan setelah Abraham berpisah dari Lot. Tanah akan diberikan kepada Abraham dan keturunannya untuk selamanya.">
+          <div class="tl-content right">
+            <div class="tl-title">Janji Tanah &amp; Keturunan</div>
+            <div class="tl-text">Dikonfirmasi ulang setelah perpisahan dengan Lot</div>
+            <div class="tl-ref">Kejadian 13:15–18</div>
+          </div>
+          <div class="tl-dot-wrapper"><div class="tl-dot"></div></div>
+          <div class="tl-content empty"></div>
+        </div>
+
+        <div class="timeline-item" data-tt-title="⭐ Perjanjian Obor — Puncak (Kej 15)" data-tt="PERJANJIAN OBOR: Melalui upacara belah binatang, Allah sendiri — dalam wujud obor menyala yang melambangkan kehadiran-Nya (Kel 13:21; 19:18) — yang melewati di antara potongan binatang. Ini membuktikan bahwa Allah sendiri yang menjamin perjanjian ini, bukan Abraham. Mencakup: masuknya Kanaan dalam generasi keempat, dan batas wilayah Kanaan (Kej 15:16, 18).">
+          <div class="tl-content empty"></div>
+          <div class="tl-dot-wrapper"><div class="tl-dot special"></div></div>
+          <div class="tl-content">
+            <div class="tl-title">🔥 Perjanjian Obor</div>
+            <div class="tl-text">Allah sendiri yang lewat di antara potongan binatang — puncak perjanjian</div>
+            <div class="tl-ref">Kejadian 15 — Inti Buku Ini</div>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-tt-title="Perjanjian Sunat (Kej 17:9–14)" data-tt="Allah menetapkan sunat sebagai tanda perjanjian-Nya. Abraham menjadi 'bapa banyak bangsa' (bukan lagi Abram). Perjanjian ini kekal.">
+          <div class="tl-content right">
+            <div class="tl-title">Perjanjian Sunat</div>
+            <div class="tl-text">Tanda perjanjian kekal — Abraham menjadi bapa banyak bangsa</div>
+            <div class="tl-ref">Kejadian 17:9–14</div>
+          </div>
+          <div class="tl-dot-wrapper"><div class="tl-dot"></div></div>
+          <div class="tl-content empty"></div>
+        </div>
+
+        <div class="timeline-item" data-tt-title="Janji Kelahiran Ishak (Kej 18:10)" data-tt="Allah berjanji bahwa Sara akan melahirkan seorang putra — Ishak — pada waktu yang ditentukan. Sara tertawa tidak percaya, namun Allah menegaskan: 'Adakah sesuatu yang terlalu sulit bagi Allah?'">
+          <div class="tl-content empty"></div>
+          <div class="tl-dot-wrapper"><div class="tl-dot"></div></div>
+          <div class="tl-content">
+            <div class="tl-title">Janji Kelahiran Ishak</div>
+            <div class="tl-text">Konfirmasi kelahiran putra perjanjian</div>
+            <div class="tl-ref">Kejadian 18:10</div>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-tt-title="Konfirmasi Akhir Semua Perjanjian (Kej 22:15–18)" data-tt="Setelah Abraham siap mempersembahkan Ishak, Allah bersumpah demi diri-Nya sendiri untuk mengkonfirmasi semua perjanjian sebelumnya. Ini adalah penyegelan terakhir dan paling kuat dari seluruh perjanjian dengan Abraham. 'Oleh Aku sendiri Aku bersumpah.'">
+          <div class="tl-content right">
+            <div class="tl-title">Konfirmasi Akhir Semua Perjanjian</div>
+            <div class="tl-text">Setelah pengorbanan Ishak — sumpah Allah demi diri-Nya sendiri</div>
+            <div class="tl-ref">Kejadian 22:15–18</div>
+          </div>
+          <div class="tl-dot-wrapper"><div class="tl-dot"></div></div>
+          <div class="tl-content empty"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ MAKNA PERJANJIAN OBOR ═══ -->
+  <div class="section">
+    <div class="section-title">Makna Perjanjian Obor dalam Sejarah Penebusan</div>
+
+    <div class="meaning-grid">
+      <div class="branch-node" data-tt-title="Makna Historis" data-tt="Secara historis, perjanjian obor menjanjikan pemulihan bangsa Israel — keluarnya dari perbudakan Mesir, perjalanan 40 tahun di padang gurun, dan penaklukan Kanaan dalam generasi keempat (Kej 15:16).">
+        <div class="node-title">Makna Historis</div>
+        <div class="node-desc" style="font-size:13px;line-height:1.6">Pemulihan bangsa Israel: keluar dari Mesir, padang gurun, dan penaklukan Kanaan dalam generasi keempat.</div>
+        <span class="verse-tag">Kej 15:16</span>
+      </div>
+      <div class="branch-node" data-tt-title="Makna Penebusan" data-tt="Secara teologis, perjanjian obor melampaui keturunan jasmani Abraham. Ini adalah janji bagi semua keturunan rohani Abraham — mereka yang diselamatkan melalui iman kepada Yesus Kristus. Janji tanah Kanaan mengarah pada janji Kerajaan Surga (Rm 9:7–8; Gal 3:7, 27–29).">
+        <div class="node-title">Makna Penebusan</div>
+        <div class="node-desc" style="font-size:13px;line-height:1.6">Melampaui keturunan jasmani — janji keselamatan bagi semua yang beriman kepada Kristus.</div>
+        <span class="verse-tag">Rm 9:7–8 · Gal 3:27–29</span>
+      </div>
+      <div class="branch-node" data-tt-title="Simbolisme: Obor Menyala" data-tt="Obor menyala melambangkan kehadiran Allah sendiri (Kel 13:21; 19:18). Bahwa Allah-lah yang melewati di antara potongan binatang merupakan deklarasi bahwa Ia sendiri yang menjamin — bukan manusia — pemenuhan perjanjian ini.">
+        <div class="node-title">Simbolisme Obor Menyala</div>
+        <div class="node-desc" style="font-size:13px;line-height:1.6">Obor = kehadiran Allah. Allah sendiri yang melewati belahan binatang, menjamin perjanjian ini.</div>
+        <span class="verse-tag">Kej 15:17 · Yer 34:18</span>
+      </div>
+      <div class="branch-node" data-tt-title="Perjanjian Kekal yang Masih Aktif" data-tt="Perjanjian obor bukan sekadar peristiwa masa lalu. Ia tetap berlaku untuk orang percaya yang menantikan Kerajaan Allah. Mzm 105:8–10 menyatakan bahwa Allah mengingat perjanjian-Nya selama-lamanya — sampai seribu keturunan.">
+        <div class="node-title">Perjanjian yang Masih Aktif</div>
+        <div class="node-desc" style="font-size:13px;line-height:1.6">"Ia mengingat perjanjian-Nya selama-lamanya... sampai seribu keturunan." Berlaku bagi orang percaya masa kini.</div>
+        <span class="verse-tag">Mzm 105:8–10</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span class="footer-desktop">Arahkan kursor ke setiap elemen untuk keterangan &nbsp;·&nbsp; </span>
+    <span class="footer-mobile">Ketuk elemen untuk keterangan &nbsp;·&nbsp; </span>
+    Bagian 1: The Covenant of the Torch — Abraham Park
+  </footer>
+
+</div>
+
+<script>
+  const isMobile = () => window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
+  const tooltip  = document.getElementById('tooltip');
+  const ttTitle  = document.getElementById('tt-title');
+  const ttBody   = document.getElementById('tt-body');
+  const modal      = document.getElementById('modal');
+  const modalTitle = document.getElementById('modal-title-text');
+  const modalBody  = document.getElementById('modal-body');
+  const modalClose = document.getElementById('modal-close');
+
+  function openModal(title, body) {
+    modalTitle.textContent = title;
+    modalBody.textContent  = body;
+    modal.classList.add('visible');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    modal.classList.remove('visible');
+    document.body.style.overflow = '';
+  }
+
+  modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+  // Swipe-down to dismiss
+  let _ty = 0;
+  const sheet = modal.querySelector('.modal-sheet');
+  sheet.addEventListener('touchstart', e => { _ty = e.touches[0].clientY; }, { passive: true });
+  sheet.addEventListener('touchend',   e => { if (e.changedTouches[0].clientY - _ty > 60) closeModal(); }, { passive: true });
+
+  function posTooltip(e) {
+    const m = 14, tw = tooltip.offsetWidth, th = tooltip.offsetHeight;
+    let x = e.clientX + m, y = e.clientY + m;
+    if (x + tw > window.innerWidth  - 10) x = e.clientX - tw - m;
+    if (y + th > window.innerHeight - 10) y = e.clientY - th - m;
+    tooltip.style.left = x + 'px';
+    tooltip.style.top  = y + 'px';
+  }
+
+  document.querySelectorAll('[data-tt]').forEach(el => {
+    const title = el.dataset.ttTitle || '';
+    const body  = el.dataset.tt      || '';
+
+    // Accessibility
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', title || 'Lihat keterangan');
+
+    // Desktop hover tooltip
+    el.addEventListener('mouseenter', e => { if (isMobile()) return; ttTitle.textContent = title; ttBody.textContent = body; tooltip.classList.add('visible'); posTooltip(e); });
+    el.addEventListener('mousemove',  e => { if (!isMobile()) posTooltip(e); });
+    el.addEventListener('mouseleave', ()  => { tooltip.classList.remove('visible'); });
+
+    // Mobile tap → bottom sheet
+    el.addEventListener('touchend', e => {
+      e.preventDefault();
+      el.classList.add('tapped');
+      setTimeout(() => el.classList.remove('tapped'), 300);
+      openModal(title, body);
+    }, { passive: false });
+
+    // Keyboard
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(title, body); }
+    });
+  });
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>

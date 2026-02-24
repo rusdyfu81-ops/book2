@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empat Generasi — Covenant of the Torch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cinzel:wght@400;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:    #0c0a10;
+  --surface:  #181420;
+  --surface2: #1e1a2a;
+  --edge:     rgba(255,255,255,.07);
+  --edge2:    rgba(255,255,255,.04);
+  --parch:    #e8e0d0;
+  --parch2:   #b8a898;
+  --parch3:   #7a6e60;
+  --fog:      #4a4258;
+  --gold:     #c9a84c;
+  --gold-lt:  #dfc070;
+  --gold-dim: rgba(201,168,76,.12);
+  --gold-b:   rgba(201,168,76,.28);
+  --ember:    #c4622d;
+  --g1: #c4622d;
+  --g2: #7a9e6a;
+  --g3: #5a7ea8;
+  --g4: #c9a84c;
+  /* Label column: narrower on mobile */
+  --label-w: 80px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:'Inter', sans-serif;
+  background:var(--black);
+  color:var(--parch);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background:
+    radial-gradient(ellipse 50% 35% at 20% 10%, rgba(196,98,45,.07) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 80% 80%, rgba(201,168,76,.05) 0%, transparent 55%);
+  pointer-events:none; z-index:0;
+}
+
+/* ── NAV ── */
+.nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  height:52px;
+  background:rgba(12,10,16,.92);
+  border-bottom:1px solid var(--edge);
+  backdrop-filter:blur(12px);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 16px;
+}
+.nav-brand { font-family:'Cinzel',serif; font-size:10px; letter-spacing:2px; color:var(--gold); }
+.nav-back {
+  font-size:11px; color:var(--parch3); text-decoration:none; transition:color .2s;
+  /* Accessible touch target */
+  padding:10px 4px; min-height:44px; display:flex; align-items:center;
+}
+.nav-back:hover { color:var(--parch); }
+
+/* ── HERO ── */
+.hero {
+  position:relative; z-index:1;
+  padding:88px 20px 40px;
+  text-align:center; max-width:640px; margin:0 auto;
+}
+.hero-pre {
+  font-family:'Cinzel',serif;
+  font-size:9px; letter-spacing:3px; text-transform:uppercase;
+  color:var(--ember); opacity:.8; margin-bottom:16px;
+}
+.hero-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(32px,8vw,64px); font-weight:300; line-height:1.05;
+  color:var(--parch); margin-bottom:8px;
+}
+.hero-title em { font-style:italic; color:var(--gold); }
+.hero-sub { font-size:11px; color:var(--parch3); letter-spacing:.4px; margin-bottom:16px; }
+.hero-desc {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(15px,3.5vw,17px); font-weight:300; font-style:italic;
+  color:var(--parch2); line-height:1.75;
+  max-width:400px; margin:0 auto;
+}
+
+/* ── TIMELINE ── */
+.timeline-section {
+  position:relative; z-index:1;
+  max-width:820px; margin:0 auto;
+  padding:32px 16px 0;
+}
+
+/* Mobile: horizontal scroll wrapper */
+.timeline-scroll-hint {
+  display:none;
+  font-size:10px; color:var(--parch3); letter-spacing:1.5px;
+  text-transform:uppercase; text-align:center;
+  margin-bottom:10px; opacity:.6;
+}
+@media(max-width:600px) {
+  .timeline-scroll-hint { display:block; }
+  .timeline-scroll-wrap {
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    margin:0 -16px;
+    padding:0 16px 8px;
+    /* Hide scrollbar but keep functionality */
+    scrollbar-width:none;
+  }
+  .timeline-scroll-wrap::-webkit-scrollbar { display:none; }
+  .timeline-inner { min-width:520px; }
+}
+
+/*
+  Range: 2166 SM – 1766 SM = 400 thn = 100% of bar area
+  Bar area starts at left: var(--label-w)
+  Abraham 2166–1991: left=0%,     width=43.75%
+  Ishak   2066–1886: left=25%,    width=45%
+  Yakub   2006–1859: left=40%,    width=36.75%
+  Yusuf   1916–1806: left=62.5%,  width=27.5%
+  Covenant 2082 SM:  pos=21%
+  Yusuf death 1806:  pos=90%
+*/
+
+.ruler {
+  display:flex; padding-left:var(--label-w);
+  border-bottom:1px solid var(--edge);
+  padding-bottom:6px; margin-bottom:0;
+}
+.ruler-tick {
+  flex:1; font-size:9px; font-weight:600; letter-spacing:.3px;
+  color:var(--fog); position:relative;
+}
+.ruler-tick::before {
+  content:''; position:absolute; bottom:-7px; left:0;
+  width:1px; height:6px; background:var(--fog); opacity:.4;
+}
+
+.gen-rows { position:relative; }
+
+.gen-row {
+  display:flex; align-items:center;
+  height:56px;
+  border-bottom:1px solid var(--edge2);
+  cursor:pointer; transition:background .2s;
+  /* Ensure tappable area */
+  position:relative;
+}
+.gen-row:hover { background:rgba(255,255,255,.02); }
+.gen-row.active { background:rgba(255,255,255,.025); }
+
+/* Tap ripple indicator for mobile */
+.gen-row:active { background:rgba(255,255,255,.04); }
+
+.gen-label-col {
+  width:var(--label-w); flex-shrink:0;
+  padding-right:10px; text-align:right;
+}
+.gen-num {
+  font-size:8px; font-weight:600; letter-spacing:1px; text-transform:uppercase;
+  color:var(--fog); margin-bottom:2px;
+}
+.gen-name {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(15px,3vw,18px); font-weight:400; line-height:1;
+}
+.gen-row[data-g="1"] .gen-name { color:var(--g1); }
+.gen-row[data-g="2"] .gen-name { color:var(--g2); }
+.gen-row[data-g="3"] .gen-name { color:var(--g3); }
+.gen-row[data-g="4"] .gen-name { color:var(--g4); }
+
+.gen-bar-col { flex:1; position:relative; height:100%; display:flex; align-items:center; overflow:visible; }
+
+.lifespan-bar {
+  position:absolute; height:16px; border-radius:3px;
+  transition:height .2s;
+  transform-origin:left center;
+  animation:barGrow .7s .4s ease both;
+}
+.gen-row.active .lifespan-bar, .gen-row:hover .lifespan-bar { height:22px; }
+.gen-row[data-g="1"] .lifespan-bar { background:linear-gradient(90deg, var(--g1) 0%, rgba(196,98,45,.3) 100%); }
+.gen-row[data-g="2"] .lifespan-bar { background:linear-gradient(90deg, var(--g2) 0%, rgba(122,158,106,.3) 100%); }
+.gen-row[data-g="3"] .lifespan-bar { background:linear-gradient(90deg, var(--g3) 0%, rgba(90,126,168,.3) 100%); }
+.gen-row[data-g="4"] .lifespan-bar { background:linear-gradient(90deg, var(--g4) 0%, rgba(201,168,76,.3) 100%); }
+
+/* Bar age: shown inside or via tooltip on mobile */
+.bar-age {
+  position:absolute; right:-42px;
+  font-size:9px; font-weight:500; color:var(--parch3); white-space:nowrap;
+}
+.gen-row[data-g="4"] .bar-age { color:var(--gold); }
+@media(max-width:600px) { .bar-age { display:none; } }
+
+/* Moment dots — large touch target via pseudo-element */
+.mdot {
+  position:absolute; top:50%; transform:translateY(-50%);
+  width:10px; height:10px; border-radius:50%;
+  background:var(--black); border:2px solid;
+  cursor:pointer; z-index:5; transition:transform .18s;
+  /* Invisible expanded hit area */
+}
+.mdot::after {
+  content:''; position:absolute;
+  top:50%; left:50%; transform:translate(-50%,-50%);
+  width:44px; height:44px; border-radius:50%;
+}
+.mdot:hover, .mdot:focus { transform:translateY(-50%) scale(1.5); outline:none; }
+.gen-row[data-g="1"] .mdot { border-color:var(--g1); }
+.gen-row[data-g="2"] .mdot { border-color:var(--g2); }
+.gen-row[data-g="3"] .mdot { border-color:var(--g3); }
+.gen-row[data-g="4"] .mdot { border-color:var(--g4); }
+
+/* Yusuf death — tension marker */
+.death-tension {
+  position:absolute; top:50%; transform:translateY(-60%);
+  display:flex; flex-direction:column; align-items:center;
+  z-index:6; cursor:pointer;
+  /* Touch target */
+  padding:0 6px;
+}
+.death-tension-label {
+  font-family:'Cinzel',serif;
+  font-size:7px; letter-spacing:1px; text-transform:uppercase;
+  color:var(--gold); white-space:nowrap; margin-bottom:3px; opacity:.8;
+}
+.death-tension-dot {
+  width:12px; height:12px; border-radius:50%;
+  background:var(--black); border:2px solid var(--gold);
+  box-shadow:0 0 10px rgba(201,168,76,.5);
+}
+.death-tension-bar {
+  width:2px; height:22px;
+  background:linear-gradient(to bottom, rgba(201,168,76,.6), rgba(201,168,76,.05));
+}
+
+/* Covenant vertical line */
+.cov-wrap-outer {
+  position:absolute;
+  top:0; bottom:0; z-index:10;
+  pointer-events:none;
+}
+
+/* Year annotations */
+.year-annots {
+  position:relative; padding-left:var(--label-w);
+  height:24px; margin-top:4px;
+}
+.y-annot {
+  position:absolute; font-size:9px; color:var(--fog); transform:translateX(-50%);
+  white-space:nowrap;
+}
+.y-annot.gold { color:var(--gold); font-weight:600; }
+
+/* Mobile: tap instruction under timeline */
+.timeline-tap-hint {
+  display:none;
+  text-align:center; font-size:11px; color:var(--parch3);
+  padding:10px 16px 0; letter-spacing:.3px;
+}
+@media(max-width:600px) { .timeline-tap-hint { display:block; } }
+
+/* ── GEN CARDS (mobile alternative) ── */
+/* On very small screens, show quick-nav gen buttons above timeline */
+.gen-quick-nav {
+  display:none;
+  gap:8px; padding:0 16px 16px;
+  justify-content:center; flex-wrap:wrap;
+}
+@media(max-width:600px) { .gen-quick-nav { display:flex; } }
+
+.gen-pill {
+  font-family:'Cinzel',serif; font-size:9px; letter-spacing:1.5px;
+  text-transform:uppercase; padding:8px 14px;
+  border-radius:20px; border:1px solid;
+  cursor:pointer; transition:all .2s;
+  min-height:36px; display:flex; align-items:center;
+  background:transparent;
+}
+.gen-pill[data-g="1"] { color:var(--g1); border-color:rgba(196,98,45,.4); }
+.gen-pill[data-g="2"] { color:var(--g2); border-color:rgba(122,158,106,.4); }
+.gen-pill[data-g="3"] { color:var(--g3); border-color:rgba(90,126,168,.4); }
+.gen-pill[data-g="4"] { color:var(--g4); border-color:rgba(201,168,76,.4); }
+.gen-pill.active, .gen-pill:hover { opacity:1; }
+.gen-pill[data-g="1"].active, .gen-pill[data-g="1"]:hover { background:rgba(196,98,45,.12); }
+.gen-pill[data-g="2"].active, .gen-pill[data-g="2"]:hover { background:rgba(122,158,106,.12); }
+.gen-pill[data-g="3"].active, .gen-pill[data-g="3"]:hover { background:rgba(90,126,168,.12); }
+.gen-pill[data-g="4"].active, .gen-pill[data-g="4"]:hover { background:rgba(201,168,76,.12); }
+
+/* ── DETAIL PANEL ── */
+.detail-wrap {
+  position:relative; z-index:1;
+  max-width:820px; margin:0 auto; padding:0 16px;
+}
+.detail-panel {
+  margin-top:16px;
+  background:var(--surface);
+  border:1px solid var(--edge);
+  border-radius:14px;
+  overflow:hidden; display:none;
+}
+.detail-panel.open { display:block; }
+
+.dp-inner {
+  display:grid; grid-template-columns:1fr 1fr; gap:0;
+}
+@media(max-width:640px) { .dp-inner { grid-template-columns:1fr; } }
+
+.dp-left {
+  padding:24px; border-right:1px solid var(--edge);
+}
+@media(max-width:640px) {
+  .dp-left { border-right:none; border-bottom:1px solid var(--edge); padding:20px; }
+  .dp-right { padding:20px; }
+}
+.dp-right { padding:24px; }
+
+.dp-gen-badge {
+  font-family:'Cinzel',serif; font-size:8px; letter-spacing:2.5px;
+  text-transform:uppercase; margin-bottom:8px; display:block;
+}
+.dp-name {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,6vw,38px); font-weight:300; line-height:1; margin-bottom:5px;
+}
+.dp-years { font-size:11px; color:var(--parch3); letter-spacing:.4px; margin-bottom:10px; }
+.dp-identity {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(14px,3vw,15px); font-style:italic; color:var(--parch2);
+  line-height:1.6; margin-bottom:14px;
+}
+.dp-desc { font-size:13px; color:var(--parch2); line-height:1.78; margin-bottom:20px; }
+.dp-covenant-box {
+  padding:14px 16px; border-radius:8px; border-left:3px solid;
+}
+.dp-covenant-text {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(13px,3vw,15px); font-style:italic; font-weight:300;
+  line-height:1.7; color:var(--parch); margin-bottom:6px;
+}
+.dp-covenant-ref {
+  font-family:'Cinzel',serif; font-size:9px; letter-spacing:1.5px; text-transform:uppercase;
+}
+
+.dp-moments-label {
+  font-size:9px; font-weight:700; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--fog); margin-bottom:12px;
+}
+.dp-moments { display:flex; flex-direction:column; gap:8px; margin-bottom:20px; }
+.dp-moment {
+  display:flex; align-items:flex-start; gap:10px;
+  padding:10px 12px; background:rgba(255,255,255,.02);
+  border:1px solid var(--edge2); border-radius:8px;
+}
+.dp-moment-icon { font-size:14px; flex-shrink:0; margin-top:1px; }
+.dp-moment-text { font-size:12px; color:var(--parch2); line-height:1.6; }
+.dp-moment-text strong { display:block; font-weight:600; color:var(--parch); font-size:12px; margin-bottom:3px; }
+
+.dp-q {
+  padding:14px 16px; background:rgba(255,255,255,.02);
+  border:1px solid var(--edge); border-radius:8px;
+}
+.dp-q-label {
+  font-size:9px; font-weight:700; letter-spacing:2px;
+  text-transform:uppercase; color:var(--fog); margin-bottom:8px;
+}
+.dp-q-text {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(15px,3.5vw,16px); font-style:italic; font-weight:300;
+  color:var(--parch); line-height:1.65;
+}
+
+/* ── TENSION SECTION ── */
+.tension-section {
+  position:relative; z-index:1;
+  max-width:640px; margin:64px auto 0;
+  padding:0 16px; text-align:center;
+}
+.t-divider {
+  display:flex; align-items:center; gap:12px; margin-bottom:40px;
+}
+.t-divider-line { flex:1; height:1px; background:var(--edge); }
+.t-divider-text {
+  font-family:'Cinzel',serif; font-size:9px; letter-spacing:2px;
+  text-transform:uppercase; color:var(--fog);
+  /* Allow wrapping on mobile */
+  white-space:normal; text-align:center; max-width:180px;
+  line-height:1.4;
+}
+.t-year {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(56px,14vw,120px); font-weight:300; line-height:1;
+  color:rgba(255,255,255,.05); letter-spacing:-3px; margin-bottom:-8px;
+}
+.t-year-label {
+  font-family:'Cinzel',serif; font-size:9px; letter-spacing:3px;
+  text-transform:uppercase; color:var(--parch3); margin-bottom:20px;
+}
+.t-lead {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(18px,4.5vw,22px); font-weight:300; font-style:italic;
+  color:var(--parch2); line-height:1.75; margin-bottom:14px;
+}
+.t-sub {
+  font-size:13px; color:var(--parch3); line-height:1.78;
+  max-width:420px; margin:0 auto 40px;
+}
+
+.bone-box {
+  background:rgba(201,168,76,.04); border:1px solid var(--gold-b);
+  border-radius:12px; padding:24px; margin-bottom:40px;
+  text-align:left; position:relative; overflow:hidden;
+}
+.bone-box::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse 60% 50% at 50% 100%, rgba(201,168,76,.06), transparent);
+  pointer-events:none;
+}
+.bone-tag {
+  font-family:'Cinzel',serif; font-size:8px; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--gold); opacity:.7;
+  margin-bottom:12px; display:block;
+}
+.bone-verse {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(16px,4vw,20px); font-weight:300; font-style:italic;
+  color:var(--parch); line-height:1.75; margin-bottom:10px;
+}
+.bone-ref { font-family:'Cinzel',serif; font-size:9px; letter-spacing:2px; color:var(--gold); }
+.bone-note {
+  font-size:13px; color:var(--parch3); line-height:1.68;
+  margin-top:14px; padding-top:14px; border-top:1px solid var(--edge);
+}
+
+.silence-block {
+  display:flex; flex-direction:column; align-items:center;
+  margin-bottom:40px; gap:8px;
+}
+.silence-num {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(64px,14vw,120px); font-weight:300; line-height:1;
+  color:var(--parch); opacity:.1; letter-spacing:-4px;
+}
+.silence-unit {
+  font-family:'Cinzel',serif; font-size:10px; letter-spacing:3px;
+  text-transform:uppercase; color:var(--parch3);
+}
+.silence-note {
+  font-size:13px; color:var(--parch3); line-height:1.7;
+  max-width:340px; text-align:center;
+}
+
+.res-box {
+  background:rgba(255,255,255,.02); border:1px solid var(--edge);
+  border-radius:12px; padding:24px; margin-bottom:16px; text-align:left;
+}
+.res-label {
+  font-family:'Cinzel',serif; font-size:8px; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--parch3); margin-bottom:12px; display:block;
+}
+.res-verse {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(16px,4vw,20px); font-weight:300; font-style:italic;
+  color:var(--parch); line-height:1.75; margin-bottom:10px;
+}
+.res-ref { font-family:'Cinzel',serif; font-size:9px; letter-spacing:2px; color:var(--gold); }
+.res-note {
+  font-size:13px; color:var(--parch2); line-height:1.68;
+  margin-top:14px; padding-top:14px; border-top:1px solid var(--edge);
+}
+
+.fulfil-box {
+  background:rgba(201,168,76,.05); border:1px solid var(--gold-b);
+  border-radius:12px; padding:24px; margin-bottom:64px; text-align:left;
+}
+.fulfil-label {
+  font-family:'Cinzel',serif; font-size:8px; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--gold); margin-bottom:12px; display:block;
+}
+.fulfil-verse {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(15px,4vw,18px); font-weight:300; font-style:italic;
+  color:var(--parch); line-height:1.75; margin-bottom:10px;
+}
+.fulfil-ref { font-family:'Cinzel',serif; font-size:9px; letter-spacing:2px; color:var(--gold); }
+.fulfil-note {
+  font-size:13px; color:var(--parch2); line-height:1.68;
+  margin-top:14px; padding-top:14px; border-top:1px solid rgba(201,168,76,.2);
+}
+
+/* ── CTA ── */
+.cta-section {
+  position:relative; z-index:1;
+  padding:0 16px 80px;
+  display:flex; gap:12px; justify-content:center; flex-wrap:wrap;
+}
+.btn-gold {
+  font-family:'Cinzel',serif; font-size:10px; letter-spacing:.15em;
+  text-transform:uppercase; color:var(--black); background:var(--gold);
+  border:none; padding:14px 24px; cursor:pointer;
+  text-decoration:none; transition:all .25s; display:inline-block;
+  min-height:48px; display:flex; align-items:center;
+}
+.btn-gold:hover { background:var(--gold-lt); }
+.btn-ghost {
+  font-family:'Cinzel',serif; font-size:10px; letter-spacing:.15em;
+  text-transform:uppercase; color:var(--parch2); background:none;
+  border:1px solid var(--fog); padding:14px 24px; cursor:pointer;
+  text-decoration:none; transition:all .25s;
+  min-height:48px; display:flex; align-items:center;
+}
+.btn-ghost:hover { color:var(--parch); border-color:var(--gold-b); }
+
+/* ── TOOLTIP (desktop only) ── */
+.tip {
+  position:fixed; background:var(--surface2);
+  border:1px solid var(--gold-b); padding:10px 14px;
+  pointer-events:none; z-index:9999; max-width:240px;
+  opacity:0; transition:opacity .15s;
+  box-shadow:0 8px 24px rgba(0,0,0,.5); border-radius:6px;
+}
+.tip.show { opacity:1; }
+.tip-title {
+  font-family:'Cinzel',serif; font-size:9px; letter-spacing:1.5px;
+  text-transform:uppercase; color:var(--gold); margin-bottom:5px;
+}
+.tip-body { font-size:12px; color:var(--parch2); line-height:1.5; }
+/* Hide tooltip on touch */
+@media(hover:none) { .tip { display:none !important; } }
+
+/* ── TOAST (mobile tap feedback) ── */
+.toast {
+  position:fixed; bottom:80px; left:50%; transform:translateX(-50%) translateY(20px);
+  background:var(--surface2); border:1px solid var(--gold-b);
+  border-radius:10px; padding:12px 18px;
+  max-width:calc(100vw - 40px); width:320px;
+  z-index:9999; opacity:0; pointer-events:none;
+  transition:opacity .25s, transform .25s;
+  box-shadow:0 8px 32px rgba(0,0,0,.6);
+}
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+.toast-title {
+  font-family:'Cinzel',serif; font-size:9px; letter-spacing:1.5px;
+  text-transform:uppercase; color:var(--gold); margin-bottom:6px;
+}
+.toast-body { font-size:13px; color:var(--parch2); line-height:1.5; }
+@media(hover:hover) { .toast { display:none !important; } }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(10px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.hero-pre   { animation:fadeUp .5s ease both; }
+.hero-title { animation:fadeUp .5s .1s ease both; }
+.hero-sub   { animation:fadeUp .5s .18s ease both; }
+.hero-desc  { animation:fadeUp .5s .26s ease both; }
+
+@keyframes barGrow {
+  from { transform:scaleX(0); }
+  to   { transform:scaleX(1); }
+}
+@keyframes lineFade {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+
+/* ── REDUCED MOTION ── */
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
+  }
+  html { scroll-behavior:auto; }
+}
+
+/* ── DESKTOP refinements ── */
+@media(min-width:601px) {
+  :root { --label-w: 110px; }
+  .nav { padding:0 24px; }
+  .hero { padding:100px 24px 48px; }
+  .timeline-section { padding:40px 24px 0; }
+  .tension-section { padding:0 24px; }
+  .cta-section { padding:0 24px 100px; }
+  .detail-wrap { padding:0 24px; }
+  .ruler { padding-left:110px; }
+  .year-annots { padding-left:110px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">Empat Generasi</div>
+  <a href="index.html" class="nav-back">← Beranda</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-pre">Covenant of the Torch · Bab 7–10</div>
+  <h1 class="hero-title">Empat <em>Generasi</em></h1>
+  <div class="hero-sub">2166 SM — 1806 SM · Satu Perjanjian, Empat Penerus</div>
+  <p class="hero-desc">"Dalam generasi keempat mereka akan kembali ke sini." — Kejadian 15:16</p>
+</section>
+
+<!-- TIMELINE -->
+<div class="timeline-section">
+
+  <!-- Mobile: quick-select pills -->
+  <div class="gen-quick-nav" id="gen-quick-nav">
+    <button class="gen-pill active" data-g="1" onclick="selectGen(1)">Abraham</button>
+    <button class="gen-pill" data-g="2" onclick="selectGen(2)">Ishak</button>
+    <button class="gen-pill" data-g="3" onclick="selectGen(3)">Yakub</button>
+    <button class="gen-pill" data-g="4" onclick="selectGen(4)">Yusuf</button>
+  </div>
+
+  <div class="timeline-scroll-hint">← Geser untuk melihat timeline →</div>
+
+  <div class="timeline-scroll-wrap">
+    <div class="timeline-inner">
+
+      <div class="ruler">
+        <div class="ruler-tick">2166 SM</div>
+        <div class="ruler-tick">2066 SM</div>
+        <div class="ruler-tick">1966 SM</div>
+        <div class="ruler-tick">1866 SM</div>
+        <div class="ruler-tick" style="flex:0.6">1766</div>
+      </div>
+
+      <div class="gen-rows" id="gen-rows">
+
+        <!-- Covenant line: JS-positioned -->
+        <div id="cov-wrap" style="position:absolute; top:0; bottom:0; z-index:10; pointer-events:none; display:flex; flex-direction:column;">
+          <div style="position:relative; height:100%; width:2px;">
+            <div style="position:absolute; inset:0; background:linear-gradient(to bottom, var(--gold) 0%, rgba(201,168,76,.1) 100%); animation:lineFade .8s .8s ease both;"></div>
+            <div style="position:absolute; top:-6px; left:50%; transform:translateX(-50%); width:14px; height:14px; border-radius:50%; background:var(--gold); box-shadow:0 0 18px rgba(201,168,76,.8), 0 0 5px rgba(201,168,76,1);"></div>
+            <div style="position:absolute; top:-42px; left:50%; transform:translateX(-50%); font-family:Cinzel,serif; font-size:8px; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold); white-space:nowrap; background:var(--black); padding:3px 8px; border:1px solid var(--gold-b); border-radius:3px; text-align:center; line-height:1.5;">Perjanjian Obor<br>2082 SM</div>
+          </div>
+        </div>
+
+        <!-- GEN 1: Abraham -->
+        <div class="gen-row" data-g="1" id="row-1" onclick="selectGen(1)">
+          <div class="gen-label-col">
+            <div class="gen-num">Gen I</div>
+            <div class="gen-name">Abraham</div>
+          </div>
+          <div class="gen-bar-col">
+            <div class="lifespan-bar" style="left:0%; width:43.75%">
+              <span class="bar-age">175 thn</span>
+            </div>
+            <!-- Ishak lahir 2066 SM → pos 25% -->
+            <div class="mdot" data-g="1" style="left:25%" tabindex="0"
+              data-tip-title="Kelahiran Ishak (2066 SM)"
+              data-tip="Setelah 25 tahun menunggu sejak perjanjian, anak janji akhirnya lahir."
+              onmouseenter="showTip(event,this)" onmouseleave="hideTip()"
+              onclick="showToast(this); event.stopPropagation();"></div>
+          </div>
+        </div>
+
+        <!-- GEN 2: Ishak -->
+        <div class="gen-row" data-g="2" id="row-2" onclick="selectGen(2)">
+          <div class="gen-label-col">
+            <div class="gen-num">Gen II</div>
+            <div class="gen-name">Ishak</div>
+          </div>
+          <div class="gen-bar-col">
+            <div class="lifespan-bar" style="left:25%; width:45%">
+              <span class="bar-age">180 thn</span>
+            </div>
+            <!-- Yakub lahir 2006 SM → 40% -->
+            <div class="mdot" data-g="2" style="left:40%" tabindex="0"
+              data-tip-title="Kelahiran Yakub & Esau (2006 SM)"
+              data-tip="Dua bangsa dalam satu kandungan. Perjanjian diteruskan melalui Yakub, bukan Esau."
+              onmouseenter="showTip(event,this)" onmouseleave="hideTip()"
+              onclick="showToast(this); event.stopPropagation();"></div>
+          </div>
+        </div>
+
+        <!-- GEN 3: Yakub -->
+        <div class="gen-row" data-g="3" id="row-3" onclick="selectGen(3)">
+          <div class="gen-label-col">
+            <div class="gen-num">Gen III</div>
+            <div class="gen-name">Yakub</div>
+          </div>
+          <div class="gen-bar-col">
+            <div class="lifespan-bar" style="left:40%; width:36.75%">
+              <span class="bar-age">147 thn</span>
+            </div>
+            <!-- Yusuf dijual 1899 SM → (2166-1899)/400=66.75% -->
+            <div class="mdot" data-g="3" style="left:66.75%" tabindex="0"
+              data-tip-title="Yusuf Dijual (1899 SM)"
+              data-tip="Saudara-saudaranya menjual Yusuf. Yakub berkabung bertahun-tahun — tanpa tahu ini adalah langkah Allah."
+              onmouseenter="showTip(event,this)" onmouseleave="hideTip()"
+              onclick="showToast(this); event.stopPropagation();"></div>
+          </div>
+        </div>
+
+        <!-- GEN 4: Yusuf -->
+        <div class="gen-row" data-g="4" id="row-4" onclick="selectGen(4)">
+          <div class="gen-label-col">
+            <div class="gen-num">Gen IV</div>
+            <div class="gen-name">Yusuf</div>
+          </div>
+          <div class="gen-bar-col">
+            <div class="lifespan-bar" style="left:62.5%; width:27.5%">
+              <span class="bar-age">110 thn</span>
+            </div>
+            <!-- Yusuf mati + pesan tulang: 1806 SM → 90% -->
+            <div class="death-tension" style="left:90%"
+              data-tip-title="Yusuf Mati — 1806 SM"
+              data-tip="'Bawalah tulang-tulangku dari sini.' Lalu hening. 400 tahun tanpa kabar."
+              onmouseenter="showTip(event,this)" onmouseleave="hideTip()"
+              onclick="showToast(this); event.stopPropagation();">
+              <div class="death-tension-label">1806 SM</div>
+              <div class="death-tension-dot"></div>
+              <div class="death-tension-bar"></div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /gen-rows -->
+
+      <!-- Year annotations -->
+      <div class="year-annots">
+        <div class="y-annot gold" id="y-cov" style="top:0">← 2082 SM</div>
+        <div class="y-annot gold" style="left:calc(var(--label-w) + 90% * (100% - var(--label-w))); top:0">1806 SM →</div>
+      </div>
+
+    </div><!-- /timeline-inner -->
+  </div><!-- /timeline-scroll-wrap -->
+
+  <div class="timeline-tap-hint">Ketuk baris nama untuk melihat detail</div>
+
+</div><!-- /timeline-section -->
+
+<!-- DETAIL PANEL -->
+<div class="detail-wrap">
+  <div class="detail-panel" id="detail-panel">
+    <div class="dp-inner" id="dp-inner"></div>
+  </div>
+</div>
+
+<!-- TENSION -->
+<div class="tension-section">
+  <div class="t-divider">
+    <div class="t-divider-line"></div>
+    <div class="t-divider-text">Setelah Yusuf Menutup Mata</div>
+    <div class="t-divider-line"></div>
+  </div>
+
+  <div class="t-year">1806</div>
+  <div class="t-year-label">SM — Yusuf pergi</div>
+  <div class="t-lead">Generasi keempat telah selesai.<br>Tulang-tulangnya ada di Mesir.<br>Perjanjian belum digenapi.</div>
+  <div class="t-sub">Abraham sudah mati 185 tahun yang lalu. Israel sekarang menjadi budak di Mesir. Janji masih berdiri — tapi tidak ada tanda-tanda kapan ia akan digenapi. Selama 400 tahun, langit terasa tertutup.</div>
+
+  <div class="bone-box">
+    <span class="bone-tag">Pesan Terakhir Yusuf · Kejadian 50:25</span>
+    <div class="bone-verse">"Allah pasti akan memperhatikan kamu, dan kamu harus membawa tulang-tulangku dari sini."</div>
+    <div class="bone-ref">Kejadian 50:25</div>
+    <div class="bone-note">Yusuf tidak meminta dimakamkan di tempat terhormat. Ia minta satu hal: tulang-tulangnya dibawa — suatu hari nanti — ke tanah yang dijanjikan. Ini bukan permintaan sentimental. Ini adalah iman yang paling konkret kepada janji yang belum digenapi.</div>
+  </div>
+
+  <div class="silence-block">
+    <div class="silence-num">400</div>
+    <div class="silence-unit">Tahun Keheningan</div>
+    <div class="silence-note">Empat ratus tahun tanpa nabi baru. Tanpa firman baru. Israel diperbudak. Anak-anak mereka dibunuh. Dan janji itu masih berdiri — tersimpan dalam tulang seorang pria yang sudah lama mati.</div>
+  </div>
+
+  <div class="res-box">
+    <span class="res-label">1446 SM — Jawaban datang</span>
+    <div class="res-verse">"Allah mendengar rintihan mereka; Allah mengingat perjanjian-Nya dengan Abraham, dengan Ishak, dan dengan Yakub."</div>
+    <div class="res-ref">Keluaran 2:24</div>
+    <div class="res-note">Satu kalimat ini adalah jantung seluruh buku. Allah tidak lupa. Ia menunggu waktu yang tepat — tepat seperti yang dinubuatkan kepada Abraham 636 tahun sebelumnya (dari perjanjian 2082 SM ke Keluaran 1446 SM), dan 692 tahun hingga tulang Yusuf akhirnya dikuburkan di Sikhem (1390 SM).</div>
+  </div>
+
+  <div class="fulfil-box">
+    <span class="fulfil-label">Penggenapan Akhir · 1390 SM</span>
+    <div class="fulfil-verse">"Musa membawa tulang-tulang Yusuf, sebab Yusuf telah menyuruh orang Israel bersumpah dengan sungguh-sungguh."</div>
+    <div class="fulfil-ref">Keluaran 13:19</div>
+    <div class="fulfil-note">Selama 40 tahun di padang gurun — melewati 42 kemah — tulang Yusuf dibawa. Dikuburkan di Sikhem pada 1390 SM. 416 tahun setelah pesannya. 692 tahun setelah perjanjian obor dibuat. Tidak ada yang tertinggal. Tidak ada yang dilupakan.</div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <a href="reading-journey.html" class="btn-gold">Kembali ke Reading Companion</a>
+  <a href="index.html" class="btn-ghost">← Beranda</a>
+</div>
+
+<!-- TOAST (mobile tap feedback) -->
+<div class="toast" id="toast">
+  <div class="toast-title" id="toast-title"></div>
+  <div class="toast-body" id="toast-body"></div>
+</div>
+
+<!-- TOOLTIP -->
+<div class="tip" id="tip">
+  <div class="tip-title" id="tip-title"></div>
+  <div class="tip-body" id="tip-body"></div>
+</div>
+
+<script>
+// ── Position covenant line accurately ──
+function positionCovLine() {
+  const rows = document.getElementById('gen-rows');
+  if (!rows) return;
+  const labelCol = rows.querySelector('.gen-label-col');
+  const labelW = labelCol ? labelCol.offsetWidth : 110;
+  const barW = rows.offsetWidth - labelW;
+  const covPct = 0.21; // (2166-2082)/400
+  const left = labelW + covPct * barW;
+  const wrap = document.getElementById('cov-wrap');
+  if (wrap) { wrap.style.left = left + 'px'; wrap.style.width = '2px'; }
+
+  const yc = document.getElementById('y-cov');
+  if (yc) yc.style.left = (labelW + covPct * barW - 4) + 'px';
+}
+window.addEventListener('load', positionCovLine);
+window.addEventListener('resize', positionCovLine);
+
+// ── Gen data ──
+const GEN = {
+  1: {
+    color:'#c4622d', colorDim:'rgba(196,98,45,.10)',
+    badge:'Generasi Pertama',
+    name:'Abraham',
+    years:'2166 SM – 1991 SM · 175 tahun',
+    identity:'"Bapak orang beriman" — dipanggil keluar tanpa tahu ke mana.',
+    desc:'Perjanjian dimulai dari Abraham — bukan karena kebaikannya, tapi karena inisiatif sepihak Allah. Di Kejadian 15, Abraham tertidur. Allah yang melewati potongan korban sendirian. Artinya: jika perjanjian gagal, Allah sendiri yang menanggung akibatnya. Seluruh 692 tahun berikutnya — hingga tulang Yusuf dikuburkan di Sikhem (1390 SM) — berdiri di atas momen ini.',
+    cv:'"Aku akan memberikan negeri ini kepada keturunanmu, dari sungai Mesir sampai sungai yang besar, sungai Efrat."',
+    cvRef:'Kejadian 15:18',
+    moments:[
+      {i:'🌟',t:'Panggilan dari Haran (2091 SM)',d:'Keluar dari Haran pada usia 75 tanpa tahu tujuan akhir. "Pergilah ke negeri yang akan Kutunjukkan kepadamu." Ini panggilan resmi Allah — bukan keberangkatan pertama dari Ur bersama Terah, melainkan langkah iman Abraham sendiri (Kej 12:1–4).'},
+      {i:'🔥',t:'Perjanjian Obor (2082 SM)',d:'Kejadian 15 — obor api melewati potongan daging saat Abraham tertidur. Satu janji, 692 tahun untuk digenapi sepenuhnya.'},
+      {i:'⛰',t:'Gunung Moria (~2041–2030 SM)',d:'"Allah yang akan menyediakan." Abraham siap mengorbankan Ishak. Iman tertinggi dalam Perjanjian Lama.'},
+    ],
+    q:'Apa yang kamu tinggalkan karena percaya kepada janji yang belum kamu lihat?'
+  },
+  2: {
+    color:'#7a9e6a', colorDim:'rgba(122,158,106,.10)',
+    badge:'Generasi Kedua',
+    name:'Ishak',
+    years:'2066 SM – 1886 SM · 180 tahun',
+    identity:'"Mata rantai paling tenang" — mewarisi perjanjian tanpa pertanyaan besar.',
+    desc:'Ishak bukan pencari, bukan petarung. Ia anak yang hampir dikurbankan, lalu hidup tenang dalam bayang-bayang sang ayah. Perannya sering diremehkan — tapi tanpa Ishak, rantai perjanjian itu putus. Ketenangan dan ketaatannya adalah bentuk kesetiaan yang paling konsisten dalam empat generasi ini.',
+    cv:'"Tinggallah di negeri ini sebagai orang asing, maka Aku akan menyertai engkau dan memberkati engkau, sebab kepadamu dan kepada keturunanmu akan Kuberikan segenap negeri ini."',
+    cvRef:'Kejadian 26:3',
+    moments:[
+      {i:'⛰',t:'Di atas Moria',d:'Berbaring di mezbah dalam ketaatan penuh. Tindakan ini menjadi konfirmasi perjanjian bagi Abraham, dan bayangan Kristus yang menanggung salibnya sendiri.'},
+      {i:'🌊',t:'Menggali kembali sumur',d:'Saat orang Filistin menutup sumur Abraham, Ishak menggalinya kembali. Mewarisi warisan ayah tanpa malu.'},
+      {i:'✦',t:'Berkat untuk Yakub',d:'Berkat yang dimaksud untuk Esau jatuh ke Yakub. Allah mengizinkan kekacauan ini untuk melanjutkan perjanjian-Nya.'},
+    ],
+    q:'Apakah kamu setia meneruskan apa yang kamu terima — meski tanpa pengalaman yang dramatis?'
+  },
+  3: {
+    color:'#5a7ea8', colorDim:'rgba(90,126,168,.10)',
+    badge:'Generasi Ketiga',
+    name:'Yakub',
+    years:'2006 SM – 1859 SM · 147 tahun',
+    identity:'"Yang bergumul dengan Allah" — menipu, melarikan diri, dan tetap dipilih.',
+    desc:'Yakub adalah bukti bahwa perjanjian Allah tidak bergantung pada karakter manusia. Ia menipu ayahnya, melarikan diri dari saudaranya, bekerja 20 tahun untuk Laban — dan Allah tetap setia. Park menunjukkan: ketidaksetiaan manusia tidak pernah membatalkan kesetiaan Allah.',
+    cv:'"Sesungguhnya Aku menyertai engkau dan Aku akan melindungi engkau ke manapun engkau pergi, dan Aku akan membawa engkau kembali ke negeri ini."',
+    cvRef:'Kejadian 28:15',
+    moments:[
+      {i:'🌙',t:'Tangga ke sorga di Betel (~1930 SM)',d:'Melarikan diri dari Esau pada usia ~76 tahun. Dalam kesendirian di gurun, Allah datang dan mengkonfirmasi perjanjian Abraham kepadanya.'},
+      {i:'⚡',t:'Bergumul di Peniel (~1910 SM)',d:'Satu malam bergumul dengan Allah setelah 20 tahun di Laban. Namanya diubah: Yakub ("penipu") menjadi Israel ("yang bergumul dengan Allah").'},
+      {i:'💔',t:'Yusuf "mati" (1899 SM)',d:'Anak yang paling dicintainya "pergi." Yakub berkabung bertahun-tahun — tanpa tahu ini adalah langkah Allah menuju penggenapan.'},
+    ],
+    q:'Di mana kamu pernah bergumul dengan Allah — dan apa yang berubah setelahnya?'
+  },
+  4: {
+    color:'#c9a84c', colorDim:'rgba(201,168,76,.10)',
+    badge:'Generasi Keempat — Ujung Janji',
+    name:'Yusuf',
+    years:'1916 SM – 1806 SM · 110 tahun',
+    identity:'"Ujung dari empat generasi janji" — 13 tahun pencobaan, satu pesan iman yang menunggu 400 tahun.',
+    desc:'Yusuf adalah generasi keempat — tepat seperti yang dinubuatkan. 13 tahun dijual, difitnah, dipenjara. Lalu dalam satu hari menjadi perdana menteri Mesir. Park berargumen: setiap hari penderitaan Yusuf adalah bagian dari rencana Allah yang membawa Israel ke Mesir — supaya kelak mereka bisa "kembali" ke Kanaan.',
+    cv:'"Allah pasti akan memperhatikan kamu, dan kamu harus membawa tulang-tulangku dari sini."',
+    cvRef:'Kejadian 50:25 — pesan terakhir Yusuf, 1806 SM',
+    moments:[
+      {i:'⛓',t:'Dijual ke Mesir (1899 SM)',d:'Saudara-saudaranya menjualnya 20 keping perak. Ia pergi sebagai budak — tapi ini adalah jalan Allah.'},
+      {i:'👑',t:'Perdana Menteri Mesir (1886 SM)',d:'Dari penjara ke istana dalam satu hari. Yusuf berusia 30 tahun — 13 tahun pencobaan berakhir dalam satu deklarasi Firaun.'},
+      {i:'🦴',t:'Pesan tulang (1806 SM)',d:'"Bawalah tulang-tulangku dari sini." Bukan permintaan sentimental — iman yang konkret kepada janji yang belum digenapi. Scroll ke bawah untuk melihat kelanjutannya.'},
+    ],
+    q:'Apakah ada dalam hidupmu yang terasa seperti "penjara" — yang mungkin adalah bagian dari rencana yang belum kamu lihat?'
+  }
+};
+
+function selectGen(g) {
+  const d = GEN[g];
+  document.querySelectorAll('.gen-row').forEach(r => r.classList.remove('active'));
+  const row = document.getElementById('row-' + g);
+  if (row) row.classList.add('active');
+
+  // Update quick-nav pills
+  document.querySelectorAll('.gen-pill').forEach(p => p.classList.remove('active'));
+  const pill = document.querySelector('.gen-pill[data-g="' + g + '"]');
+  if (pill) pill.classList.add('active');
+
+  document.getElementById('dp-inner').innerHTML = `
+    <div class="dp-left">
+      <span class="dp-gen-badge" style="color:${d.color}">${d.badge}</span>
+      <div class="dp-name" style="color:${d.color}">${d.name}</div>
+      <div class="dp-years">${d.years}</div>
+      <div class="dp-identity">${d.identity}</div>
+      <div class="dp-desc">${d.desc}</div>
+      <div class="dp-covenant-box" style="border-color:${d.color}; background:${d.colorDim}">
+        <div class="dp-covenant-text">${d.cv}</div>
+        <div class="dp-covenant-ref" style="color:${d.color}">${d.cvRef}</div>
+      </div>
+    </div>
+    <div class="dp-right">
+      <div class="dp-moments-label">Momen Kunci</div>
+      <div class="dp-moments">
+        ${d.moments.map(m=>`
+          <div class="dp-moment">
+            <div class="dp-moment-icon">${m.i}</div>
+            <div class="dp-moment-text"><strong>${m.t}</strong>${m.d}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="dp-q">
+        <div class="dp-q-label">Pertanyaan Refleksi</div>
+        <div class="dp-q-text">${d.q}</div>
+      </div>
+    </div>
+  `;
+
+  const panel = document.getElementById('detail-panel');
+  panel.classList.add('open');
+  setTimeout(() => panel.scrollIntoView({ behavior:'smooth', block:'nearest' }), 60);
+}
+
+// ── Tooltip (desktop hover) ──
+const tip = document.getElementById('tip');
+function showTip(e, el) {
+  tip.querySelector('.tip-title').textContent = el.dataset.tipTitle || '';
+  tip.querySelector('.tip-body').textContent  = el.dataset.tip || '';
+  tip.classList.add('show');
+  moveTip(e);
+  el._mm = ev => moveTip(ev);
+  el.addEventListener('mousemove', el._mm);
+}
+function hideTip() { tip.classList.remove('show'); }
+function moveTip(e) {
+  let x = e.clientX + 14, y = e.clientY + 14;
+  if (x + 260 > window.innerWidth)  x = e.clientX - 260;
+  if (y + 110 > window.innerHeight) y = e.clientY - 110;
+  tip.style.left = x + 'px';
+  tip.style.top  = y + 'px';
+}
+
+// ── Toast (mobile tap) ──
+let toastTimer;
+const toast = document.getElementById('toast');
+function showToast(el) {
+  if (!toast) return;
+  toast.querySelector('.toast-title').textContent = el.dataset.tipTitle || '';
+  toast.querySelector('.toast-body').textContent  = el.dataset.tip || '';
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// Keyboard accessibility for mdots
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    const el = document.activeElement;
+    if (el && el.classList.contains('mdot')) {
+      e.preventDefault();
+      showToast(el);
+    }
+  }
+});
+
+setTimeout(() => selectGen(1), 650);
+</script>
+</body>
+</html>

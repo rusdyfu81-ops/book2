@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12 Anak Yakub — Covenant of the Torch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:   #09080d;
+  --deep:    #110f1a;
+  --surface: #16131f;
+  --card:    #1c1827;
+  --edge:    rgba(255,255,255,.07);
+  --edge2:   rgba(255,255,255,.04);
+  --parch:   #ede4d0;
+  --parch2:  #c0b09a;
+  --parch3:  #7a6e5a;
+  --fog:     #3d3552;
+  --gold:    #c9a84c;
+  --gold2:   #e8c878;
+  --gold-b:  rgba(201,168,76,.25);
+  --gold-bg: rgba(201,168,76,.06);
+
+  /* Mother colors */
+  --leah:    #b06060;
+  --leah2:   rgba(176,96,96,.15);
+  --rachel:  #5a8fc4;
+  --rachel2: rgba(90,143,196,.15);
+  --bilhah:  #7ab87a;
+  --bilhah2: rgba(122,184,122,.15);
+  --zilpah:  #c4965a;
+  --zilpah2: rgba(196,150,90,.15);
+
+  /* Layout */
+  --nav-h: 52px;
+  --tap: 44px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:'EB Garamond', serif;
+  background:var(--black);
+  color:var(--parch);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+/* Background texture */
+body::before {
+  content:'';
+  position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(ellipse 60% 40% at 15% 0%, rgba(176,96,96,.06) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 35% at 85% 100%, rgba(90,143,196,.05) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 30% at 50% 50%, rgba(201,168,76,.03) 0%, transparent 60%);
+}
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  height:var(--nav-h);
+  background:rgba(9,8,13,.95);
+  border-bottom:1px solid var(--edge);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 16px;
+}
+.nav-brand {
+  font-family:'Cinzel',serif; font-size:10px; letter-spacing:2px; color:var(--gold);
+  /* hide on very small screens if needed */
+}
+.nav-back {
+  font-family:'Cinzel',serif; font-size:11px; letter-spacing:1px;
+  color:var(--parch3); text-decoration:none; transition:color .2s;
+  /* Proper tap target */
+  min-height:var(--tap); min-width:var(--tap);
+  display:flex; align-items:center; gap:6px;
+  padding:0 4px;
+}
+.nav-back:hover { color:var(--parch); }
+@media(max-width:380px) {
+  .nav-brand { font-size:9px; letter-spacing:1px; }
+}
+
+/* ── HERO ── */
+.hero {
+  position:relative; z-index:1;
+  padding:calc(var(--nav-h) + 28px) 20px 28px;
+  text-align:center; max-width:660px; margin:0 auto;
+}
+.hero-eyebrow {
+  font-family:'Cinzel',serif; font-size:9px; letter-spacing:3px;
+  text-transform:uppercase; color:var(--gold); opacity:.7;
+  margin-bottom:16px;
+  animation:fadeUp .5s ease both;
+}
+@media(max-width:480px) {
+  .hero-eyebrow { font-size:8px; letter-spacing:2px; }
+}
+.hero-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(36px,9vw,68px); font-weight:300; line-height:1.0;
+  color:var(--parch); margin-bottom:10px;
+  animation:fadeUp .5s .1s ease both;
+}
+.hero-title em { font-style:italic; color:var(--gold); }
+.hero-sub {
+  font-size:clamp(14px,3.5vw,17px); font-style:italic;
+  color:var(--parch2); line-height:1.7; margin-bottom:22px;
+  animation:fadeUp .5s .18s ease both;
+}
+.hero-verse {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(13px,3vw,15px); font-style:italic; font-weight:300;
+  color:var(--parch3); line-height:1.7;
+  border-top:1px solid var(--edge); padding-top:16px;
+  animation:fadeUp .5s .26s ease both;
+}
+
+/* ── MOTHER LEGEND ── */
+.legend {
+  position:relative; z-index:1;
+  max-width:760px; margin:0 auto 28px;
+  padding:0 12px;
+  animation:fadeUp .5s .32s ease both;
+}
+.legend-inner {
+  display:flex; flex-wrap:wrap; gap:8px; justify-content:center;
+  background:var(--surface); border:1px solid var(--edge);
+  border-radius:12px; padding:12px 16px;
+}
+.legend-title {
+  width:100%; font-family:'Cinzel',serif; font-size:8px;
+  letter-spacing:2.5px; text-transform:uppercase;
+  color:var(--parch3); margin-bottom:4px; text-align:center;
+}
+.legend-item {
+  display:flex; align-items:center; gap:7px;
+  font-size:13px; color:var(--parch2);
+  /* Proper tap target */
+  min-height:var(--tap); padding:0 14px;
+  border-radius:22px;
+  border:1px solid transparent; cursor:pointer;
+  transition:background .2s, color .2s, border-color .2s;
+  -webkit-user-select:none; user-select:none;
+}
+.legend-item[data-m="leah"]   { border-color:rgba(176,96,96,.4); }
+.legend-item[data-m="rachel"] { border-color:rgba(90,143,196,.4); }
+.legend-item[data-m="bilhah"] { border-color:rgba(122,184,122,.4); }
+.legend-item[data-m="zilpah"] { border-color:rgba(196,150,90,.4); }
+.legend-item.active[data-m="leah"],   .legend-item[data-m="leah"]:hover   { background:var(--leah2); color:var(--parch); }
+.legend-item.active[data-m="rachel"], .legend-item[data-m="rachel"]:hover { background:var(--rachel2); color:var(--parch); }
+.legend-item.active[data-m="bilhah"], .legend-item[data-m="bilhah"]:hover { background:var(--bilhah2); color:var(--parch); }
+.legend-item.active[data-m="zilpah"], .legend-item[data-m="zilpah"]:hover { background:var(--zilpah2); color:var(--parch); }
+.legend-dot {
+  width:8px; height:8px; border-radius:50%; flex-shrink:0;
+}
+[data-m="leah"]   .legend-dot { background:var(--leah); }
+[data-m="rachel"] .legend-dot { background:var(--rachel); }
+[data-m="bilhah"] .legend-dot { background:var(--bilhah); }
+[data-m="zilpah"] .legend-dot { background:var(--zilpah); }
+
+.legend-reset {
+  font-family:'Cinzel',serif; font-size:10px; letter-spacing:1px;
+  color:var(--parch3); cursor:pointer;
+  min-height:var(--tap); padding:0 14px;
+  border:1px solid var(--edge); border-radius:22px;
+  transition:all .2s; background:none;
+  -webkit-user-select:none; user-select:none;
+}
+.legend-reset:hover { color:var(--parch2); }
+
+/* ── VIEW TOGGLE ── */
+.view-toggle {
+  position:relative; z-index:1;
+  display:flex; justify-content:center; gap:0;
+  max-width:360px; margin:0 auto 24px;
+  padding:0 12px;
+}
+.vt-btn {
+  font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px;
+  text-transform:uppercase;
+  /* Tap target */
+  min-height:var(--tap); padding:0 20px;
+  flex:1;
+  border:1px solid var(--edge); background:none;
+  color:var(--parch3); cursor:pointer; transition:all .2s;
+  -webkit-user-select:none; user-select:none;
+}
+.vt-btn:first-child { border-radius:8px 0 0 8px; }
+.vt-btn:last-child  { border-radius:0 8px 8px 0; margin-left:-1px; }
+.vt-btn.active { background:var(--gold-bg); border-color:var(--gold-b); color:var(--gold); }
+@media(max-width:360px) {
+  .vt-btn { font-size:9px; padding:0 12px; letter-spacing:1px; }
+}
+
+/* ── BIRTH ORDER STRIP ── */
+.birth-strip {
+  position:relative; z-index:1;
+  max-width:900px; margin:0 auto 28px;
+  padding:0 12px;
+}
+/* Fade hint on right edge to signal scrollability */
+.birth-strip::after {
+  content:'';
+  position:absolute; top:0; right:12px; bottom:6px;
+  width:40px; pointer-events:none;
+  background:linear-gradient(to right, transparent, var(--black));
+}
+.birth-strip-inner {
+  display:flex; overflow-x:auto;
+  gap:6px; padding-bottom:4px;
+  scrollbar-width:none;
+  touch-action:pan-x;
+  -webkit-overflow-scrolling:touch;
+}
+.birth-strip-inner::-webkit-scrollbar { display:none; }
+.birth-chip {
+  flex-shrink:0;
+  font-family:'Cinzel',serif; font-size:10px; letter-spacing:1px;
+  /* Tap target */
+  min-height:var(--tap); padding:0 14px;
+  display:flex; flex-direction:column; justify-content:center;
+  border-radius:8px; border:1px solid var(--edge2);
+  cursor:pointer; transition:all .2s; color:var(--parch3);
+  background:var(--surface); white-space:nowrap;
+  position:relative;
+  -webkit-user-select:none; user-select:none;
+}
+.birth-chip .chip-num {
+  font-size:8px; color:var(--fog); display:block; margin-bottom:2px;
+  letter-spacing:.5px;
+}
+.birth-chip .chip-name { display:block; }
+.birth-chip.highlighted { opacity:1; }
+.birth-chip.dimmed { opacity:.3; }
+.birth-chip[data-m="leah"]   { border-color:rgba(176,96,96,.3); }
+.birth-chip[data-m="rachel"] { border-color:rgba(90,143,196,.3); }
+.birth-chip[data-m="bilhah"] { border-color:rgba(122,184,122,.3); }
+.birth-chip[data-m="zilpah"] { border-color:rgba(196,150,90,.3); }
+.birth-chip[data-m="leah"].highlighted   { background:var(--leah2); color:#e8a0a0; }
+.birth-chip[data-m="rachel"].highlighted { background:var(--rachel2); color:#8ac0f0; }
+.birth-chip[data-m="bilhah"].highlighted { background:var(--bilhah2); color:#8ad08a; }
+.birth-chip[data-m="zilpah"].highlighted { background:var(--zilpah2); color:#e0b880; }
+
+/* ── GRID VIEW ── */
+.grid-section {
+  position:relative; z-index:1;
+  max-width:900px; margin:0 auto;
+  padding:0 12px 60px;
+}
+.sons-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
+  gap:12px;
+}
+@media(max-width:600px) {
+  .sons-grid { grid-template-columns:1fr 1fr; gap:10px; }
+}
+@media(max-width:400px) {
+  .sons-grid { grid-template-columns:1fr; }
+}
+
+.son-card {
+  background:var(--card);
+  border:1px solid var(--edge);
+  border-radius:14px; overflow:hidden;
+  cursor:pointer; transition:transform .25s, border-color .25s, opacity .25s;
+  position:relative;
+  /* Ensure minimum tap area on mobile grid */
+  min-height:120px;
+}
+.son-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+}
+.son-card[data-m="leah"]::before   { background:var(--leah); }
+.son-card[data-m="rachel"]::before { background:var(--rachel); }
+.son-card[data-m="bilhah"]::before { background:var(--bilhah); }
+.son-card[data-m="zilpah"]::before { background:var(--zilpah); }
+
+.son-card:hover { transform:translateY(-3px); border-color:rgba(255,255,255,.12); }
+@media(hover:none) { .son-card:hover { transform:none; } }
+.son-card:active { transform:scale(.98); }
+.son-card.dimmed { opacity:.25; transform:none; }
+.son-card.highlighted { opacity:1; }
+
+.card-header {
+  padding:14px 16px 10px;
+  display:flex; align-items:flex-start; justify-content:space-between;
+}
+.card-num-wrap { display:flex; flex-direction:column; align-items:flex-start; gap:2px; }
+.card-num {
+  font-family:'Cinzel',serif; font-size:8px; letter-spacing:2px;
+  color:var(--fog); text-transform:uppercase;
+}
+.card-mother-badge {
+  font-size:10px; padding:3px 8px; border-radius:10px;
+  font-family:'Cinzel',serif; letter-spacing:.5px;
+  display:inline-block; margin-top:4px;
+}
+[data-m="leah"]   .card-mother-badge { background:var(--leah2); color:#e8a0a0; }
+[data-m="rachel"] .card-mother-badge { background:var(--rachel2); color:#8ac0f0; }
+[data-m="bilhah"] .card-mother-badge { background:var(--bilhah2); color:#8ad08a; }
+[data-m="zilpah"] .card-mother-badge { background:var(--zilpah2); color:#e0b880; }
+
+.card-emoji { font-size:26px; line-height:1; }
+
+.card-name {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(22px,5vw,28px); font-weight:300; color:var(--parch);
+  padding:0 16px 3px; line-height:1;
+}
+.card-meaning {
+  font-size:12px; font-style:italic; color:var(--parch3);
+  padding:0 16px 10px;
+}
+/* On 2-col mobile, hide meaning to save space */
+@media(max-width:600px) {
+  .card-meaning { display:none; }
+  .card-header { padding:12px 14px 8px; }
+  .card-name { padding:0 14px 4px; font-size:20px; }
+}
+
+.card-divider { height:1px; background:var(--edge2); margin:0 16px; }
+.card-body { padding:12px 16px 16px; }
+.card-blessing {
+  font-family:'Cormorant Garamond',serif;
+  font-size:13px; font-style:italic; color:var(--parch2);
+  line-height:1.65; margin-bottom:10px;
+}
+/* Hide long blessing text on 2-col mobile */
+@media(max-width:600px) {
+  .card-blessing { display:none; }
+  .card-body { padding:10px 14px 14px; }
+}
+.card-tribe-row {
+  display:flex; flex-wrap:wrap; gap:5px; align-items:center;
+}
+.card-tribe-tag {
+  font-family:'Cinzel',serif; font-size:8px; letter-spacing:.8px;
+  color:var(--gold); padding:4px 9px; border:1px solid var(--gold-b);
+  border-radius:10px; background:var(--gold-bg);
+}
+.card-note {
+  font-size:11px; color:var(--parch3); margin-top:8px; line-height:1.55;
+}
+
+/* ── TREE VIEW ── */
+.tree-section {
+  position:relative; z-index:1;
+  max-width:900px; margin:0 auto;
+  padding:0 12px 60px;
+  display:none;
+}
+.tree-section.active { display:block; }
+.grid-section.active { display:block; }
+.grid-section { display:none; }
+
+.tree-yakub {
+  text-align:center; margin-bottom:20px;
+}
+.tree-yakub-box {
+  display:inline-block;
+  background:var(--gold-bg); border:2px solid var(--gold-b);
+  border-radius:12px; padding:14px 28px;
+}
+.tree-yakub-name {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(24px,6vw,32px); font-weight:300; color:var(--gold); line-height:1;
+  margin-bottom:3px;
+}
+.tree-yakub-sub {
+  font-family:'Cinzel',serif; font-size:8px; letter-spacing:2px;
+  color:var(--parch3); text-transform:uppercase;
+}
+.tree-connector {
+  width:2px; height:24px; background:var(--edge);
+  margin:0 auto;
+}
+.tree-mothers {
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr 1fr;
+  gap:10px;
+}
+@media(max-width:700px) {
+  .tree-mothers { grid-template-columns:1fr 1fr; }
+}
+@media(max-width:380px) {
+  .tree-mothers { grid-template-columns:1fr; }
+}
+
+.tree-mother-group { display:flex; flex-direction:column; gap:6px; }
+.tree-mother-label {
+  text-align:center; padding:10px 14px;
+  border-radius:8px; border:1px solid;
+  font-family:'Cinzel',serif; font-size:9px; letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+[data-m="leah"]   .tree-mother-label { border-color:rgba(176,96,96,.4); color:#e8a0a0; background:var(--leah2); }
+[data-m="rachel"] .tree-mother-label { border-color:rgba(90,143,196,.4); color:#8ac0f0; background:var(--rachel2); }
+[data-m="bilhah"] .tree-mother-label { border-color:rgba(122,184,122,.4); color:#8ad08a; background:var(--bilhah2); }
+[data-m="zilpah"] .tree-mother-label { border-color:rgba(196,150,90,.4); color:#e0b880; background:var(--zilpah2); }
+.tree-mother-name { font-size:14px; display:block; margin-bottom:2px; font-family:'Cormorant Garamond',serif; font-weight:400; font-style:italic; }
+.tree-mother-role { font-size:8px; opacity:.7; }
+
+.tree-son-item {
+  display:flex; align-items:center; gap:10px;
+  background:var(--surface); border:1px solid var(--edge2);
+  border-radius:8px; padding:12px 12px;
+  /* Tap target */
+  min-height:var(--tap);
+  cursor:pointer; transition:all .2s;
+  -webkit-user-select:none; user-select:none;
+}
+.tree-son-item:hover { border-color:rgba(255,255,255,.1); background:var(--card); }
+@media(hover:none) { .tree-son-item:hover { background:var(--surface); } }
+.tree-son-item:active { background:var(--card); }
+.tree-son-item.dimmed { opacity:.25; }
+.tree-son-item.highlighted { opacity:1; }
+[data-m="leah"]   .tree-son-item { border-left:3px solid var(--leah); }
+[data-m="rachel"] .tree-son-item { border-left:3px solid var(--rachel); }
+[data-m="bilhah"] .tree-son-item { border-left:3px solid var(--bilhah); }
+[data-m="zilpah"] .tree-son-item { border-left:3px solid var(--zilpah); }
+
+.tree-son-num {
+  font-family:'Cinzel',serif; font-size:9px; color:var(--fog);
+  width:16px; text-align:center; flex-shrink:0;
+}
+.tree-son-name {
+  font-family:'Cormorant Garamond',serif;
+  font-size:17px; font-weight:400; color:var(--parch); flex:1;
+}
+.tree-son-emoji { font-size:15px; }
+
+/* ── DETAIL MODAL ── */
+.modal-overlay {
+  position:fixed; inset:0; z-index:200;
+  background:rgba(9,8,13,.85);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  display:flex; align-items:flex-end; justify-content:center;
+  padding:0;
+  opacity:0; pointer-events:none; transition:opacity .25s;
+}
+.modal-overlay.open { opacity:1; pointer-events:all; }
+
+/* Desktop: center modal */
+@media(min-width:640px) {
+  .modal-overlay {
+    align-items:center;
+    padding:16px;
+  }
+}
+
+.modal {
+  background:var(--card);
+  border:1px solid var(--edge);
+  /* Bottom sheet on mobile */
+  border-radius:20px 20px 0 0;
+  overflow:hidden;
+  width:100%;
+  max-height:92vh; overflow-y:auto;
+  transform:translateY(100%); transition:transform .3s cubic-bezier(.32,.72,0,1);
+  scrollbar-width:thin; scrollbar-color:var(--edge) transparent;
+  -webkit-overflow-scrolling:touch;
+}
+.modal-overlay.open .modal { transform:translateY(0); }
+
+/* Desktop: regular card modal */
+@media(min-width:640px) {
+  .modal {
+    max-width:580px;
+    border-radius:18px;
+    transform:translateY(20px) scale(.98);
+    max-height:90vh;
+  }
+  .modal-overlay.open .modal { transform:translateY(0) scale(1); }
+}
+
+/* Bottom sheet drag handle */
+.modal-handle {
+  width:40px; height:4px; border-radius:2px;
+  background:rgba(255,255,255,.15);
+  margin:12px auto 0;
+}
+@media(min-width:640px) {
+  .modal-handle { display:none; }
+}
+
+.modal-top { height:4px; }
+[data-modal-m="leah"]   .modal-top { background:var(--leah); }
+[data-modal-m="rachel"] .modal-top { background:var(--rachel); }
+[data-modal-m="bilhah"] .modal-top { background:var(--bilhah); }
+[data-modal-m="zilpah"] .modal-top { background:var(--zilpah); }
+
+.modal-header {
+  padding:16px 20px 14px;
+  display:flex; justify-content:space-between; align-items:flex-start;
+}
+@media(min-width:640px) {
+  .modal-header { padding:24px 28px 16px; }
+}
+.modal-emoji { font-size:38px; line-height:1; margin-bottom:4px; }
+.modal-name {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(36px,8vw,42px); font-weight:300; line-height:1; color:var(--parch);
+  margin-bottom:2px;
+}
+.modal-meaning { font-size:13px; font-style:italic; color:var(--parch3); }
+.modal-close {
+  /* Tap target */
+  width:44px; height:44px; border-radius:50%;
+  background:rgba(255,255,255,.05); border:1px solid var(--edge);
+  color:var(--parch2); font-size:20px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  transition:all .2s; flex-shrink:0;
+  line-height:1;
+}
+.modal-close:hover { background:rgba(255,255,255,.1); }
+.modal-close:active { background:rgba(255,255,255,.15); }
+
+.modal-body {
+  padding:0 20px 24px;
+}
+@media(min-width:640px) {
+  .modal-body { padding:0 28px 32px; }
+}
+.modal-section-label {
+  font-family:'Cinzel',serif; font-size:8px; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--fog);
+  margin-bottom:10px; margin-top:20px; display:block;
+}
+.modal-birth-verse {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(15px,3.5vw,17px); font-style:italic;
+  color:var(--parch2); line-height:1.7; margin-bottom:4px;
+}
+.modal-verse-ref {
+  font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px; color:var(--gold);
+}
+.modal-blessing-box {
+  background:rgba(255,255,255,.02);
+  border:1px solid var(--edge); border-radius:10px;
+  padding:14px 16px; margin-top:8px;
+}
+.modal-blessing-text {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(15px,3.5vw,17px); font-style:italic;
+  color:var(--parch); line-height:1.7; margin-bottom:6px;
+}
+.modal-blessing-ref { font-family:'Cinzel',serif; font-size:10px; letter-spacing:1.5px; color:var(--gold); }
+.modal-desc { font-size:15px; color:var(--parch2); line-height:1.75; }
+
+.modal-tags { display:flex; flex-wrap:wrap; gap:7px; margin-top:8px; }
+.modal-tag {
+  font-family:'Cinzel',serif; font-size:9px; letter-spacing:1px;
+  padding:5px 12px; border-radius:12px;
+  background:var(--gold-bg); border:1px solid var(--gold-b); color:var(--gold);
+}
+.modal-nav {
+  display:flex; gap:8px; justify-content:space-between;
+  margin-top:20px; padding-top:18px; border-top:1px solid var(--edge);
+}
+.modal-nav-btn {
+  font-family:'Cinzel',serif; font-size:10px; letter-spacing:1px;
+  text-transform:uppercase;
+  /* Tap target */
+  min-height:var(--tap); padding:0 16px;
+  border-radius:8px;
+  background:rgba(255,255,255,.03); border:1px solid var(--edge);
+  color:var(--parch2); cursor:pointer; transition:all .2s; flex:1; text-align:center;
+  display:flex; align-items:center; justify-content:center;
+}
+.modal-nav-btn:hover { background:rgba(255,255,255,.07); color:var(--parch); }
+.modal-nav-btn:active { background:rgba(255,255,255,.1); }
+/* Safe area for bottom sheet on iOS */
+.modal-nav { padding-bottom:env(safe-area-inset-bottom, 0); }
+
+/* ── TABLE VIEW ── */
+.table-section {
+  position:relative; z-index:1;
+  max-width:900px; margin:0 auto;
+  padding:0 12px 60px;
+  display:none;
+}
+
+/* ── ORDER COMPARISON ── */
+.order-section {
+  position:relative; z-index:1;
+  max-width:760px; margin:0 auto 60px;
+  padding:0 12px;
+}
+.order-title {
+  font-family:'Cinzel',serif; font-size:9px; letter-spacing:3px;
+  text-transform:uppercase; color:var(--parch3);
+  text-align:center; margin-bottom:20px;
+}
+
+/* Mobile: horizontal scroll tabs instead of 1-col stack */
+.order-tabs {
+  display:none;
+  overflow-x:auto; gap:6px;
+  margin-bottom:16px;
+  scrollbar-width:none;
+  touch-action:pan-x;
+}
+.order-tabs::-webkit-scrollbar { display:none; }
+.order-tab {
+  flex-shrink:0;
+  font-family:'Cinzel',serif; font-size:9px; letter-spacing:1px;
+  text-transform:uppercase;
+  min-height:36px; padding:0 16px;
+  border-radius:8px; border:1px solid var(--edge);
+  background:none; color:var(--parch3); cursor:pointer;
+  transition:all .2s; white-space:nowrap;
+}
+.order-tab.active { background:var(--gold-bg); border-color:var(--gold-b); color:var(--gold); }
+@media(max-width:560px) {
+  .order-tabs { display:flex; }
+  .order-grid { grid-template-columns:1fr !important; }
+  .order-col { display:none; }
+  .order-col.active { display:block; }
+}
+
+.order-grid {
+  display:grid; grid-template-columns:1fr 1fr 1fr;
+  gap:1px; background:var(--edge);
+  border:1px solid var(--edge); border-radius:12px; overflow:hidden;
+}
+.order-col { background:var(--surface); }
+.order-col-head {
+  padding:12px 14px;
+  font-family:'Cinzel',serif; font-size:8px; letter-spacing:2px;
+  text-transform:uppercase; color:var(--parch3);
+  border-bottom:1px solid var(--edge); background:var(--deep);
+  text-align:center;
+}
+.order-row {
+  padding:9px 14px; border-bottom:1px solid var(--edge2);
+  display:flex; align-items:center; gap:8px; font-size:13px;
+}
+.order-row:last-child { border-bottom:none; }
+.order-row-num { font-family:'Cinzel',serif; font-size:9px; color:var(--fog); width:16px; flex-shrink:0; }
+.order-row-name { color:var(--parch2); }
+.order-row .legend-dot { width:6px; height:6px; flex-shrink:0; border-radius:50%; }
+
+/* ── CTA ── */
+.cta-section {
+  position:relative; z-index:1;
+  padding:0 16px 80px;
+  display:flex; gap:12px; justify-content:center; flex-wrap:wrap;
+}
+.btn-gold {
+  font-family:'Cinzel',serif; font-size:10px; letter-spacing:.15em;
+  text-transform:uppercase; color:var(--black); background:var(--gold);
+  border:none; padding:0 28px; cursor:pointer;
+  text-decoration:none; transition:all .25s;
+  min-height:48px; display:flex; align-items:center; border-radius:6px;
+}
+.btn-gold:hover { background:var(--gold2); }
+.btn-ghost {
+  font-family:'Cinzel',serif; font-size:10px; letter-spacing:.15em;
+  text-transform:uppercase; color:var(--parch2); background:none;
+  border:1px solid var(--fog); padding:0 28px; cursor:pointer;
+  text-decoration:none; transition:all .25s; border-radius:6px;
+  min-height:48px; display:flex; align-items:center;
+}
+.btn-ghost:hover { color:var(--parch); border-color:var(--gold-b); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(12px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.son-card {
+  animation:fadeUp .4s ease both;
+}
+.son-card:nth-child(1) { animation-delay:.04s; }
+.son-card:nth-child(2) { animation-delay:.07s; }
+.son-card:nth-child(3) { animation-delay:.10s; }
+.son-card:nth-child(4) { animation-delay:.13s; }
+.son-card:nth-child(5) { animation-delay:.16s; }
+.son-card:nth-child(6) { animation-delay:.19s; }
+.son-card:nth-child(7) { animation-delay:.22s; }
+.son-card:nth-child(8) { animation-delay:.25s; }
+.son-card:nth-child(9) { animation-delay:.28s; }
+.son-card:nth-child(10){ animation-delay:.31s; }
+.son-card:nth-child(11){ animation-delay:.34s; }
+.son-card:nth-child(12){ animation-delay:.37s; }
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+  html { scroll-behavior:auto; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">Covenant of the Torch</div>
+  <a href="four-generations.html" class="nav-back">← Empat Generasi</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-eyebrow">Covenant of the Torch · Ref. 6 · Kejadian 29–30; 35; 49</div>
+  <h1 class="hero-title">12 Anak <em>Yakub</em></h1>
+  <p class="hero-sub">Dari empat ibu, dua belas putra — dua belas suku yang membentuk bangsa Israel.</p>
+  <p class="hero-verse">
+    "Semua inilah suku-suku Israel dua belas jumlahnya, dan inilah yang dikatakan ayah mereka kepada mereka ketika ia memberkati mereka, masing-masing dengan berkat yang dikhususkan baginya."<br>
+    <span style="font-style:normal; font-size:11px; letter-spacing:1px; font-family:'Cinzel',serif; color:var(--gold); display:block; margin-top:8px;">Kejadian 49:28</span>
+  </p>
+</section>
+
+<!-- LEGEND / FILTER -->
+<div class="legend">
+  <div class="legend-inner">
+    <div class="legend-title">Filter berdasarkan ibu</div>
+    <div class="legend-item" data-m="leah" onclick="filterMother('leah', this)">
+      <span class="legend-dot"></span> Lea · Istri pertama
+    </div>
+    <div class="legend-item" data-m="rachel" onclick="filterMother('rachel', this)">
+      <span class="legend-dot"></span> Rahel · Istri kedua
+    </div>
+    <div class="legend-item" data-m="bilhah" onclick="filterMother('bilhah', this)">
+      <span class="legend-dot"></span> Bilha · Budak Rahel
+    </div>
+    <div class="legend-item" data-m="zilpah" onclick="filterMother('zilpah', this)">
+      <span class="legend-dot"></span> Zilpa · Budak Lea
+    </div>
+    <button class="legend-reset" onclick="resetFilter()">Tampilkan semua</button>
+  </div>
+</div>
+
+<!-- VIEW TOGGLE -->
+<div class="view-toggle">
+  <button class="vt-btn active" onclick="setView('grid', this)">Kartu</button>
+  <button class="vt-btn" onclick="setView('tree', this)">Pohon</button>
+  <button class="vt-btn" onclick="setView('order', this)">Urutan</button>
+</div>
+
+<!-- BIRTH ORDER STRIP -->
+<div class="birth-strip">
+  <div class="birth-strip-inner" id="birth-strip"></div>
+</div>
+
+<!-- GRID VIEW -->
+<div class="grid-section active" id="view-grid">
+  <div class="sons-grid" id="sons-grid"></div>
+</div>
+
+<!-- TREE VIEW -->
+<div class="tree-section" id="view-tree">
+  <div class="tree-yakub">
+    <div class="tree-yakub-box">
+      <div class="tree-yakub-name">Yakub / Israel</div>
+      <div class="tree-yakub-sub">Generasi Ketiga · 2006–1859 SM</div>
+    </div>
+  </div>
+  <div class="tree-connector"></div>
+  <div class="tree-mothers" id="tree-mothers"></div>
+</div>
+
+<!-- ORDER COMPARISON VIEW -->
+<div class="table-section" id="view-order">
+  <div class="order-title">Perbedaan Urutan dalam Alkitab</div>
+  <div class="order-tabs" id="order-tabs">
+    <button class="order-tab active" onclick="switchOrderTab(0, this)">Urutan Lahir</button>
+    <button class="order-tab" onclick="switchOrderTab(1, this)">Nubuat Yakub</button>
+    <button class="order-tab" onclick="switchOrderTab(2, this)">Berkat Musa</button>
+  </div>
+  <div class="order-grid" id="order-grid"></div>
+  <p style="text-align:center; font-size:12px; color:var(--parch3); margin-top:16px; font-style:italic;">
+    Urutan berubah di setiap konteks — lahir, nubuat Yakub, berkat Musa, dan meterai Wahyu. Simeon tidak disebut dalam berkat Musa (Ulangan 33).
+  </p>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal" id="modal-box">
+    <div class="modal-handle"></div>
+    <div class="modal-top" id="modal-top"></div>
+    <div class="modal-header">
+      <div>
+        <div class="modal-emoji" id="modal-emoji"></div>
+        <div class="modal-name" id="modal-name"></div>
+        <div class="modal-meaning" id="modal-meaning"></div>
+      </div>
+      <button class="modal-close" onclick="closeModalDirect()">×</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <a href="four-generations.html" class="btn-gold">← Empat Generasi</a>
+  <a href="index.html" class="btn-ghost">Beranda</a>
+</div>
+
+<script>
+// ── DATA ──
+const SONS = [
+  {
+    n:1, id:'reuben', name:'Ruben', emoji:'🌊', mother:'leah',
+    meaning:'Lihat, seorang anak laki-laki! (Ibrani: rā\'â + bēn)',
+    birthVerse:'"Allah telah memperhatikan kesengsaraanku; sekarang suamiku akan mencintai aku."',
+    birthRef:'Kejadian 29:32',
+    blessing:'"Ruben, engkaulah anak sulungku, kekuatanku dan permulaan kemampuanku, engkau utama dalam keangkuhan dan utama dalam kuasa. Engkau mendidih seperti air — tidak akan yang utama, karena engkau telah naik ke ranjang ayahmu."',
+    blessingRef:'Kejadian 49:3–4',
+    desc:'Sulung Yakub, tetapi kehilangan hak kesulungannya karena tidur dengan Bilha, budak ayahnya (Kej 35:22). Meski demikian, ia pernah menyelamatkan Yusuf dari kematian dengan mengusulkan agar ia dilempar ke dalam sumur saja (Kej 37:21–22). Sukunya mendapat tanah di sebelah timur sungai Yordan.',
+    tribe:'Suku Ruben',
+    tags:['Sulung — Kehilangan Hak', 'Tanah Timur Yordan', 'Kej 49:3–4'],
+    order:{ birth:1, jacob:1, moses:1, rev:2 }
+  },
+  {
+    n:2, id:'simeon', name:'Simeon', emoji:'⚔️', mother:'leah',
+    meaning:'Didengar (Ibrani: shāmaʿ)',
+    birthVerse:'"Sebab TUHAN telah mendengar, bahwa aku tidak dicintai, maka Ia telah memberikan anak ini juga kepadaku."',
+    birthRef:'Kejadian 29:33',
+    blessing:'"Simeon dan Lewi adalah saudara; pedang mereka adalah senjata kekerasan. Janganlah kiranya jiwaku turut dalam persekutuan mereka... Terkutuklah amarah mereka."',
+    blessingRef:'Kejadian 49:5–7',
+    desc:'Bersama Lewi, ia membantai seluruh pria di Sikhem sebagai balas dendam atas pemerkosaan adik perempuannya, Dina (Kej 34). Karena tindakan ini, sukunya diceraiberaikan. Pada sensus kedua di padang gurun, sukunya mengalami penurunan 63% — dari 59.300 menjadi 22.200 jiwa. Musa tidak menyebut Simeon dalam berkatnya (Ul 33). Suku ini akhirnya melebur ke dalam wilayah suku Yehuda.',
+    tribe:'Suku Simeon — "Suku yang terlupakan"',
+    tags:['Kutuk Yakub', 'Tidak Disebut Musa', 'Turun 63% di Padang Gurun'],
+    order:{ birth:2, jacob:2, moses:null, rev:7 }
+  },
+  {
+    n:3, id:'levi', name:'Lewi', emoji:'🕍', mother:'leah',
+    meaning:'Bergabung (Ibrani: lāwâ)',
+    birthVerse:'"Kali ini suamiku akan berpaut kepadaku, karena aku telah melahirkan tiga anak laki-laki baginya."',
+    birthRef:'Kejadian 29:34',
+    blessing:'"Simeon dan Lewi adalah saudara; pedang mereka adalah senjata kekerasan... Terkutuklah amarah mereka."',
+    blessingRef:'Kejadian 49:5–7',
+    desc:'Awalnya menerima kutukan yang sama dengan Simeon. Namun sukunya berbalik ke sisi Allah saat peristiwa lembu emas (Kel 32), sehingga kutukan berubah menjadi berkat — mereka diangkat sebagai suku imam. Tidak mendapat warisan tanah, tetapi menerima 48 kota di seluruh Israel. Lewi adalah leluhur Musa dan Harun. Cucu Harun, Pinehas, menghentikan amarah Allah dalam peristiwa Baal-Peor.',
+    tribe:'Suku Lewi — Imam · Tidak dapat tanah warisan',
+    tags:['Kutuk → Berkat', 'Suku Imam', '48 Kota · Tanpa Tanah Warisan'],
+    order:{ birth:3, jacob:3, moses:3, rev:8 }
+  },
+  {
+    n:4, id:'judah', name:'Yehuda', emoji:'🦁', mother:'leah',
+    meaning:'Memuji (Ibrani: yādhâ)',
+    birthVerse:'"Sekali ini aku akan memuji TUHAN." Oleh karena itu ia menamai anak itu Yehuda.',
+    birthRef:'Kejadian 29:35',
+    blessing:'"Yehuda, engkau akan dipuji saudara-saudaramu... tongkat kerajaan tidak akan beranjak dari Yehuda, tidak juga tongkat pemerintahan dari antara kakinya."',
+    blessingRef:'Kejadian 49:8–12',
+    desc:'Menerima berkat terbesar di antara 12 bersaudara. Ia menyelamatkan Yusuf dari kematian (Kej 37:26) dan menjadi penjamin keselamatan Benyamin (Kej 43:8–10). Dari sukunya lahir Raja Daud, Raja Salomo, dan akhirnya Yesus Kristus (Mat 1:2–3; Ibr 7:14). "Singa dari suku Yehuda" adalah gelar Yesus Kristus (Why 5:5).',
+    tribe:'Suku Yehuda · Leluhur Raja Daud & Yesus',
+    tags:['Berkat Terbesar', 'Tongkat Kerajaan', 'Leluhur Mesias', 'Kej 49:8–12'],
+    order:{ birth:4, jacob:4, moses:2, rev:1 }
+  },
+  {
+    n:5, id:'dan', name:'Dan', emoji:'🐍', mother:'bilhah',
+    meaning:'Mengadili (Ibrani: dîn)',
+    birthVerse:'"Allah telah memberi keadilan bagiku, juga telah mendengarkan suaraku dan memberikan anak laki-laki kepadaku."',
+    birthRef:'Kejadian 30:6',
+    blessing:'"Dan akan mengadili bangsanya sebagai salah satu suku Israel. Dan akan menjadi ular di jalan, ular beludak di jalan setapak."',
+    blessingRef:'Kejadian 49:16–17',
+    desc:'Anak pertama Bilha, budak Rahel. Leluhur Simson, sang hakim (Hak 13–16). Sukunya pertama kali mendapat tanah di barat daya Israel namun tidak dapat merebutnya dari orang Filistin, lalu bermigrasi ke utara (Hak 18). Dalam daftar suku yang dimeteraikan di Wahyu 7, Dan tidak disebutkan — kemungkinan karena sukunya terlibat penyembahan berhala (Hak 18:30–31).',
+    tribe:'Suku Dan · Wilayah Utara',
+    tags:['Anak Bilha', 'Leluhur Simson', 'Tidak ada di Wahyu 7'],
+    order:{ birth:5, jacob:7, moses:null, rev:null }
+  },
+  {
+    n:6, id:'naphtali', name:'Naftali', emoji:'🦌', mother:'bilhah',
+    meaning:'Pergumulan (Ibrani: nāphtûlîm)',
+    birthVerse:'"Aku telah bergumul dengan saudariku dengan memakai akal, dan aku menang."',
+    birthRef:'Kejadian 30:8',
+    blessing:'"Naftali adalah rusa betina yang lepas, ia mengucapkan perkataan yang indah."',
+    blessingRef:'Kejadian 49:21',
+    desc:'Anak kedua Bilha. Dikenal sebagai pembawa kabar yang cepat dan cakap. Wilayahnya di Galilea, di mana Yesus kelak memulai pelayanan-Nya — menggenapi nubuat Yesaya (Yes 9:1–2; Mat 4:13–16). Berkat Musa menekankan mereka "penuh dengan kasih karunia TUHAN" (Ul 33:23).',
+    tribe:'Suku Naftali · Galilea',
+    tags:['Anak Bilha', 'Wilayah Galilea', 'Nubuat Yesaya 9:1'],
+    order:{ birth:6, jacob:10, moses:10, rev:5 }
+  },
+  {
+    n:7, id:'gad', name:'Gad', emoji:'🛡️', mother:'zilpah',
+    meaning:'Mujur / Beruntung (Ibrani: gādh)',
+    birthVerse:'"Nasib baik datang!"',
+    birthRef:'Kejadian 30:11',
+    blessing:'"Gad, suatu gerombolan akan menyerangnya, tetapi ia akan menyerang tumit mereka."',
+    blessingRef:'Kejadian 49:19',
+    desc:'Anak pertama Zilpa, budak Lea. Sukunya dikenal sebagai prajurit tangguh. Mendapat tanah di sebelah timur Yordan, di wilayah yang baik untuk peternakan. Berkat Musa menyebut mereka "yang menjalankan keadilan TUHAN" (Ul 33:21). Beberapa perwira terbaik tentara Israel kuno berasal dari suku ini.',
+    tribe:'Suku Gad · Timur Yordan',
+    tags:['Anak Zilpa', 'Prajurit Tangguh', 'Timur Yordan'],
+    order:{ birth:7, jacob:8, moses:8, rev:3 }
+  },
+  {
+    n:8, id:'asher', name:'Asyer', emoji:'🫒', mother:'zilpah',
+    meaning:'Bahagia / Diberkati (Ibrani: ʾāshar)',
+    birthVerse:'"Aku bahagia! Sebab anak-anak perempuan akan menyebutku berbahagia."',
+    birthRef:'Kejadian 30:13',
+    blessing:'"Asyer, makanannya berlimpah, dan ia akan memberikan kelezatan raja."',
+    blessingRef:'Kejadian 49:20',
+    desc:'Anak kedua Zilpa. Sukunya mendapat tanah subur di pesisir barat laut Kanaan (sekitar Akko dan Tirus) — tanah penghasil minyak zaitun terbaik di Israel. Berkat Musa menyebut Asyer sebagai yang "paling disukai saudara-saudaranya" (Ul 33:24–25). Nabi Hana yang menyambut bayi Yesus di Bait Allah adalah keturunan suku Asyer (Luk 2:36).',
+    tribe:'Suku Asyer · Pesisir Barat Laut',
+    tags:['Anak Zilpa', 'Tanah Subur', 'Leluhur Nabi Hana'],
+    order:{ birth:8, jacob:9, moses:11, rev:4 }
+  },
+  {
+    n:9, id:'issachar', name:'Isakhar', emoji:'🐂', mother:'leah',
+    meaning:'Upah (Ibrani: yāsākhar)',
+    birthVerse:'"Allah telah memberiku upahku karena aku telah memberikan budakku kepada suamiku."',
+    birthRef:'Kejadian 30:18',
+    blessing:'"Isakhar adalah keledai yang kuat, berbaring di antara dua beban; ia melihat bahwa perhentian itu baik... ia menundukkan bahunya untuk menanggung beban."',
+    blessingRef:'Kejadian 49:14–15',
+    desc:'Anak kelima Lea. Suku Isakhar dikenal sebagai kaum terpelajar dan bijaksana — "orang-orang yang mengerti tanda-tanda zaman" (1 Taw 12:32). Wilayah mereka di lembah Yizreel yang subur di tengah Kanaan. Barak, panglima yang memimpin kemenangan atas Sisera bersama Debora, berasal dari suku ini.',
+    tribe:'Suku Isakhar · Lembah Yizreel',
+    tags:['Anak Leah ke-5', 'Orang Terpelajar', 'Lembah Yizreel'],
+    order:{ birth:9, jacob:6, moses:7, rev:9 }
+  },
+  {
+    n:10, id:'zebulun', name:'Zebulon', emoji:'⚓', mother:'leah',
+    meaning:'Tinggal bersama (Ibrani: zābal)',
+    birthVerse:'"Sekali ini suamiku akan tinggal bersama-samaku, karena aku telah melahirkan enam anak laki-laki baginya."',
+    birthRef:'Kejadian 30:20',
+    blessing:'"Zebulon akan diam di tepi pantai laut, dan ia akan menjadi pelabuhan bagi kapal-kapal; daerahnya akan berbatasan dengan Sidon."',
+    blessingRef:'Kejadian 49:13',
+    desc:'Anak keenam Lea. Sukunya mendapat tanah di Galilea bawah, antara Laut Galilea dan Laut Mediterania — wilayah perdagangan. Nubuat Yakub tentang "pantai laut" digenapi ketika Zebulon menjadi jalur perdagangan penting. Sama seperti Naftali, wilayah Zebulon juga disebut dalam nubuat Yesaya tentang cahaya besar (Yes 9:1; Mat 4:15).',
+    tribe:'Suku Zebulon · Galilea Bawah',
+    tags:['Anak Leah ke-6', 'Pedagang & Pelaut', 'Nubuat Yesaya 9:1'],
+    order:{ birth:10, jacob:5, moses:6, rev:10 }
+  },
+  {
+    n:11, id:'joseph', name:'Yusuf', emoji:'👑', mother:'rachel',
+    meaning:'Semoga ditambahkan (Ibrani: yôsēph)',
+    birthVerse:'"Allah telah menghapus aibku." Lalu ia menamakannya Yusuf, katanya: "Mudah-mudahan TUHAN menambahkan anak laki-laki lain kepadaku."',
+    birthRef:'Kejadian 30:23–24',
+    blessing:'"Yusuf adalah pohon buah yang subur... Berkat ayahmu melampaui berkat leluhurku sampai puncak bukit yang kekal; kiranya semuanya itu ada di atas kepala Yusuf, di atas ubun-ubun kepala orang yang dikuduskan di antara saudara-saudaranya."',
+    blessingRef:'Kejadian 49:22–26',
+    desc:'Anak pertama Rahel — penerus perjanjian generasi keempat. 13 tahun pencobaan: dijual saudara-saudaranya (1899 SM), dipenjara, lalu dalam satu hari menjadi Perdana Menteri Mesir (1886 SM). Sebelum mati di usia 110 tahun (1806 SM), ia berpesan: "Bawalah tulang-tulangku dari sini." Dalam pembentukan 12 suku, Yusuf tidak langsung menjadi suku — melainkan dua anaknya (Efraim & Manasye) yang masing-masing menjadi suku.',
+    tribe:'Yusuf → Efraim & Manasye (2 suku)',
+    tags:['Berkat Tertinggi', '1916–1806 SM · 110 tahun', 'Gen IV Perjanjian', 'Kej 50:25'],
+    order:{ birth:11, jacob:11, moses:5, rev:11 }
+  },
+  {
+    n:12, id:'benjamin', name:'Benyamin', emoji:'🐺', mother:'rachel',
+    meaning:'Anak tangan kanan / Anak selatan (Ibrani: benyāmîn)',
+    birthVerse:'Rahel memberinya nama Ben-Oni (anak kesusahanku), tetapi ayahnya menamakannya Benyamin. Rahel meninggal dalam persalinan ini.',
+    birthRef:'Kejadian 35:18',
+    blessing:'"Benyamin adalah serigala yang menerkam; pada waktu pagi ia memakan mangsanya, pada waktu petang ia membagi-bagi rampasannya."',
+    blessingRef:'Kejadian 49:27',
+    desc:'Anak bungsu Yakub, satu-satunya yang lahir di Kanaan (bukan di Paddan-Aram). Ibunya, Rahel, meninggal saat melahirkannya. Ia disayangi sangat oleh Yakub dan Yusuf. Sukunya menghasilkan beberapa tokoh penting: Raja Saul (raja pertama Israel), Mordekhai dan Ester (yang menyelamatkan bangsa Yahudi di Persia), dan Rasul Paulus (Flp 3:5).',
+    tribe:'Suku Benyamin · Jerusalem & Sekitarnya',
+    tags:['Bungsu Yakub', 'Rahel Meninggal', 'Leluhur Saul, Ester, Paulus'],
+    order:{ birth:12, jacob:12, moses:4, rev:12 }
+  }
+];
+
+const MOTHERS = {
+  leah:   { name:'Lea',   role:'Istri pertama', sons:['reuben','simeon','levi','judah','issachar','zebulun'] },
+  rachel: { name:'Rahel', role:'Istri kedua',   sons:['joseph','benjamin'] },
+  bilhah: { name:'Bilha', role:'Budak Rahel',   sons:['dan','naphtali'] },
+  zilpah: { name:'Zilpa', role:'Budak Lea',     sons:['gad','asher'] }
+};
+
+const ORDER_JACOB  = ['reuben','simeon','levi','judah','zebulun','issachar','dan','gad','asher','naphtali','joseph','benjamin'];
+const ORDER_MOSES  = ['reuben','judah','levi','benjamin','joseph','zebulun','issachar','gad','dan','naphtali','asher',null]; // simeon excluded
+const ORDER_REV    = ['judah','reuben','gad','asher','naphtali','manasseh','simeon','levi','issachar','zebulun','joseph','benjamin'];
+
+let activeFilter = null;
+let currentSonIndex = 0;
+
+// ── RENDER GRID ──
+function renderGrid() {
+  const grid = document.getElementById('sons-grid');
+  grid.innerHTML = SONS.map(s => `
+    <div class="son-card" data-m="${s.mother}" data-id="${s.id}" onclick="openModal('${s.id}')">
+      <div class="card-header">
+        <div class="card-num-wrap">
+          <span class="card-num">Kelahiran ke-${s.n}</span>
+          <span class="card-mother-badge">${MOTHERS[s.mother].name}</span>
+        </div>
+        <div class="card-emoji">${s.emoji}</div>
+      </div>
+      <div class="card-name">${s.name}</div>
+      <div class="card-meaning">"${s.meaning}"</div>
+      <div class="card-divider"></div>
+      <div class="card-body">
+        <div class="card-blessing">${s.blessing.substring(0,120)}…</div>
+        <div class="card-tribe-row">
+          <span class="card-tribe-tag">${s.tribe.split('·')[0].trim()}</span>
+          ${s.tags[0] ? `<span class="card-tribe-tag">${s.tags[0]}</span>` : ''}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── RENDER BIRTH STRIP ──
+function renderBirthStrip() {
+  const strip = document.getElementById('birth-strip');
+  strip.innerHTML = SONS.map(s => `
+    <div class="birth-chip" data-m="${s.mother}" data-id="${s.id}" onclick="openModal('${s.id}')">
+      <span class="chip-num">#${s.n}</span>
+      <span class="chip-name">${s.name}</span>
+    </div>
+  `).join('');
+}
+
+// ── RENDER TREE ──
+function renderTree() {
+  const container = document.getElementById('tree-mothers');
+  container.innerHTML = Object.entries(MOTHERS).map(([mKey, m]) => `
+    <div class="tree-mother-group" data-m="${mKey}">
+      <div class="tree-mother-label" data-m="${mKey}">
+        <span class="tree-mother-name">${m.name}</span>
+        <span class="tree-mother-role">${m.role}</span>
+      </div>
+      ${SONS.filter(s => s.mother === mKey).map(s => `
+        <div class="tree-son-item" data-m="${mKey}" data-id="${s.id}" onclick="openModal('${s.id}')">
+          <span class="tree-son-num">${s.n}</span>
+          <span class="tree-son-name">${s.name}</span>
+          <span class="tree-son-emoji">${s.emoji}</span>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+// ── RENDER ORDER ──
+function renderOrder() {
+  const grid = document.getElementById('order-grid');
+  const cols = [
+    { title:'Urutan Lahir', list: SONS },
+    { title:'Nubuat Yakub (Kej 49)', list: ORDER_JACOB.map(id => SONS.find(s=>s.id===id)) },
+    { title:'Berkat Musa (Ul 33)', list: ORDER_MOSES.map(id => id ? SONS.find(s=>s.id===id) : null) }
+  ];
+  grid.innerHTML = cols.map((col,ci) => `
+    <div class="order-col${ci===0?' active':''}">
+      <div class="order-col-head">${col.title}</div>
+      ${col.list.map((s,i) => s ? `
+        <div class="order-row">
+          <span class="order-row-num">${i+1}</span>
+          <span class="legend-dot" style="background:var(--${s.mother})"></span>
+          <span class="order-row-name">${s.name}</span>
+        </div>
+      ` : `
+        <div class="order-row" style="opacity:.3">
+          <span class="order-row-num">${i+1}</span>
+          <span class="order-row-name" style="font-style:italic">—</span>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+// ── MODAL ──
+function openModal(id) {
+  const s = SONS.find(x => x.id === id);
+  if (!s) return;
+  currentSonIndex = SONS.indexOf(s);
+
+  const box = document.getElementById('modal-box');
+  box.dataset.modalM = s.mother;
+  document.getElementById('modal-emoji').textContent = s.emoji;
+  document.getElementById('modal-name').textContent = s.name;
+  document.getElementById('modal-meaning').textContent = s.meaning;
+  document.getElementById('modal-top').className = 'modal-top';
+
+  document.getElementById('modal-body').innerHTML = `
+    <span class="modal-section-label">Kelahiran ke-${s.n} · Ibu: ${MOTHERS[s.mother].name}</span>
+    <div class="modal-birth-verse">${s.birthVerse}</div>
+    <div class="modal-verse-ref">${s.birthRef}</div>
+
+    <span class="modal-section-label">Nubuat & Berkat Yakub</span>
+    <div class="modal-blessing-box">
+      <div class="modal-blessing-text">${s.blessing}</div>
+      <div class="modal-blessing-ref">${s.blessingRef}</div>
+    </div>
+
+    <span class="modal-section-label">Catatan</span>
+    <div class="modal-desc">${s.desc}</div>
+
+    <span class="modal-section-label">Suku & Keterangan</span>
+    <div style="font-size:13px; color:var(--parch2); margin-bottom:8px;">${s.tribe}</div>
+    <div class="modal-tags">
+      ${s.tags.map(t => `<span class="modal-tag">${t}</span>`).join('')}
+    </div>
+
+    <div class="modal-nav">
+      <button class="modal-nav-btn" onclick="navModal(-1)">← ${currentSonIndex > 0 ? SONS[currentSonIndex-1].name : '—'}</button>
+      <button class="modal-nav-btn" onclick="navModal(1)">${currentSonIndex < 11 ? SONS[currentSonIndex+1].name : '—'} →</button>
+    </div>
+  `;
+
+  document.getElementById('modal').classList.add('open');
+  document.getElementById('modal-box').scrollTop = 0;
+}
+
+function navModal(dir) {
+  const next = currentSonIndex + dir;
+  if (next < 0 || next > 11) return;
+  openModal(SONS[next].id);
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modal').classList.remove('open');
+}
+
+// Keyboard close
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModalDirect();
+  if (e.key === 'ArrowRight') { if (document.getElementById('modal').classList.contains('open')) navModal(1); }
+  if (e.key === 'ArrowLeft')  { if (document.getElementById('modal').classList.contains('open')) navModal(-1); }
+});
+
+// ── FILTER ──
+function filterMother(m, el) {
+  activeFilter = activeFilter === m ? null : m;
+  document.querySelectorAll('.legend-item').forEach(li => li.classList.remove('active'));
+  if (activeFilter) el.classList.add('active');
+
+  applyFilter();
+}
+
+function resetFilter() {
+  activeFilter = null;
+  document.querySelectorAll('.legend-item').forEach(li => li.classList.remove('active'));
+  applyFilter();
+}
+
+function applyFilter() {
+  const m = activeFilter;
+
+  // Cards
+  document.querySelectorAll('.son-card').forEach(c => {
+    c.classList.remove('dimmed','highlighted');
+    if (m) {
+      c.classList.add(c.dataset.m === m ? 'highlighted' : 'dimmed');
+    }
+  });
+  // Birth chips
+  document.querySelectorAll('.birth-chip').forEach(c => {
+    c.classList.remove('dimmed','highlighted');
+    if (m) {
+      c.classList.add(c.dataset.m === m ? 'highlighted' : 'dimmed');
+    }
+  });
+  // Tree items
+  document.querySelectorAll('.tree-son-item').forEach(c => {
+    c.classList.remove('dimmed','highlighted');
+    if (m) {
+      c.classList.add(c.closest('[data-m]').dataset.m === m ? 'highlighted' : 'dimmed');
+    }
+  });
+}
+
+// ── VIEW TOGGLE ──
+function setView(view, btn) {
+  document.querySelectorAll('.vt-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  document.getElementById('view-grid').classList.remove('active');
+  document.getElementById('view-tree').classList.remove('active');
+  document.getElementById('view-order').classList.remove('active');
+  document.getElementById('birth-strip').closest('.birth-strip').style.display = 'block';
+
+  if (view === 'grid') {
+    document.getElementById('view-grid').classList.add('active');
+  } else if (view === 'tree') {
+    document.getElementById('view-tree').classList.add('active');
+  } else {
+    document.getElementById('view-order').classList.add('active');
+    document.getElementById('birth-strip').closest('.birth-strip').style.display = 'none';
+  }
+}
+
+// ── ORDER TAB (mobile) ──
+function switchOrderTab(idx, btn) {
+  document.querySelectorAll('.order-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.order-col').forEach((col, i) => {
+    col.classList.toggle('active', i === idx);
+  });
+}
+
+// ── SWIPE DOWN TO CLOSE MODAL (mobile) ──
+(function() {
+  const overlay = document.getElementById('modal');
+  const box     = document.getElementById('modal-box');
+  let startY = 0, currentY = 0, dragging = false;
+
+  box.addEventListener('touchstart', e => {
+    if (box.scrollTop > 0) return; // only close if at top
+    startY = e.touches[0].clientY;
+    dragging = true;
+  }, { passive: true });
+
+  box.addEventListener('touchmove', e => {
+    if (!dragging) return;
+    currentY = e.touches[0].clientY;
+    const delta = currentY - startY;
+    if (delta > 0) {
+      box.style.transform = `translateY(${delta}px)`;
+      overlay.style.background = `rgba(9,8,13,${Math.max(0, .85 - delta/400)})`;
+    }
+  }, { passive: true });
+
+  box.addEventListener('touchend', () => {
+    if (!dragging) return;
+    dragging = false;
+    const delta = currentY - startY;
+    if (delta > 100) {
+      closeModalDirect();
+    }
+    box.style.transform = '';
+    overlay.style.background = '';
+  });
+})();
+
+// ── INIT ──
+renderGrid();
+renderBirthStrip();
+renderTree();
+renderOrder();
+</script>
+</body>
+</html>

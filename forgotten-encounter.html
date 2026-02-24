@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Forgotten Encounter — Investigasi Para Pewaris Perjanjian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#07060a;--deep:#0f0d12;--ember:#c4622d;--flame:#e8843a;
+  --gold:#c9a84c;--gold-lt:#e8c97a;--gold-dim:rgba(201,168,76,.10);--gold-b:rgba(201,168,76,.25);
+  --ember-dim:rgba(196,98,45,.08);--ember-b:rgba(196,98,45,.28);
+  --parch:#d4c9b0;--parch2:#b8a898;--ash:#8a7e6e;--fog:#3a3540;
+  --edge:rgba(255,255,255,.06);--teal:#3a9a8c;--teal-dim:rgba(58,154,140,.08);--teal-b:rgba(58,154,140,.25);
+  --ext:#7a6a9a;--ext-dim:rgba(122,106,154,.08);--ext-b:rgba(122,106,154,.28);
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--parch);font-family:'EB Garamond',serif;overflow-x:hidden;line-height:1.75}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(196,98,45,.05) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 40% at 10% 80%,rgba(201,168,76,.03) 0%,transparent 55%),
+    radial-gradient(ellipse 40% 40% at 90% 50%,rgba(58,154,140,.02) 0%,transparent 55%);
+  animation:amb 16s ease-in-out infinite}
+@keyframes amb{0%,100%{opacity:.7}50%{opacity:1}}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(1px 1px at 8% 12%,rgba(255,255,255,.2) 0%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 91% 7%,rgba(255,255,255,.14) 0%,transparent 100%),
+    radial-gradient(1px 1px at 42% 19%,rgba(255,255,255,.11) 0%,transparent 100%),
+    radial-gradient(1px 1px at 67% 38%,rgba(255,255,255,.09) 0%,transparent 100%),
+    radial-gradient(1px 1px at 24% 55%,rgba(255,255,255,.08) 0%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 78% 71%,rgba(255,255,255,.10) 0%,transparent 100%),
+    radial-gradient(1px 1px at 16% 28%,rgba(255,255,255,.07) 0%,transparent 100%),
+    radial-gradient(1px 1px at 72% 15%,rgba(255,255,255,.10) 0%,transparent 100%)}
+
+.progress{position:fixed;top:0;left:0;right:0;height:1px;background:rgba(201,168,76,.08);z-index:200}
+.progress-fill{height:100%;background:linear-gradient(90deg,rgba(196,98,45,.7),rgba(201,168,76,.9));transition:width 1s cubic-bezier(.4,0,.2,1);width:0}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:rgba(7,6,10,.9);border-bottom:1px solid var(--edge);backdrop-filter:blur(14px)}
+.nav-left{display:flex;align-items:center;gap:10px;overflow:hidden;min-width:0}
+.nav-brand{font-family:'Cinzel',serif;font-size:11px;letter-spacing:2.5px;color:var(--gold);opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-sep{color:var(--fog);font-size:13px;flex-shrink:0}
+.nav-fig{font-size:12px;color:var(--ash);letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.nav-back{font-size:12px;color:var(--ash);letter-spacing:.5px;transition:color .3s;background:none;border:none;padding:8px 0;min-height:44px;display:flex;align-items:center;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.nav-back:hover{color:var(--parch)}
+.view{display:none}.view.on{display:block}
+
+/* COVER */
+.cover{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 28px 80px;position:relative;z-index:1}
+.cover-flame{font-size:44px;margin-bottom:40px;display:block;animation:torch 4s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(232,132,58,.8))}
+@keyframes torch{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+.cover-ey{font-family:'Cinzel',serif;font-size:9px;letter-spacing:4px;color:var(--ember);text-transform:uppercase;margin-bottom:22px;opacity:.8}
+.cover-title{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,8vw,90px);font-weight:300;line-height:1;color:var(--parch);letter-spacing:-.5px;margin-bottom:10px}
+.cover-title em{font-style:italic;color:var(--gold-lt);display:block}
+.cover-sub{font-size:18px;font-style:italic;color:var(--ash);margin-bottom:28px;line-height:1.75}
+.cover-thesis{max-width:540px;margin:0 auto 24px;padding:18px 20px;border:1px solid var(--ember-b);background:var(--ember-dim);font-size:16px;color:var(--parch2);line-height:1.85}
+.cover-thesis strong{color:var(--parch);font-weight:500}
+.cover-note{max-width:540px;margin:0 auto 32px;padding:12px 16px;border:1px solid var(--ext-b);background:var(--ext-dim);font-size:13px;color:var(--ash);line-height:1.75;text-align:left}
+.cover-note strong{color:var(--parch2);font-weight:500}
+.map-label{font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;color:var(--fog);text-transform:uppercase;margin-bottom:12px}
+.cover-map{display:flex;flex-direction:column;gap:7px;max-width:480px;width:100%;margin:0 auto 40px}
+.map-row{display:flex;align-items:center;gap:12px;padding:10px 16px;background:rgba(255,255,255,.02);border:1px solid var(--edge);border-radius:4px;font-size:13px}
+.map-row.ext-row{border-color:rgba(122,106,154,.2);background:rgba(122,106,154,.04)}
+.map-row .mi{font-size:14px;width:20px;text-align:center;flex-shrink:0;opacity:.7}
+.map-row .mn{flex:1;color:var(--parch2)}
+.map-row.ext-row .mn{color:var(--ash)}
+.map-row .mt{font-family:'Cinzel',serif;font-size:8px;letter-spacing:1.5px;color:var(--fog);text-transform:uppercase}
+.map-divider{font-family:'Cinzel',serif;font-size:8px;letter-spacing:2px;color:var(--ext);text-transform:uppercase;text-align:center;padding:6px 0;opacity:.7}
+.btn-enter{display:inline-block;font-family:'Cinzel',serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--parch);border:1px solid var(--gold-b);padding:15px 44px;cursor:pointer;background:var(--gold-dim);transition:all .4s;border-radius:2px}
+.btn-enter:hover{border-color:rgba(201,168,76,.6);background:rgba(201,168,76,.14);color:var(--gold-lt)}
+
+/* FIGURE */
+.fig-view{position:relative;z-index:1;min-height:100vh;padding-bottom:120px}
+.fig-header{text-align:center;padding:72px 28px 40px;border-bottom:1px solid var(--edge)}
+.fig-era{font-family:'Cinzel',serif;font-size:9px;letter-spacing:4px;color:var(--ember);text-transform:uppercase;margin-bottom:16px;opacity:.8}
+.fig-era.ext{color:var(--ext)}
+.fig-name{font-family:'Cormorant Garamond',serif;font-size:clamp(52px,10vw,100px);font-weight:300;line-height:.95;color:var(--parch);letter-spacing:-.5px}
+.fig-name em{font-style:italic;color:var(--gold-lt)}
+.fig-tagline{font-size:18px;font-style:italic;color:var(--ash);margin-top:14px;line-height:1.7}
+.fig-ext-badge{display:inline-block;margin-top:18px;padding:6px 14px;border:1px solid var(--ext-b);background:var(--ext-dim);font-family:'Cinzel',serif;font-size:8px;letter-spacing:2.5px;color:var(--ext);text-transform:uppercase;border-radius:2px}
+.fig-verse{display:block;margin-top:20px;padding:14px 22px;border:1px solid var(--gold-b);background:var(--gold-dim);font-size:15px;font-style:italic;color:var(--parch2);line-height:1.75;max-width:520px;margin-left:auto;margin-right:auto;text-align:left}
+.fig-verse-ref{font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;color:var(--gold);opacity:.7;margin-top:8px;text-transform:uppercase;display:block}
+.fig-layers{max-width:720px;margin:0 auto;padding:0 28px}
+.layer{margin-top:56px}
+.layer-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:24px;padding-bottom:14px;border-bottom:1px solid var(--edge);flex-wrap:wrap}
+.layer-num{font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;color:var(--fog);text-transform:uppercase;width:80px;flex-shrink:0}
+.layer-icon{font-size:18px;flex-shrink:0}
+.layer-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--parch);flex:1;min-width:160px}
+.layer-title em{font-style:italic;color:var(--gold)}
+.layer-body{font-size:17px;color:var(--parch2);line-height:1.9}
+.layer-body p{margin-bottom:16px}.layer-body p:last-child{margin-bottom:0}
+.layer-body strong{color:var(--parch);font-weight:500}
+.layer-body em{font-style:italic;color:var(--gold-lt)}
+.callout{margin:22px 0;padding:16px 20px;border-left:2px solid var(--ember-b);background:var(--ember-dim);font-size:16px;color:var(--parch2);line-height:1.85;font-style:italic}
+.callout.gold{border-left-color:var(--gold-b);background:var(--gold-dim)}
+.callout-ref{font-family:'Cinzel',serif;font-size:8px;letter-spacing:2px;color:var(--ember);opacity:.8;margin-top:8px;text-transform:uppercase;display:block;font-style:normal}
+.callout.gold .callout-ref{color:var(--gold)}
+.pb-box{margin:26px 0;padding:20px 24px;background:var(--teal-dim);border:1px solid var(--teal-b);border-radius:4px}
+.pb-label{font-family:'Cinzel',serif;font-size:8px;letter-spacing:3px;color:var(--teal);text-transform:uppercase;margin-bottom:12px;display:block;opacity:.9}
+.pb-body{font-size:16px;color:var(--parch2);line-height:1.85}
+.pb-body p{margin-bottom:12px}.pb-body p:last-child{margin-bottom:0}
+.pb-body strong{color:var(--parch);font-weight:500}
+.pb-body em{font-style:italic;color:rgba(58,154,140,.9)}
+.q-layer{margin-top:48px;padding:24px 20px 28px;background:rgba(255,255,255,.015);border:1px solid var(--edge);border-top:2px solid rgba(201,168,76,.3)}
+.q-label{font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:18px;opacity:.8}
+.q-text{font-family:'Cormorant Garamond',serif;font-size:clamp(19px,3.2vw,27px);font-weight:300;line-height:1.55;color:var(--parch);font-style:italic}
+.q-sub{font-size:15px;color:var(--ash);margin-top:14px;line-height:1.8;font-style:italic}
+.silence{display:flex;align-items:center;gap:10px;margin-top:22px}
+.dots{display:flex;gap:6px}
+.dots span{width:3px;height:3px;border-radius:50%;background:rgba(201,168,76,.3);animation:pd 2s ease-in-out infinite}
+.dots span:nth-child(2){animation-delay:.4s}.dots span:nth-child(3){animation-delay:.8s}
+@keyframes pd{0%,100%{opacity:.3;transform:scale(1)}50%{opacity:.9;transform:scale(1.4)}}
+.s-lbl{font-family:'Cinzel',serif;font-size:9px;letter-spacing:2.5px;color:var(--fog);text-transform:uppercase}
+.fig-nav{max-width:720px;margin:64px auto 0;padding:28px 28px 0;border-top:1px solid var(--edge);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.fig-info{font-size:13px;color:var(--fog);font-style:italic}
+.fig-info strong{color:var(--ash);font-style:normal}
+.btn-next{font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--ash);border:1px solid var(--edge);padding:14px 24px;cursor:pointer;background:transparent;transition:all .4s;border-radius:2px;min-height:44px;white-space:nowrap}
+.btn-next:hover{border-color:var(--gold-b);color:var(--parch);background:var(--gold-dim)}
+
+/* FINAL */
+.final{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 28px 80px}
+.final-flame{font-size:40px;margin-bottom:40px;opacity:.6;animation:amb 4s ease-in-out infinite}
+.final-title{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,5vw,52px);font-weight:300;color:var(--parch);line-height:1.15;margin-bottom:28px}
+.final-title em{font-style:italic;color:var(--gold)}
+.final-body{max-width:560px;margin:0 auto 28px;font-size:17px;color:var(--ash);line-height:1.9;font-style:italic}
+.final-vb{max-width:500px;margin:0 auto 36px;padding:22px 28px;border-left:2px solid var(--gold-b);text-align:left}
+.final-vb p{font-family:'Cormorant Garamond',serif;font-size:20px;font-style:italic;color:var(--parch);line-height:1.8}
+.final-vb .ref{font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;color:var(--ember);opacity:.7;margin-top:10px;text-transform:uppercase;display:block}
+.final-close{font-size:16px;color:var(--fog);font-style:italic;margin-bottom:40px;line-height:1.8}
+.btn-home{display:inline-block;font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--ash);border:1px solid var(--edge);padding:12px 28px;cursor:pointer;background:transparent;text-decoration:none;transition:all .4s;border-radius:2px}
+.btn-home:hover{border-color:var(--gold-b);color:var(--parch);background:var(--gold-dim)}
+
+/* ── MOBILE ≤ 600px ── */
+@media(max-width:600px){
+
+  /* NAV — hide separator + figure label, keep brand + back */
+  .nav{padding:0 16px;height:48px}
+  .nav-brand{font-size:10px;letter-spacing:1.5px}
+  .nav-sep,.nav-fig{display:none}
+  /* back button — proper touch target */
+  .nav-back{padding:10px 0;min-height:44px;display:flex;align-items:center;font-size:13px}
+
+  /* COVER */
+  .cover{padding:72px 20px 56px;min-height:auto}
+  .cover-flame{font-size:36px;margin-bottom:28px}
+  .cover-ey{font-size:8px;letter-spacing:2px}
+  .cover-sub{font-size:16px;margin-bottom:20px}
+  .cover-thesis{padding:16px 18px;font-size:15px;margin-bottom:18px}
+  .cover-note{padding:12px 16px;font-size:12.5px;margin-bottom:24px}
+  .cover-map{gap:6px;margin-bottom:28px}
+  .map-row{padding:10px 12px;gap:10px}
+  .map-row .mn{font-size:13px}
+  .map-row .mt{display:none} /* hide subtitle on mobile — too cramped */
+  .map-divider{font-size:8px;padding:4px 0}
+
+  /* Enter button — full width on mobile */
+  .btn-enter{display:block;width:100%;max-width:320px;padding:16px 20px;font-size:10px;text-align:center}
+
+  /* FIGURE HEADER */
+  .fig-header{padding:60px 20px 32px}
+  .fig-name{font-size:clamp(44px,14vw,72px);line-height:1}
+  .fig-tagline{font-size:16px;margin-top:12px}
+  .fig-ext-badge{font-size:7.5px;padding:5px 10px;margin-top:12px}
+  .fig-verse{padding:12px 16px;font-size:14px;max-width:100%;text-align:left}
+
+  /* LAYERS */
+  .fig-layers{padding:0 20px}
+  .layer{margin-top:44px}
+  .layer-head{gap:10px;margin-bottom:18px;padding-bottom:12px;flex-wrap:wrap}
+  .layer-num{width:auto;font-size:8px;letter-spacing:2px}
+  .layer-icon{font-size:16px}
+  .layer-title{font-size:19px;width:100%;margin-top:4px} /* wrap below num+icon */
+  .layer-body{font-size:16px;line-height:1.85}
+
+  /* CALLOUTS */
+  .callout{padding:12px 14px;font-size:15px;margin:16px 0}
+  .pb-box{padding:14px 16px;margin:18px 0}
+  .pb-body{font-size:15px}
+
+  /* QUESTION LAYER */
+  .q-layer{padding:22px 18px 26px;margin-top:36px}
+  .q-text{font-size:clamp(18px,5vw,22px);line-height:1.5}
+  .q-sub{font-size:14px;margin-top:12px}
+  .silence{margin-top:18px}
+
+  /* BOTTOM NAV */
+  .fig-nav{
+    padding:24px 20px 0;
+    flex-direction:column;
+    align-items:stretch;
+    gap:14px;
+    margin-top:48px
+  }
+  .fig-info{font-size:12px;text-align:center}
+  /* Next button — full width, proper tap target */
+  .btn-next{
+    width:100%;
+    padding:16px 20px;
+    font-size:9px;
+    text-align:center;
+    min-height:48px
+  }
+
+  /* FINAL */
+  .final{padding:72px 20px 60px;min-height:auto}
+  .final-title{font-size:clamp(26px,7vw,40px);line-height:1.2}
+  .final-body{font-size:15px}
+  .final-vb{padding:16px 18px;margin-bottom:24px}
+  .final-vb p{font-size:17px}
+  .final-close{font-size:14px}
+  .btn-home{display:block;width:100%;max-width:280px;margin:0 auto;padding:16px 20px;text-align:center;min-height:48px}
+}
+
+/* ── MEDIUM TABLET 601–900px ── */
+@media(min-width:601px) and (max-width:900px){
+  .nav{padding:0 20px}
+  .fig-layers{padding:0 24px}
+  .cover{padding:100px 40px 72px}
+  .fig-header{padding:72px 40px 40px}
+  .layer-title{font-size:20px}
+  .layer-body{font-size:16px}
+  .fig-nav{padding:28px 24px 0}
+  .btn-next{padding:14px 20px;width:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="progress"><div class="progress-fill" id="pf"></div></div>
+<nav class="nav">
+  <div class="nav-left">
+    <div class="nav-brand">The Forgotten Encounter</div>
+    <div class="nav-sep">—</div>
+    <div class="nav-fig" id="nav-lbl">Investigasi Pewaris Perjanjian</div>
+  </div>
+  <button class="nav-back" onclick="window.location.href='index.html'">← Beranda</button>
+</nav>
+
+<!-- COVER -->
+<div class="view on" id="v-cover">
+<section class="cover">
+  <span class="cover-flame">🔥</span>
+  <div class="cover-ey">Ekosistem · Investigasi Teologis · Untuk Pembaca yang Sudah Selesai</div>
+  <h1 class="cover-title">The Forgotten<br><em>Encounter</em></h1>
+  <div class="cover-sub">Bukan tentang kesetiaan manusia. Tentang kesetiaan Allah.</div>
+  <div class="cover-thesis">
+    Satu perjanjian dibuat di Kejadian 15. <strong>Allah berjalan sendirian melewati kegelapan</strong> — menanggung konsekuensi dari kedua pihak. Dari sana, seluruh sejarah penebusan bergerak melalui empat generasi iman: <strong>Abraham, Ishak, Yakub, Yusuf.</strong> Itulah fokus utama buku Pdt. Abraham Park. Investigasi ini mengikuti jalur yang sama, lalu memperluas pandangan ke tokoh-tokoh berikutnya hingga Gereja hari ini.
+  </div>
+  <div class="cover-note">
+    <strong>Catatan pembaca:</strong> Investigasi 1–4 (Abraham hingga Yusuf) mengikuti langsung argumen buku <em>The Covenant of the Torch</em>. Investigasi 5–8 (Musa hingga Gereja) adalah perluasan konteks Alkitab yang melampaui cakupan buku — ditandai dengan <span style="color:var(--ext);font-family:'Cinzel',serif;font-size:11px;letter-spacing:1px">◈ PERLUASAN</span>.
+  </div>
+  <div class="map-label">8 Investigasi · Berurutan · Tahu / Lakukan / Sebenarnya Terjadi + Cross-ref PB</div>
+  <div class="cover-map">
+    <div class="map-row"><span class="mi">𓂀</span><span class="mn">Abraham</span><span class="mt">Penerima Janji · Generasi I</span></div>
+    <div class="map-row"><span class="mi">⚑</span><span class="mn">Ishak</span><span class="mt">Pewaris Janji · Generasi II</span></div>
+    <div class="map-row"><span class="mi">⚔</span><span class="mn">Yakub</span><span class="mt">Penerus Janji · Generasi III</span></div>
+    <div class="map-row"><span class="mi">⊛</span><span class="mn">Yusuf</span><span class="mt">Penggenap Janji · Generasi IV</span></div>
+    <div class="map-divider">◈ Perluasan — melampaui cakupan buku</div>
+    <div class="map-row ext-row"><span class="mi">⊕</span><span class="mn">Musa</span><span class="mt">Pelaksana Setia Perjanjian</span></div>
+    <div class="map-row ext-row"><span class="mi">◈</span><span class="mn">Yosua</span><span class="mt">Penggenap yang Tidak Sempurna</span></div>
+    <div class="map-row ext-row"><span class="mi">✦</span><span class="mn">Bangsa Israel</span><span class="mt">Umat yang Mewarisi Tanpa Mengerti</span></div>
+    <div class="map-row ext-row"><span class="mi">☩</span><span class="mn">Gereja</span><span class="mt">Pewaris Benih — Bukan Tanah</span></div>
+  </div>
+  <button class="btn-enter" onclick="goFig(0)">Mulai Investigasi — Abraham →</button>
+</section>
+</div>
+
+<!-- FIGURE -->
+<div class="view" id="v-fig">
+  <div class="fig-view" id="fig-content"></div>
+</div>
+
+<!-- FINAL -->
+<div class="view" id="v-final">
+<section class="final">
+  <div class="final-flame">🔥</div>
+  <h2 class="final-title">Allah yang berjalan sendirian<br><em>tidak pernah berbalik.</em></h2>
+  <div class="final-body">
+    Ini adalah tema sentral buku Pdt. Abraham Park: bukan seberapa setia manusia kepada perjanjian, melainkan seberapa setia Allah kepada janji-Nya. Abraham gagal, Ishak hampir salah arah, Yakub menipu, Yusuf tidak pernah menerima pengulangan janji langsung — namun perjanjian itu terus bergerak. Bukan karena mereka layak. Karena Allah yang berjalan sendirian di malam Kejadian 15 sudah mengikat diri-Nya.
+  </div>
+  <div class="final-vb">
+    <p>"Ia tidak menarik kembali satu kata pun dari segala janji yang baik yang telah difirmankan-Nya melalui hamba-Nya Musa."</p>
+    <span class="ref">1 Raja-Raja 8:56 — penggenapan setelah 692 tahun</span>
+  </div>
+  <div class="final-body" style="font-size:16px">
+    "Benih" dalam Galatia 3:16 adalah tunggal — Kristus. "Tanah" dalam Ibrani 11:16 adalah "tanah yang lebih baik, yaitu tanah surgawi." Perjanjian Obor bukan tentang Kanaan saja. Kanaan adalah bayangan. <strong style="color:var(--parch);font-style:normal">Kerajaan Allah adalah yang sesungguhnya.</strong>
+  </div>
+  <div class="final-close">
+    Investigasi ini sudah selesai.<br>
+    Pertanyaannya sekarang — <em>apakah kamu hidup dari perjanjian itu, atau hanya di sekitarnya?</em>
+  </div>
+  <a href="index.html" class="btn-home">← Kembali ke Beranda</a>
+</section>
+</div>
+
+<script>
+const F = [
+
+/* ── 1. ABRAHAM ── */
+{
+  era:"Kejadian 12–25 · Generasi Pertama", name:"Abraham", nameEm:null, ext:false,
+  tagline:"Dipanggil tanpa peta. Dipilih tanpa syarat. Gagal — tapi tidak ditinggalkan.",
+  verse:'"Pergilah dari negerimu dan dari sanak saudaramu dan dari rumah bapamu ini ke negeri yang akan Kutunjukkan kepadamu."',
+  verseRef:"Kejadian 12:1",
+  layers:[
+    {num:"Lapisan 01",icon:"𓂀",title:"Apa yang <em>Diketahui</em> Abraham",
+     body:`<p>Abraham menerima panggilan langsung dari Allah — bukan melalui perantara, bukan melalui tulisan suci. <strong>Ia berangkat tanpa tahu ke mana ia pergi</strong> (Ibrani 11:8). Tapi ia pergi.</p>
+<p>Di Kejadian 15, sesuatu yang lebih dalam terjadi. Allah meminta Abraham menyiapkan potongan hewan. Gelap gulita turun. Lalu <strong>obor api — mewakili Allah sendiri — melewati potongan itu sendirian.</strong> Abraham tertidur. Ia tidak ikut berjalan.</p>
+<p>Ini bukan detail kecil. Dalam kebiasaan Timur Dekat kuno, ritual ini berarti: siapa pun yang melanggar perjanjian, biarlah ia diperlakukan seperti hewan-hewan ini. Tapi yang berjalan hanya Allah. <strong>Allah menanggung konsekuensi dari kedua pihak — termasuk konsekuensi atas kegagalan Abraham yang belum terjadi.</strong></p>
+<div class="callout gold">"Pada hari itulah TUHAN mengadakan perjanjian dengan Abram: Kepada keturunanmulah akan Kuberikan negeri ini, dari sungai Mesir sampai ke sungai Efrat." <span class="callout-ref">Kejadian 15:18</span></div>
+<p>Menurut Abraham Park, inilah perjanjian yang paling eksplisit dan paling jelas dalam seluruh Perjanjian Lama menggambarkan maksud Allah dalam sejarah penebusan: <em>keturunan</em> yang akan membangun umat, dan <em>tanah</em> sebagai tempat kediaman mereka. Kedua elemen ini akan menggerakkan seluruh sejarah dari Kejadian 15 hingga Yosua 24.</p>`},
+
+    {num:"Lapisan 02",icon:"⚡",title:"Apa yang <em>Dilakukan</em> Abraham",
+     body:`<p>Abraham pergi. Itu luar biasa. Tapi lihatlah apa yang ia lakukan setelahnya:</p>
+<p><strong>Mesir (Kej. 12)</strong> — Kanaan kelaparan, ia turun ke Mesir. Ia menyebut Sara saudarinya karena takut dibunuh. Ia memilih keselamatan dirinya atas kejujuran. <em>Kenyataan kelaparan terasa lebih nyata daripada janji tanah.</em></p>
+<p><strong>Hagar (Kej. 16)</strong> — Sara mandul. Abraham mengambil Hagar. Ini bukan dosa impulsif — ini keputusan strategis yang masuk akal secara budaya. <em>Ia menciptakan jalan pintas untuk janji yang terasa terlalu lama menunggu.</em></p>
+<p><strong>Gerar (Kej. 20)</strong> — Ia mengulangi kesalahan yang sama: Sara disebut saudarinya, kali ini di hadapan Abimelekh. Setelah perjanjian Kej. 15. Setelah janji Ishak diumumkan. <strong>Kesadaran akan janji tidak otomatis menghasilkan kesetiaan yang sempurna.</strong></p>
+<div class="callout">"Aku pikir: di tempat ini pastilah tidak ada takut akan Allah, dan mereka akan membunuh aku karena isteriku." <span class="callout-ref">Kejadian 20:11 — alasan Abraham di Gerar</span></div>`},
+
+    {num:"Lapisan 03",icon:"◎",title:"Apa yang <em>Sebenarnya Terjadi</em>",
+     body:`<p>Inilah pokok argumen buku Pdt. Park: di balik semua kegagalan Abraham, <strong>Allah tidak pernah menarik kembali perjanjian itu.</strong> Setiap kali Abraham membuat keputusan yang seharusnya membatalkan janji, Allah justru muncul lagi memperbarui dan memperluasnya. Bukan karena Abraham layak — tapi karena Allah yang berjalan sendirian melewati kegelapan sudah mengikat diri-Nya.</p>
+<p>Puncaknya di Kej. 22 — Moria. Allah meminta Ishak kembali. Abraham naik. Ia sudah bergerak jauh dari orang yang percaya-tapi-takut menjadi orang yang percaya-sampai-ujung. Ibrani 11:19 berkata ia "berpikir bahwa Allah berkuasa membangkitkan orang dari antara orang mati."</p>
+<div class="callout gold">"Abraham menamai tempat itu: TUHAN menyediakan — sebab itu sampai sekarang dikatakan: Di atas gunung TUHAN, Ia menyediakan." <span class="callout-ref">Kejadian 22:14</span></div>`,
+     pb:{label:"Cross-ref Perjanjian Baru — Roma 4 & Galatia 3",
+         body:`<p>Paulus dalam <strong>Roma 4</strong> menjadikan Abraham sebagai argumen utama pembenaran oleh iman — bukan oleh sunat atau hukum. Abraham percaya sebelum ia disunat (Roma 4:10). Ini berarti iman Abraham adalah iman yang melampaui batas etnis dan budaya.</p>
+<p><strong>Galatia 3:8</strong> berkata "Injil sudah diberitakan kepada Abraham" sejak panggilan di Kej. 12. "Semua bangsa akan diberkati melaluimu" adalah berita Injil yang pertama. Sesuai dengan yang Park tegaskan: <em>Perjanjian Obor bukan hanya janji nasional — ini janji kosmik yang bergerak menuju Kristus.</em></p>`}},
+
+    {q:true,
+     title:"Pertanyaan untuk Dirimu Sendiri",
+     text:"Allah memilih Abraham bukan karena ia sempurna, melainkan karena Allah sendiri yang mengikat diri-Nya. Di titik mana dalam hidupmu kamu paling sulit mempercayai bahwa kesetiaan Allah tidak bergantung pada kesetiaanmu?",
+     sub:"Dan: apakah kamu sedang membuat 'Hagar' — jalan pintas yang masuk akal — untuk janji yang terasa terlalu lama?"}
+  ]
+},
+
+/* ── 2. ISHAK ── */
+{
+  era:"Kejadian 21–35 · Generasi Kedua", name:"Ishak", nameEm:null, ext:false,
+  tagline:"Ia tidak dipanggil seperti ayahnya. Ia dilahirkan ke dalam janji itu.",
+  verse:'"Janganlah engkau pergi ke Mesir, diamlah di negeri yang akan Kukatakan kepadamu."',
+  verseRef:"Kejadian 26:2",
+  layers:[
+    {num:"Lapisan 01",icon:"⚑",title:"Apa yang <em>Diketahui</em> Ishak",
+     body:`<p>Ishak tidak pernah mengalami momen dramatis seperti Kej. 12 Abraham. Ia tidak meninggalkan negerinya, tidak mendapat visi malam, tidak mendengar panggilan yang mengubah hidupnya. Ia dilahirkan sebagai <strong>anak perjanjian</strong> — buah dari janji yang sudah dibuat sebelum ia ada.</p>
+<p>Allah muncul kepada Ishak di Kej. 26 dan memperbarui janji: "Semua bangsa di bumi akan mendapat berkat melalui keturunanmu." Tapi perhatikan frasa berikutnya: <strong>"karena Abraham mendengarkan suara-Ku."</strong> Janji diteruskan bukan karena Ishak, tapi karena Abraham. Ishak mewarisi sesuatu yang tidak dimulai olehnya.</p>
+<div class="callout gold">"Aku akan membuat keturunanmu sebanyak bintang di langit... karena Abraham mendengarkan suara-Ku dan memelihara kewajibannya kepada-Ku." <span class="callout-ref">Kejadian 26:4–5</span></div>
+<p>Dalam buku Park, Ishak adalah bagian tak terpisahkan dari rantai empat generasi iman. Park tidak meragukan keabsahan posisi Ishak dalam garis perjanjian — ia adalah Generasi II yang sah, penghubung antara Abraham dan Yakub.</p>`},
+
+    {num:"Lapisan 02",icon:"⚡",title:"Apa yang <em>Dilakukan</em> Ishak",
+     body:`<p>Ishak melakukan hal yang sama seperti ayahnya di lokasi yang sama. Di Gerar, ia menyebut Ribka istrinya (Kej. 26:7). <strong>Kelemahan pun bisa diwariskan, bukan hanya berkat.</strong></p>
+<p>Yang paling berat adalah di akhir hidupnya: Ishak bermaksud memberikan berkat sulung kepada Esau. Padahal sejak dalam kandungan, Allah sudah berkata "yang tua akan menjadi hamba yang muda" (Kej. 25:23). <em>Kasih sayang pribadi nyaris mengalahkan arah yang sudah Allah tetapkan.</em></p>
+<div class="callout">"Ishak mengasihi Esau, sebab ia suka makan daging buruan... tetapi Ribka mengasihi Yakub." <span class="callout-ref">Kejadian 25:28</span></div>
+<p>Allah tetap menjaga arah perjanjian — bukan karena Ishak sempurna dalam memahaminya, tapi karena Allah yang menjaga garis itu dari atas.</p>`},
+
+    {num:"Lapisan 03",icon:"◎",title:"Apa yang <em>Sebenarnya Terjadi</em>",
+     body:`<p>Kesetiaan Ishak tampak dalam hal yang lebih tenang: ia tidak pergi ke Mesir meski ada kelaparan (Kej. 26:1–2), taat pada larangan Allah ketika orang lain pasti turun ke sana. Dan ketika sumur-sumurnya terus diperebutkan orang Filistin, ia tidak membalas — ia terus menggali. Sampai satu sumur tidak diperdebatkan, dan ia menamainya <em>Rehobot</em>: "TUHAN telah memberikan tempat yang luas." <strong>Ketekunan yang diam-diam pun adalah bentuk iman.</strong></p>
+<div class="callout gold">"Kemudian ia pindah dari sana dan menggali sumur yang lain; tentang sumur ini mereka tidak berbantah, lalu dinamainya Rehobot." <span class="callout-ref">Kejadian 26:22</span></div>
+<p>Generasi II dalam rantai perjanjian tidak selalu yang paling dramatis — tapi keberadaannya tetap krusial. Tanpa Ishak, tidak ada Yakub. Tanpa Yakub, tidak ada Yusuf. Tanpa Yusuf, perjanjian tidak sampai ke penggenapannya.</p>`,
+     pb:{label:"Cross-ref Perjanjian Baru — Roma 9 & Galatia 4",
+         body:`<p>Paulus dalam <strong>Roma 9:10–12</strong> menggunakan pilihan Yakub atas Esau — yang terjadi sebelum keduanya lahir — untuk menunjukkan bahwa pemilihan Allah bukan berdasarkan perbuatan, melainkan pada Dia yang memanggil. <strong>Ishak menjadi bukti bahwa anak janji bukan anak daging.</strong></p>
+<p>Galatia 4:22–31 menjadikan Ishak sebagai simbol "anak dari perempuan merdeka" — lambang mereka yang lahir dari Roh, bukan dari usaha manusia. <em>Tokoh yang paling sedikit bersuara dalam narasi menjadi salah satu lambang paling kuat dalam argumentasi Paulus.</em></p>`}},
+
+    {q:true,
+     title:"Pertanyaan untuk Dirimu Sendiri",
+     text:"Ishak mewarisi janji yang tidak dimulai olehnya, dan ia membawa janji itu meneruskan ke generasi berikutnya. Apakah ada warisan iman yang kamu terima dari orang lain — dan apakah kamu meneruskannya, atau membiarkannya berhenti di tanganmu?",
+     sub:"Ishak hampir meneruskan berkat ke arah yang salah karena kasih sayang pribadi. Apakah ada 'Esau' dalam hidupmu — sesuatu yang kamu kasihi lebih dari apa yang Allah sudah tetapkan?"}
+  ]
+},
+
+/* ── 3. YAKUB ── */
+{
+  era:"Kejadian 25–50 · Generasi Ketiga", name:"Yakub", nameEm:null, ext:false,
+  tagline:"Ia tahu nilai perjanjian sebelum mengenal siapa yang membuatnya.",
+  verse:'"Aku tidak akan membiarkan engkau pergi, jika engkau tidak memberkati aku."',
+  verseRef:"Kejadian 32:26",
+  layers:[
+    {num:"Lapisan 01",icon:"⚔",title:"Apa yang <em>Diketahui</em> Yakub",
+     body:`<p>Yakub tahu ada sesuatu yang sangat berharga dalam berkat sulung. Cukup berharga untuk membayarnya dengan semangkuk kacang merah. Cukup berharga untuk menipu ayahnya yang buta. <strong>Ia mengerti nilai janji itu sebelum ia mengerti siapa Pembuat janji itu.</strong></p>
+<p>Di Betel, dalam pelariannya dari Esau, Allah berbicara langsung kepadanya untuk pertama kali — dalam mimpi, tangga, malaikat naik turun. Allah memperkenalkan diri: "Akulah TUHAN, Allah Abraham, nenekmu, dan Allah Ishak." Dan Yakub bangun dan berkata:</p>
+<div class="callout gold">"Sesungguhnya TUHAN ada di tempat ini, dan aku tidak mengetahuinya." <span class="callout-ref">Kejadian 28:16</span></div>
+<p>Kalimat itu mengungkap segalanya: <em>Allah ada di sini, dan aku tidak mengetahuinya.</em> Ini bukan orang yang sedang mencari Allah. Ini orang yang sedang melarikan diri — dan tiba-tiba bertemu Allah. <strong>Perjumpaan itu tidak direncanakan Yakub. Hanya oleh Allah.</strong></p>`},
+
+    {num:"Lapisan 02",icon:"⚡",title:"Apa yang <em>Dilakukan</em> Yakub",
+     body:`<p>Yakub bahkan bernegosiasi dengan Allah. Setelah mimpi Betel yang dramatis, responsnya adalah: "Jika Allah menyertai aku... maka TUHAN akan menjadi Allahku" (Kej. 28:20–21). <strong>Bersyarat. Transaksional. Mencerminkan siapa ia sebenarnya.</strong></p>
+<p>Dua puluh tahun di rumah Laban — ia ditipu sebagaimana ia menipu. Lea bukan Rahel. Empat belas tahun kerja. Dan dalam semua itu ia tetap memanipulasi: kawanan ternak, kontrak kerja, pelarian diam-diam.</p>
+<div class="callout">"Maka digelarinya nama Yakub: sebab sudah dua kali ia menipu aku — hak kesulunganku telah diambilnya, dan sekarang berkatku pun diambilnya." <span class="callout-ref">Kejadian 27:36 — kata Esau</span></div>
+<p>Tapi ada satu malam yang mengubah semuanya: Peniel. Yakub bergulat dengan sosok ilahi sepanjang malam. Ketika fajar akan tiba, <strong>ia tidak melepaskan — bahkan ketika pinggulnya dilukap.</strong> Dari semua karakternya yang manipulatif, ada satu hal yang konsisten: ia tidak menyerah.</p>`},
+
+    {num:"Lapisan 03",icon:"◎",title:"Apa yang <em>Sebenarnya Terjadi</em>",
+     body:`<p>Nama Yakub diubah menjadi Israel: "yang bergulat dengan Allah." <strong>Identitasnya bukan lagi si penipu — tapi orang yang bertemu Allah muka dengan muka dan bertahan hidup.</strong></p>
+<p>Allah tidak mengubah Yakub secara ajaib dalam satu malam. Ia masih punya favoritisme terhadap Yusuf. Masih reaktif dalam krisis. Tapi ada yang bergeser: ia tidak lagi berlari <em>dari</em> Allah. Ia berlari <em>kepada</em> Allah. Di ujung hidupnya, ia menyeberangi kaki di tempat tidurnya dan menyembah — bertelekan pada ujung tongkatnya. <strong>Semua kecerdikan dan manipulasi sudah pergi. Yang tersisa hanya penyembahan.</strong></p>
+<div class="callout gold">"Oleh iman, Yakub, ketika hampir wafat, memberkati kedua anak Yusuf, dan ia menyembah sambil bertelekan pada ujung tongkatnya." <span class="callout-ref">Ibrani 11:21</span></div>`,
+     pb:{label:"Cross-ref Perjanjian Baru — Roma 9 & Ibrani 11",
+         body:`<p><strong>Roma 9:13</strong> mengutip Maleakhi: "Yakub Kucintai, tetapi Esau Kubenci." Paulus menggunakannya bukan untuk berbicara tentang karakter Yakub, tapi tentang <strong>kedaulatan Allah dalam pemilihan</strong> yang tidak bergantung pada siapa yang lebih layak.</p>
+<p>Ibrani 11:21 menaruh Yakub dalam daftar pahlawan iman — bukan karena hidupnya bersih, tapi karena <em>momen terakhirnya adalah momen iman.</em> Arah akhir lebih menentukan dari rekam jejak di tengah perjalanan.</p>`}},
+
+    {q:true,
+     title:"Pertanyaan untuk Dirimu Sendiri",
+     text:"Yakub mengerti nilai janji sebelum mengenal Pemberi janji itu. Apakah kamu juga pernah menginginkan berkat Allah lebih dari Allah itu sendiri?",
+     sub:"Peniel terjadi saat Yakub paling ketakutan — ia akan bertemu Esau keesokan harinya. Di titik mana ketakutanmu justru telah memaksamu bergulat dengan Allah — dan kamu memilih untuk tidak menyerah?"}
+  ]
+},
+
+/* ── 4. YUSUF ── */
+{
+  era:"Kejadian 37–50 · Generasi Keempat — Tokoh Sentral Perjanjian", name:"Yusuf", nameEm:null, ext:false,
+  tagline:"Ia tidak pernah menerima pengulangan perjanjian langsung. Tapi hidupnya adalah buktinya.",
+  verse:'"Jadi bukan kamu yang menyuruh aku ke sini, melainkan Allah."',
+  verseRef:"Kejadian 45:8",
+  layers:[
+    {num:"Lapisan 01",icon:"⊛",title:"Apa yang <em>Diketahui</em> Yusuf",
+     body:`<p>Ini adalah salah satu pengamatan paling tajam dalam buku Abraham Park: <strong>Yusuf tidak pernah menerima pengulangan janji perjanjian secara langsung seperti Abraham, Ishak, atau Yakub.</strong> Allah tidak muncul kepadanya dalam visi seperti di Betel. Ia hanya menerima dua mimpi simbolis di masa kecil — dan justru mimpi itulah yang memulai seluruh penderitaannya.</p>
+<p>Namun ada satu frasa yang muncul berulang dalam narasi Yusuf: <em>"TUHAN menyertai Yusuf."</em> Di rumah Potifar, kehadiran itu terlihat dalam keberhasilan. Di penjara, dalam kepercayaan kepala penjara. <strong>Kehadiran Allah diidentifikasi dari luar — oleh orang-orang yang mengamatinya.</strong></p>
+<div class="callout gold">"Ketika dilihat oleh tuannya bahwa TUHAN menyertai dia dan bahwa TUHAN membuat berhasil segala sesuatu yang dikerjakannya..." <span class="callout-ref">Kejadian 39:3</span></div>
+<p>Yang Yusuf ketahui: mimpi itu dari Allah. Bahwa penafsiran hanya datang dari Allah (Kej. 40:8). Dan di akhir — bahwa seluruh perjalanan hidupnya adalah gerakan tangan yang tidak terlihat, yang bekerja melampaui niat jahat manusia.</p>`},
+
+    {num:"Lapisan 02",icon:"⚡",title:"Apa yang <em>Dilakukan</em> Yusuf",
+     body:`<p>Yusuf mengalami dua pengkhianatan terbesar: dijual saudara-saudaranya sendiri, lalu dilupakan oleh kepala juru minuman setelah ia berhasil menafsirkan mimpinya. <strong>Dua kali dikhianati oleh orang yang paling berhutang kepadanya.</strong></p>
+<p>Responsnya tidak pernah tercatat sebagai kepahitan atau amarah terbuka kepada Allah. Tidak ada satu pun momen dalam narasi di mana Yusuf mengutuk ketidakadilan yang ia alami.</p>
+<div class="callout">"Allah telah memperhitungkan ini untuk kebaikan, dengan maksud melakukan seperti yang terjadi sekarang, yakni memelihara hidup suatu bangsa yang besar." <span class="callout-ref">Kejadian 50:20</span></div>
+<p>Dan permintaan terakhirnya — yang dicatat Ibrani 11:22 sebagai satu-satunya bukti imannya — bukan tentang kehormatan pemakamannya, bukan tentang warisan hartanya. <strong>"Bawalah tulang-tulangku dari sini."</strong> Ini tindakan iman teologis: <em>aku tahu kita akan meninggalkan Mesir, dan aku ingin berada di sana ketika itu terjadi.</em></p>`},
+
+    {num:"Lapisan 03",icon:"◎",title:"Apa yang <em>Sebenarnya Terjadi</em> — Penggenapan Perjanjian",
+     body:`<p>Inilah argumen inti buku Park yang paling orisinil: <strong>Yusuf adalah "generasi keempat" yang dimaksud dalam Kejadian 15:16</strong> — "pada generasi keempat mereka akan kembali ke sini." Empat generasi iman: Abraham (I), Ishak (II), Yakub (III), Yusuf (IV).</p>
+<p>Tulang Yusuf dibawa melewati 42 perhentian di padang gurun selama 40 tahun, lalu 16 tahun perang penaklukan Kanaan — total 56 tahun. Dibawa oleh Musa (Kel. 13:19), dijaga oleh generasi yang tidak mengenalnya secara pribadi. Dan akhirnya dikubur di Sikhem, 692 tahun setelah perjanjian obor dibuat. <strong>Allah menggenapi kata-kata-Nya tepat pada waktunya.</strong></p>
+<div class="callout gold">"Dengan iman Yusuf, ketika ajalnya hampir tiba, memberitahukan tentang keluarnya orang-orang Israel, dan ia memberi pesan tentang tulang-tulangnya." <span class="callout-ref">Ibrani 11:22</span></div>
+<p>Park menulis: tulang-tulang Yusuf adalah "simbol obor yang menyala terang ke Tanah Perjanjian yang jauh — bahkan ke dalam kegelapan masa ini." Bagi orang Israel yang tertekan dalam perbudakan Mesir, peti mati Yusuf adalah pengingat bahwa ada perjanjian yang belum selesai — dan Allah tidak melupakannya.</p>`,
+     pb:{label:"Cross-ref Perjanjian Baru — Ibrani 11 & Kisah Para Rasul 7",
+         body:`<p>Ibrani 11:22 hanya mencatat satu hal tentang iman Yusuf: <strong>permintaan tentang tulang-tulangnya.</strong> Bukan kepemimpinannya di Mesir. Bukan kemampuan menafsirkan mimpi. Bukan menyelamatkan bangsa dari kelaparan. Hanya iman tentang penggenapan janji tanah — yang baru digenapi ratusan tahun kemudian. Iman dihitung dari apa yang paling ia pegang di momen terakhir.</p>
+<p>Kisah Para Rasul 7 — dalam pidato Stefanus — menempatkan Yusuf sebagai bayangan Kristus: dikhianati saudara-saudaranya sendiri, menderita tidak adil, lalu menjadi penyelamat bagi mereka yang menolaknya. <em>Kisah Yusuf adalah Injil dalam format Perjanjian Lama.</em></p>`}},
+
+    {q:true,
+     title:"Pertanyaan untuk Dirimu Sendiri",
+     text:"Yusuf tidak pernah menerima konfirmasi langsung dari Allah — tapi ia hidup dengan keyakinan bahwa hidupnya bergerak dalam rencana yang lebih besar. Apakah keyakinanmu tentang Allah harus selalu dikonfirmasi oleh pengalaman langsung, atau ada sesuatu yang kamu pegang bahkan ketika langit terasa sunyi?",
+     sub:"Permintaan terakhir Yusuf adalah tentang tulang-tulangnya — ia memikirkan penggenapan yang tidak akan ia lihat. Apakah ada hal yang kamu lakukan atau percayai hari ini, yang hasilnya baru akan terlihat jauh setelah kamu pergi?"}
+  ]
+},
+
+/* ── 5. MUSA — PERLUASAN ── */
+{
+  era:"Keluaran–Ulangan · Pelaksana Setia Perjanjian", name:"Musa", nameEm:null, ext:true,
+  tagline:"Allah mengingat perjanjian setelah 400 tahun. Lalu Musa dipanggil untuk melaksanakannya.",
+  verse:'"Allah mendengar rintihan mereka; Allah mengingat perjanjian-Nya dengan Abraham, dengan Ishak, dan dengan Yakub."',
+  verseRef:"Keluaran 2:24",
+  layers:[
+    {num:"Lapisan 01",icon:"⊕",title:"Apa yang <em>Diketahui</em> Musa",
+     body:`<p>Di semak yang menyala, Allah memperkenalkan diri bukan dengan nama baru — melainkan dengan nama lama: <strong>"Akulah Allah Ayahmu, Allah Abraham, Allah Ishak, dan Allah Yakub"</strong> (Kel. 3:6). Musa bukan inisiatif baru. Ia adalah respons Allah terhadap janji yang sudah dibuat 500 tahun sebelumnya.</p>
+<p>Kunci dari panggilan Musa bukan kualitas Musa — ia tidak fasih bicara, ia sudah 80 tahun, ia seorang buronan. Kunci dari panggilannya ada di Keluaran 2:24: <strong>"Allah mengingat perjanjian-Nya."</strong></p>
+<div class="callout gold">"Aku telah memperhatikan dengan sungguh kesengsaraan umat-Ku di Mesir... Aku telah turun untuk melepaskan mereka." <span class="callout-ref">Keluaran 3:7–8</span></div>`},
+
+    {num:"Lapisan 02",icon:"⚡",title:"Apa yang <em>Dilakukan</em> Musa — Pelaksana yang Setia",
+     body:`<p>Musa memimpin jalan keluar dari Mesir. Membelah Laut Merah. Menerima Taurat di Sinai. Mendirikan Kemah Suci. Dan — detail yang Park soroti khusus — <strong>di tengah kekacauan keluaran dari Mesir, Musa mengambil peti mati Yusuf.</strong></p>
+<div class="callout gold">"Dan Musa membawa tulang-tulang Yusuf, sebab tadinya Yusuf telah menyuruh bersumpah kepada orang Israel dengan sungguh-sungguh: Allah akan mengindahkan kamu, maka kamu harus membawa tulang-tulangku dari sini." <span class="callout-ref">Keluaran 13:19</span></div>
+<p>Ini bukan tindakan sentimental. Ini adalah tindakan yang menunjukkan bahwa Musa memahami konteks besar dari apa yang sedang ia lakukan: <em>keluaran dari Mesir bukan hanya pembebasan nasional — ini adalah langkah dalam penggenapan perjanjian obor yang dimulai 600 tahun sebelumnya.</em> <strong>Musa adalah pelaksana setia dari perjanjian yang ia terima sebagai warisan.</strong></p>`},
+
+    {num:"Lapisan 03",icon:"◎",title:"Apa yang <em>Sebenarnya Terjadi</em>",
+     body:`<p>Musa membawa tulang Yusuf melewati 42 perhentian di padang gurun. Ia tidak membuangnya. Ia tidak menguburnya di tengah jalan meski peti itu berat dan perjalanannya panjang. <strong>Ia merawatnya sampai akhir perjalanannya sendiri.</strong></p>
+<p>Musa tidak masuk ke Kanaan. Di Meriba, ia memukul batu alih-alih berbicara kepadanya, dan Allah menetapkan ia tidak akan masuk ke tanah yang dijanjikan (Bil. 20:12). Tapi ini bukan kegagalan perjanjian — ini kesempatan Allah menunjukkan bahwa perjanjian bergerak terus, melampaui satu orang mana pun. Yosualah yang akan membawa masuk. Dan di transfigurasi, Musa muncul di tanah Israel — berdiri di samping Yesus (Mat. 17). <strong>Allah mengizinkan Musa masuk ke tanah itu — dengan cara yang jauh melampaui ekspektasinya.</strong></p>
+<div class="callout gold">"Oleh iman Musa, setelah dewasa, menolak disebut anak puteri Firaun, karena ia lebih suka menderita sengsara dengan umat Allah." <span class="callout-ref">Ibrani 11:24–25</span></div>`,
+     pb:{label:"Cross-ref Perjanjian Baru — Ibrani 3–4 & Yohanes 1",
+         body:`<p>Ibrani 3–4 menggunakan generasi Musa sebagai peringatan: mereka mendengar kabar baik tentang Kanaan, tapi tidak masuk karena tidak ada iman yang bercampur dengan apa yang mereka dengar. <strong>Musa berhasil mengeluarkan mereka dari Mesir, tapi tidak bisa membawa mereka masuk ke perhentian.</strong> Itu membutuhkan pemimpin yang lain.</p>
+<p>Yohanes 1:17: "Hukum Taurat diberikan melalui Musa, tetapi kasih karunia dan kebenaran datang melalui Yesus Kristus." Musa membawa Taurat yang mengungkap kebutuhan akan sesuatu yang ia sendiri tidak bisa berikan. <em>Bahkan hamba Allah yang paling dekat dengan-Nya menunjuk ke Wajah yang lebih besar.</em></p>`}},
+
+    {q:true,
+     title:"Pertanyaan untuk Dirimu Sendiri",
+     text:"Musa membawa peti mati Yusuf selama 40 tahun — setia merawat warisan iman dari generasi sebelumnya, bahkan ketika beratnya nyata dan perjalanannya panjang. Apakah ada warisan iman atau tanggung jawab rohani yang kamu bawa — dan apakah kamu masih setia merawatnya?",
+     sub:"Musa tidak masuk ke Kanaan, tapi Allah mengizinkannya hadir di sana dengan cara yang tak terduga. Apakah ada hal yang kamu harapkan tapi tidak kamu dapatkan dengan cara yang kamu bayangkan — dan mungkin Allah sudah menyediakannya dengan cara yang berbeda?"}
+  ]
+},
+
+/* ── 6. YOSUA — PERLUASAN ── */
+{
+  era:"Kitab Yosua · Penggenap yang Tidak Sempurna", name:"Yosua", nameEm:null, ext:true,
+  tagline:"Ia membawa peti Yusuf sampai ke Sikhem. Tapi penaklukan itu tidak selesai di zamannya.",
+  verse:'"Setiap tempat yang akan diinjak oleh telapak kakimu Kuberikan kepada kamu, seperti yang telah Kujanjikan kepada Musa."',
+  verseRef:"Yosua 1:3",
+  layers:[
+    {num:"Lapisan 01",icon:"◈",title:"Apa yang <em>Diketahui</em> Yosua",
+     body:`<p>Yosua adalah salah satu dari dua orang yang selamat dari generasi padang gurun (bersama Kaleb). Ia melihat langsung bagaimana ketidakpercayaan menghasilkan kematian selama 40 tahun. Allah memerintahkannya tiga kali: <strong>"Kuatkan dan teguhkan hatimu."</strong> Tiga kali — mengindikasikan betapa beratnya tugas yang menanti.</p>
+<div class="callout gold">"Kuatkan dan teguhkan hatimu, janganlah kecut dan tawar hati, sebab TUHAN, Allahmu, menyertai engkau ke mana pun engkau pergi." <span class="callout-ref">Yosua 1:9</span></div>
+<p>Yosua juga yang akhirnya mengubur tulang Yusuf di Sikhem (Yos. 24:32) — menyelesaikan perjalanan peti mati itu yang sudah dimulai sejak pesan terakhir Yusuf 416 tahun sebelumnya. Park menyebut ini sebagai momen penggenapan perjanjian obor: <em>ketika tulang Yusuf dikubur di Sikhem, 692 tahun sejak perjanjian itu dibuat, janji Allah digenapi.</em></p>`},
+
+    {num:"Lapisan 02",icon:"⚡",title:"Apa yang <em>Dilakukan</em> Yosua — dan Apa yang Tidak Selesai",
+     body:`<p>Yosua menaklukkan sebagian besar Kanaan. Memimpin penyeberangan Yordan, penaklukan Yerikho, serangkaian pertempuran. Tapi di akhir kitab Yosua, ada daftar yang mengejutkan: <strong>tanah yang belum ditaklukkan.</strong></p>
+<div class="callout">"Tetapi orang Yebus, yang diam di Yerusalem, tidak dapat diusir oleh bani Yehuda, sehingga orang Yebus itu diam bersama-sama dengan bani Yehuda di Yerusalem sampai hari ini." <span class="callout-ref">Yosua 15:63</span></div>
+<p>Orang Filistin belum diusir. Beberapa suku menetap berdampingan dengan bangsa Kanaan. Penaklukan geografis yang dijanjikan dalam perjanjian obor — batas dari sungai Mesir sampai Efrat — baru digenapi penuh pada masa Daud dan Salomo, ratusan tahun kemudian. <em>Bahkan penggenap yang setia pun tidak bisa menyelesaikan segalanya dalam satu generasi.</em></p>`},
+
+    {num:"Lapisan 03",icon:"◎",title:"Apa yang <em>Sebenarnya Terjadi</em>",
+     body:`<p>Ibrani 4:8 berkata: "Jikalau Yosua telah membawa mereka masuk ke tempat perhentian, pasti Allah tidak akan berkata-kata tentang hari lain sesudah itu." Artinya: <strong>masuknya Israel ke Kanaan bukan penggenapan final dari janji perhentian Allah.</strong> Itu bayangan dari sesuatu yang lebih besar.</p>
+<p>Park menulis: Kanaan adalah bayangan dari Kerajaan Surga. Perjanjian obor tidak berhenti di Sikhem — ia terus bergerak menuju penggenapan yang lebih penuh di dalam Kristus, dan penggenapan finalnya di langit dan bumi yang baru.</p>
+<div class="callout gold">"Masih tersedia suatu hari Sabat, hari perhentian, bagi umat Allah. Sebab barangsiapa telah masuk ke tempat perhentian-Nya, ia sendiri telah berhenti dari segala pekerjaannya." <span class="callout-ref">Ibrani 4:9–10</span></div>`,
+     pb:{label:"Cross-ref Perjanjian Baru — Ibrani 4 & Tipologi Nama",
+         body:`<p>Nama "Yosua" dalam bahasa Ibrani adalah <em>Yehoshua</em> — yang dalam bahasa Yunani menjadi <em>Iesous</em>: Yesus. Penulis Ibrani memahami ini: Yosua yang membawa bangsa ke Kanaan adalah bayangan dari Yesus yang membawa umat-Nya ke perhentian yang sesungguhnya.</p>
+<p>Yosua tidak bisa menyelesaikan penaklukan karena ia manusia dengan batas zaman. <em>Penaklukan yang final dan sempurna memerlukan Pribadi yang berbeda — yang tidak dibatasi oleh satu generasi.</em></p>`}},
+
+    {q:true,
+     title:"Pertanyaan untuk Dirimu Sendiri",
+     text:"Yosua menggenapi bagian perjanjian di zamannya, tapi tidak semua. Ada yang diselesaikan generasi berikutnya. Apakah kamu terlalu keras pada dirimu sendiri karena belum menyelesaikan sesuatu — padahal mungkin bagianmu hanya sebagian dari rencana yang lebih panjang?",
+     sub:"Tulang Yusuf sampai di Sikhem karena ada rantai orang yang masing-masing setia di bagiannya. Abraham Park, Musa, generasi padang gurun, Yosua. Bagian mana dalam rantai itu yang kamu pegang hari ini?"}
+  ]
+},
+
+/* ── 7. BANGSA ISRAEL — PERLUASAN ── */
+{
+  era:"Hakim-Hakim hingga Pembuangan · Umat yang Lupa", name:"Bangsa", nameEm:"Israel", ext:true,
+  tagline:"Mewarisi nama perjanjian. Berulang kali lupa isinya.",
+  verse:'"Bangkitlah angkatan lain sesudah mereka yang tidak mengenal TUHAN dan juga tidak mengenal perbuatan yang telah dilakukan-Nya bagi Israel."',
+  verseRef:"Hakim-Hakim 2:10",
+  layers:[
+    {num:"Lapisan 01",icon:"✦",title:"Apa yang <em>Diketahui</em> — dan <em>Dilupakan</em>",
+     body:`<p>Satu generasi setelah Yosua, bangsa Israel melupakan Allah. Bukan karena tidak ada informasi — Taurat ada, Kemah Suci ada, ingatan keluaran masih segar secara genealogis. <strong>Tapi pengetahuan tidak ditransmisikan menjadi pengenalan yang hidup.</strong></p>
+<p>Siklus Hakim-Hakim berulang dengan menyedihkan: Israel meninggalkan Allah → musuh menindas → Israel berseru → Allah mengangkat hakim → damai → generasi baru melupakan → ulang dari awal. Ini bukan kelemahan satu orang — ini pola struktural dari umat yang tidak menjaga memori perjanjian.</p>
+<div class="callout">"Orang Israel melakukan apa yang jahat di mata TUHAN dan melupakan TUHAN, Allah mereka, dan beribadah kepada para Baal dan para Asyera." <span class="callout-ref">Hakim-Hakim 3:7</span></div>
+<p>Mereka tahu nama-nama leluhur. Tapi mereka tidak tahu <em>siapa</em> Allah yang membebaskan mereka — tidak dengan cara yang mengubah cara hidup mereka. <strong>Identitas sebagai "umat Allah" tidak otomatis berarti mengenal Allah.</strong></p>`},
+
+    {num:"Lapisan 02",icon:"⚡",title:"Puncaknya — Permintaan Raja",
+     body:`<p>Di 1 Samuel 8, Israel meminta raja. Bukan karena tidak punya pemimpin yang baik — Samuel masih memimpin. Tapi mereka melihat bangsa-bangsa lain: <strong>"Berilah kami seorang raja untuk menghakimi kami seperti semua bangsa."</strong></p>
+<p>Allah berkata kepada Samuel: "Bukan engkau yang mereka tolak, tapi Akulah yang mereka tolak untuk menjadi raja atas mereka." Ini mengungkap sesuatu yang mendasar: <em>Israel tidak pernah benar-benar memahami bahwa mereka adalah bangsa yang unik — bangsa yang rajanya adalah Allah sendiri.</em></p>
+<div class="callout">"TUHAN berfirman kepada Samuel: Dengarkanlah perkataan bangsa itu... bukan engkau yang mereka tolak, tetapi Akulah yang mereka tolak, supaya jangan Aku menjadi raja atas mereka." <span class="callout-ref">1 Samuel 8:7</span></div>
+<p>Mereka ingin terlihat seperti bangsa lain. <strong>Mereka tidak mengerti bahwa mereka dirancang untuk membuktikan bahwa ada cara hidup yang berbeda — hidup di bawah pemerintahan langsung Allah.</strong></p>`},
+
+    {num:"Lapisan 03",icon:"◎",title:"Apa yang <em>Sebenarnya Terjadi</em> — Pembuangan dan Janji Baru",
+     body:`<p>Israel akhirnya dibuang: kerajaan utara oleh Asyur (722 SM), kerajaan selatan oleh Babel (586 SM). Bait Suci dihancurkan. Ini tampak seperti kematian total dari proyek perjanjian.</p>
+<p>Tapi di tengah pembuangan, nabi-nabi justru berbicara tentang sesuatu yang lebih besar: <strong>Perjanjian Baru.</strong> Allah tidak membatalkan perjanjian — Ia menginternalisasikannya. Bukan lagi hukum di atas batu, tapi hukum di dalam hati.</p>
+<div class="callout gold">"Aku akan menaruh Taurat-Ku dalam batin mereka dan menuliskannya dalam hati mereka; Aku akan menjadi Allah mereka dan mereka akan menjadi umat-Ku." <span class="callout-ref">Yeremia 31:33</span></div>`,
+     pb:{label:"Cross-ref Perjanjian Baru — Roma 9–11 & Ibrani 8",
+         body:`<p><strong>Roma 9:6</strong> menjawab pertanyaan apakah kegagalan Israel berarti janji Allah gagal: "Tidak semua orang yang berasal dari Israel adalah orang Israel." Ada "sisa" yang dipilih oleh kasih karunia — dan melalui merekalah garis perjanjian terus berjalan hingga Kristus datang.</p>
+<p>Ibrani 8 mengutip Yeremia 31 panjang-panjang dan menyimpulkan: perjanjian lama sudah menjadi usang; yang baru sudah datang. <strong>Kegagalan Israel bukan akhir kisah — itu adalah konteks yang membuat Perjanjian Baru dalam Kristus bersinar dalam cahaya yang paling terang.</strong></p>`}},
+
+    {q:true,
+     title:"Pertanyaan untuk Dirimu Sendiri",
+     text:"Bangsa Israel tahu nama-nama leluhur, hafal cerita keluaran, melakukan ritual keagamaan — tapi berulang kali melupakan Allah sendiri. Apakah ada jarak antara pengetahuanmu tentang Allah dan pengenalanmu terhadap-Nya?",
+     sub:"Israel meminta raja agar 'seperti bangsa-bangsa lain.' Apakah ada area dalam hidupmu di mana kamu menginginkan kekristenan yang lebih 'normal' dan lebih dapat diterima dunia — sehingga tanpa sadar kamu melepaskan apa yang justru membedakanmu?"}
+  ]
+},
+
+/* ── 8. GEREJA — PERLUASAN ── */
+{
+  era:"Perjanjian Baru hingga Kini · Pewaris Benih — Bukan Tanah", name:"Gereja", nameEm:null, ext:true,
+  tagline:"Kita bukan mewarisi tanah Kanaan. Kita mewarisi Benih — dan janji yang jauh lebih besar.",
+  verse:'"Jika kamu adalah milik Kristus, maka kamu adalah keturunan Abraham dan berhak menerima janji Allah."',
+  verseRef:"Galatia 3:29",
+  layers:[
+    {num:"Lapisan 01",icon:"☩",title:"Apa yang <em>Diketahui</em> Gereja — Tentang Perjanjian",
+     body:`<p>Galatia 3:16 adalah kuncinya: "Benih" dalam janji kepada Abraham adalah tunggal — Kristus. Seluruh garis Abraham–Ishak–Yakub–Yusuf bergerak menuju satu Pribadi. <strong>Gereja adalah mereka yang terhubung dengan Kristus — dan melalui Kristus, terhubung dengan seluruh sejarah perjanjian obor itu.</strong></p>
+<p>Efesus 2:12–13 mengingatkan orang non-Yahudi tentang apa yang mereka masuki: "Dahulu kamu tanpa Kristus, tidak termasuk kewargaan Israel dan tidak mendapat bagian dalam perjanjian yang berisi janji... Tetapi sekarang di dalam Kristus Yesus kamu yang dahulu jauh sudah menjadi dekat."</p>
+<div class="callout gold">"Demikianlah kamu bukan lagi orang asing dan pendatang, melainkan kawan sewarga dari orang-orang kudus dan anggota-anggota keluarga Allah." <span class="callout-ref">Efesus 2:19</span></div>
+<p>Park menulis di kesimpulan buku: "Perjanjian Obor bukan sekadar perjanjian masa lalu. Ini perjanjian yang terus valid hingga penggenapan Kerajaan Allah." Gereja adalah generasi yang hidup di antara penggenapan sebagian (di kayu salib) dan penggenapan final (kedatangan Kristus yang kedua).</p>`},
+
+    {num:"Lapisan 02",icon:"⚡",title:"Bahaya yang Sama Terus Berulang",
+     body:`<p>Gereja sepanjang sejarah berulang kali jatuh ke dalam pola yang sama dengan Israel: mewarisi identitas "umat Allah" tanpa menghidupi isinya. <strong>Ada gereja yang melakukan ritual tanpa perjumpaan. Ada yang tahu doktrin tanpa pengenalan. Ada yang beridentitas Kristen tanpa hidup dari realitas perjanjian.</strong></p>
+<p>Wahyu 2–3 adalah surat Kristus kepada tujuh gereja — dan hampir semua mengandung teguran:</p>
+<div class="callout">"Tetapi Aku mencela engkau, karena engkau telah meninggalkan kasihmu yang semula. Sebab itu ingatlah betapa dalamnya engkau telah jatuh!" <span class="callout-ref">Wahyu 2:4–5 — kepada Efesus</span></div>
+<p>Bahaya terbesar bagi pewaris perjanjian bukan serangan dari luar — tapi <em>kebiasaan dari dalam.</em> Terbiasa dengan bahasa perjanjian tanpa lagi berdiri di dalam realitasnya.</p>`},
+
+    {num:"Lapisan 03",icon:"◎",title:"Apa yang <em>Sebenarnya Terjadi</em> — Di Antara Dua Momen",
+     body:`<p>Kita hidup di antara dua momen: Perjanjian Baru sudah dibuat di kayu salib, tapi penggenapan totalnya belum tiba. <strong>Kita menerima Roh Kudus sebagai "jaminan" (Ef. 1:14) — tanda muka dari warisan yang penuh.</strong></p>
+<p>Ibrani 11 mengakhiri daftar pahlawan iman dengan pernyataan yang mengejutkan: semua orang beriman itu tidak menerima penggenapan penuh dalam hidup mereka. Dan Allah menetapkan bahwa mereka tidak menerima yang terbaik tanpa kita.</p>
+<div class="callout gold">"Karena mereka semua tidak memperoleh apa yang dijanjikan itu, sekalipun iman mereka telah memberikan kesaksian yang baik kepada mereka. Sebab Allah telah menyediakan sesuatu yang lebih baik bagi kita, sehingga mereka tidak dapat sampai kepada kesempurnaan tanpa kita." <span class="callout-ref">Ibrani 11:39–40</span></div>
+<p>Abraham, Ishak, Yakub, Yusuf — semua menunggu. Dan kita adalah generasi yang hidup di bagian terakhir dari garis panjang perjanjian yang dimulai di Kejadian 15. <strong>Kanaan adalah bayangan. Kerajaan Allah adalah yang sesungguhnya.</strong></p>`,
+     pb:{label:"Cross-ref — Galatia 3, Efesus 2, Wahyu 21–22",
+         body:`<p>Galatia 3:29: jika kamu milik Kristus, kamu adalah keturunan Abraham. <strong>Bukan secara biologis. Secara teologis — melalui iman.</strong> Inilah yang dimaksud Park ketika berkata perjanjian obor tidak hanya untuk keturunan daging Abraham, tapi untuk semua yang percaya dalam Kristus.</p>
+<p>Wahyu 21–22: Yerusalem baru turun dari surga. Perjanjian yang dimulai dengan "aku akan membuat namamu besar" (Kej. 12:2) berakhir dengan nama Allah dituliskan di dahi umat-Nya (Why. 22:4). <em>Lingkaran itu tertutup — bukan di Sikhem, bukan di tanah Kanaan, tapi di langit dan bumi yang baru.</em></p>`}},
+
+    {q:true,
+     title:"Pertanyaan Terakhir — Untukmu Sendiri",
+     text:"Dari Abraham sampai Gereja, tema yang sama terus berulang: Allah setia meski manusia tidak. Bukan cerita tentang betapa baik manusia memelihara perjanjian, tapi tentang betapa Allah tidak pernah membiarkan perjanjian itu mati. Di mana kamu berdiri dalam garis panjang itu — apakah sebagai pewaris yang hidup, atau yang hanya mewarisi namanya?",
+     sub:"Ibrani 11:39–40 berkata Abraham dan semua pahlawan iman itu menunggu kita untuk mencapai kesempurnaan bersama-sama. Kamu bukan penonton sejarah perjanjian ini. Kamu adalah bagian dari penggenapannya."}
+  ]
+}
+
+];
+
+let cur = 0;
+function progress(pct){ document.getElementById('pf').style.width=pct+'%' }
+
+function showView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  window.scrollTo({top:0,behavior:'instant'});
+}
+
+function renderFig(idx){
+  const f = F[idx];
+  let layers = '';
+  f.layers.forEach(l => {
+    if(l.q){
+      layers += `<div class="layer"><div class="q-layer">
+        <div class="q-label">${l.title}</div>
+        <div class="q-text">${l.text}</div>
+        ${l.sub?`<div class="q-sub">${l.sub}</div>`:''}
+        <div class="silence"><div class="dots"><span></span><span></span><span></span></div>
+        <div class="s-lbl">Duduk dengan pertanyaan ini sebelum melanjutkan</div></div>
+      </div></div>`;
+    } else {
+      layers += `<div class="layer">
+        <div class="layer-head">
+          <div class="layer-num">${l.num}</div>
+          <div class="layer-icon">${l.icon}</div>
+          <div class="layer-title">${l.title}</div>
+        </div>
+        <div class="layer-body">${l.body}</div>
+        ${l.pb?`<div class="pb-box"><span class="pb-label">↗ ${l.pb.label}</span><div class="pb-body">${l.pb.body}</div></div>`:''}
+      </div>`;
+    }
+  });
+  const isLast = idx===F.length-1;
+  const nextTxt = isLast?'Selesai — Lihat Kesimpulan →':`Berikutnya: ${F[idx+1].name} →`;
+  const nextFn  = isLast?'showFinal()':`goFig(${idx+1})`;
+  return `
+    <div class="fig-header">
+      <div class="fig-era${f.ext?' ext':''}">${f.era}</div>
+      <div class="fig-name">${f.nameEm?f.name+'<br><em>'+f.nameEm+'</em>':f.name}</div>
+      <div class="fig-tagline">${f.tagline}</div>
+      ${f.ext?`<div class="fig-ext-badge">◈ Perluasan — melampaui cakupan buku</div>`:''}
+      <div class="fig-verse">${f.verse}<span class="fig-verse-ref">${f.verseRef}</span></div>
+    </div>
+    <div class="fig-layers">
+      ${layers}
+      <div class="fig-nav">
+        <div class="fig-info">Figur <strong>${idx+1}</strong> dari <strong>${F.length}</strong></div>
+        <button class="btn-next" onclick="${nextFn}">${nextTxt}</button>
+      </div>
+    </div>`;
+}
+
+function goFig(idx){
+  cur=idx;
+  document.getElementById('nav-lbl').textContent=F[idx].nameEm?F[idx].name+' '+F[idx].nameEm:F[idx].name;
+  document.getElementById('fig-content').innerHTML=renderFig(idx);
+  showView('v-fig');
+  progress(((idx+2)/(F.length+2))*100);
+}
+
+function showFinal(){
+  document.getElementById('nav-lbl').textContent='Kesimpulan';
+  showView('v-final');
+  progress(100);
+}
+
+progress(0);
+</script>
+</body>
+</html>

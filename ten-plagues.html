@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sepuluh Tulah Mesir — Bab 12</title>
+<!-- FIX: Hapus font tidak terpakai (UnifrakturMaguntia, Trajan Pro 3), tambah display=swap -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────────────
+   ROOT & RESET
+───────────────────────────────────────────── */
+:root {
+  --bg:       #07060A;
+  --bg2:      #0F0E14;
+  --gold:     #C8A84B;
+  /* FIX: Naikkan brightness gold-dim untuk kontras WCAG AA */
+  --gold-dim: #8B7230;
+  --gold-pale:#E8D49A;
+  --dust:     #A89F8A;
+  /* FIX: Naikkan brightness ash agar teks tagline/label terbaca */
+  --ash:      #7A6E5C;
+  --parch:    #E6D5B0;
+  --white:    #F0E8D5;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--parch);
+  font-family:'EB Garamond',Georgia,serif;
+  overflow-x:hidden;
+  -webkit-text-size-adjust:100%;
+  cursor:default;
+}
+
+/* grain overlay — FIX: z-index diturunkan dari 9999 ke 100 agar tidak blok future tooltips/modals */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:100;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* ─────────────────────────────────────────────
+   HERO
+───────────────────────────────────────────── */
+.hero{
+  position:relative;
+  min-height:100svh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:48px 24px;
+  overflow:hidden;
+}
+
+.hero-drips{
+  position:absolute;top:0;left:0;right:0;
+  height:6px;
+  background:linear-gradient(90deg,transparent 0%,transparent 10%,#8B1A1A 10%,#8B1A1A 12%,transparent 12%,transparent 25%,#6B1010 25%,#6B1010 27%,transparent 27%,transparent 55%,#A02020 55%,#A02020 57%,transparent 57%,transparent 70%,#701515 70%,#701515 73%,transparent 73%,transparent 88%,#8B1A1A 88%,#8B1A1A 90%,transparent 90%);
+}
+.hero-drips::after{
+  content:'';position:absolute;top:6px;left:0;right:0;height:40px;
+  background:linear-gradient(180deg,rgba(139,26,26,0.3) 0%,transparent 100%);
+}
+
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 70%,rgba(100,20,20,0.15) 0%,transparent 60%),
+    radial-gradient(ellipse 70% 40% at 50% 30%,rgba(180,140,60,0.06) 0%,transparent 60%);
+  pointer-events:none;
+}
+
+.hero-eyebrow{
+  font-family:'EB Garamond',serif;
+  font-style:italic;
+  /* FIX: Letter-spacing dikurangi di semua ukuran, mobile override di bawah */
+  font-size:13px;letter-spacing:0.18em;
+  color:var(--gold-dim);
+  text-transform:uppercase;
+  margin-bottom:24px;
+  position:relative;z-index:1;
+}
+
+.hero-title{
+  position:relative;z-index:1;
+  margin-bottom:24px;
+}
+.hero-title .num{
+  font-family:'EB Garamond',serif;
+  font-size:clamp(80px,18vw,200px);
+  font-weight:400;
+  line-height:0.85;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(180,140,60,0.3);
+  display:block;
+  letter-spacing:-0.02em;
+  user-select:none;
+}
+.hero-title h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(28px,6vw,72px);
+  font-weight:700;
+  color:var(--gold-pale);
+  letter-spacing:0.08em;
+  line-height:1.1;
+  text-shadow:0 0 80px rgba(200,168,75,0.2);
+}
+.hero-title h1 em{
+  display:block;
+  font-size:0.55em;
+  font-weight:400;
+  font-style:italic;
+  color:var(--dust);
+  letter-spacing:0.2em;
+  margin-bottom:8px;
+}
+
+.hero-verse{
+  position:relative;z-index:1;
+  max-width:500px;
+  margin:32px auto;
+  font-size:clamp(15px,2.5vw,18px);
+  font-style:italic;
+  color:var(--dust);
+  line-height:1.8;
+  border-left:2px solid var(--gold-dim);
+  padding-left:20px;
+  text-align:left;
+}
+.hero-verse cite{
+  display:block;
+  font-style:normal;
+  font-family:'EB Garamond',serif;
+  font-size:12px;
+  letter-spacing:0.15em;
+  color:var(--gold-dim);
+  margin-top:8px;
+  text-transform:uppercase;
+}
+
+/* FIX: scroll-hint teks diubah menjadi netral (tidak "Klik" yang spesifik mouse) */
+.scroll-hint{
+  position:relative;z-index:1;
+  margin-top:48px;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:var(--ash);
+  font-family:'EB Garamond',serif;
+  font-size:11px;letter-spacing:0.25em;text-transform:uppercase;
+  animation:float 2.5s ease-in-out infinite;
+}
+.scroll-hint svg{width:16px;opacity:0.5;}
+@keyframes float{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(8px);opacity:.8}}
+
+/* ─────────────────────────────────────────────
+   CONTEXT
+───────────────────────────────────────────── */
+.context{
+  padding:40px 24px;
+  border-top:1px solid rgba(200,168,75,0.08);
+  border-bottom:1px solid rgba(200,168,75,0.08);
+  background:rgba(200,168,75,0.02);
+}
+.context-inner{
+  max-width:680px;margin:0 auto;
+  font-size:clamp(14px,2.2vw,17px);
+  color:var(--white);
+  line-height:1.9;
+  text-align:center;
+}
+.context-inner strong{color:var(--gold-pale);}
+
+/* ─────────────────────────────────────────────
+   PLAGUE LIST
+───────────────────────────────────────────── */
+.plague-list{
+  max-width:860px;
+  margin:0 auto;
+  /* FIX: padding-bottom lebih longgar di mobile agar tidak terpotong */
+  padding:0 0 80px;
+}
+
+/* ─────────────────────────────────────────────
+   SINGLE PLAGUE ROW
+───────────────────────────────────────────── */
+.plague{
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  overflow:hidden;
+  transition:background 0.4s ease;
+  position:relative;
+}
+.plague:hover{ background:rgba(255,255,255,0.012);}
+
+/* HEADER ROW — always visible */
+.plague-head{
+  display:grid;
+  grid-template-columns:72px 56px 1fr 52px;
+  align-items:center;
+  /* FIX: min-height dinaikkan dari 72px ke 80px untuk touch target lebih baik */
+  min-height:80px;
+  cursor:pointer;
+  user-select:none;
+  padding:0;
+  transition:background 0.25s;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+
+/* Roman numeral */
+.plague-num{
+  display:flex;align-items:center;justify-content:center;
+  height:100%;
+  border-right:1px solid rgba(255,255,255,0.05);
+  font-family:'Playfair Display',serif;
+  font-size:clamp(16px,3.5vw,28px);
+  font-weight:700;
+  padding:0 8px;
+  transition:color 0.3s;
+  letter-spacing:0.05em;
+  /* FIX: min-height untuk touch target */
+  min-height:52px;
+}
+
+/* emoji icon */
+.plague-icon{
+  display:flex;align-items:center;justify-content:center;
+  font-size:clamp(20px,3vw,26px);
+  height:100%;
+  border-right:1px solid rgba(255,255,255,0.04);
+  padding:0 6px;
+}
+
+/* name + tagline */
+.plague-meta{
+  padding:14px 16px;
+  min-width:0; /* FIX: mencegah overflow teks di grid */
+}
+.plague-name{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(14px,2.8vw,21px);
+  font-weight:700;
+  line-height:1.2;
+  margin-bottom:4px;
+  transition:color 0.3s;
+  /* FIX: word-break agar badge tidak overflow di layar sempit */
+  word-break:break-word;
+}
+.plague-ref{
+  font-family:'EB Garamond',serif;
+  font-size:11px;letter-spacing:0.12em;
+  /* FIX: warna dinaikkan agar lebih terbaca */
+  color:var(--gold-dim);
+  text-transform:uppercase;
+  margin-bottom:5px;
+}
+.plague-tagline{
+  font-size:clamp(12px,1.8vw,14px);
+  /* FIX: warna dinaikkan dari --ash lama (#4A4438) ke var(--ash) baru (#7A6E5C) */
+  color:var(--ash);
+  font-style:italic;
+  line-height:1.5;
+}
+
+/* chevron — FIX: min-width/height 48px untuk touch target standar */
+.plague-chevron{
+  display:flex;align-items:center;justify-content:center;
+  color:var(--ash);
+  font-size:20px;
+  height:100%;
+  min-width:48px;
+  min-height:48px;
+  padding-right:8px;
+  transition:transform 0.35s ease,color 0.25s;
+  flex-shrink:0;
+}
+.plague.open .plague-chevron{
+  transform:rotate(180deg);
+}
+.plague.open .plague-chevron,
+.plague-head:hover .plague-chevron{ color:var(--gold);}
+
+/* thin color stripe on left when open */
+.plague-head::before{
+  content:'';
+  position:absolute;
+  left:0;top:0;bottom:0;width:3px;
+  background:var(--ac,transparent);
+  opacity:0;
+  transition:opacity 0.3s;
+}
+.plague.open .plague-head::before{ opacity:1;}
+
+/* BODY — collapsible */
+.plague-body{
+  display:none;
+  padding:0 0 28px;
+  animation:unfold 0.3s ease both;
+}
+.plague.open .plague-body{ display:block;}
+@keyframes unfold{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+
+/* FIX: padding body-inner memakai padding kiri sejajar dengan meta, 
+   bukan aligned ke icon — lebih rapi di semua ukuran layar */
+.body-inner{
+  padding:0 20px 0 calc(72px + 56px + 16px);
+}
+
+/* grid for detail blocks */
+.body-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px 32px;
+  margin-bottom:20px;
+}
+
+/* FIX: warna label dinaikkan kontrasnya */
+.block-label{
+  font-family:'EB Garamond',serif;
+  font-size:10px;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--gold-dim);
+  margin-bottom:7px;
+}
+.block-text{
+  font-size:clamp(13px,1.9vw,15px);
+  color:var(--white);
+  line-height:1.8;
+}
+
+/* scripture quote */
+.scripture{
+  border-left:2px solid;
+  padding:12px 16px;
+  margin-bottom:16px;
+  font-size:clamp(13px,1.9vw,15px);
+  font-style:italic;
+  color:var(--parch);
+  background:rgba(0,0,0,0.2);
+  border-radius:0 4px 4px 0;
+  line-height:1.75;
+}
+.scripture cite{
+  display:block;margin-top:6px;
+  font-style:normal;font-family:'EB Garamond',serif;
+  font-size:11px;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--gold-dim);
+}
+
+/* tags row */
+.tag-row{
+  display:flex;flex-wrap:wrap;gap:8px;
+  margin-top:12px;
+}
+.tag{
+  font-family:'EB Garamond',serif;
+  font-size:11px;letter-spacing:0.1em;
+  padding:4px 12px;
+  border-radius:20px;
+  border:1px solid;
+  text-transform:uppercase;
+  opacity:0.9;
+  /* FIX: line-height agar tag tidak terpotong di mobile */
+  line-height:1.6;
+}
+
+/* ─────────────────────────────────────────────
+   SECTION BREAK labels (groups)
+───────────────────────────────────────────── */
+.group-label{
+  padding:20px 20px 8px;
+  font-family:'EB Garamond',serif;
+  font-size:11px;letter-spacing:0.2em;text-transform:uppercase;
+  /* FIX: warna group-label dinaikkan */
+  color:var(--ash);
+  display:flex;align-items:center;gap:14px;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.group-label::after{content:'';flex:1;height:1px;background:rgba(255,255,255,0.04);}
+
+/* ─────────────────────────────────────────────
+   MEANING SECTION
+───────────────────────────────────────────── */
+.meaning{
+  background:rgba(200,168,75,0.025);
+  border-top:1px solid rgba(200,168,75,0.12);
+  padding:56px 24px 72px;
+}
+.meaning-inner{max-width:860px;margin:0 auto;}
+.meaning h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(16px,3vw,22px);
+  color:var(--gold-pale);
+  letter-spacing:0.06em;
+  margin-bottom:8px;
+  text-align:center;
+}
+.meaning-sub{
+  text-align:center;
+  font-size:14px;
+  color:var(--ash);
+  font-style:italic;
+  margin-bottom:36px;
+}
+.meaning-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+  margin-bottom:36px;
+}
+.mc{
+  border:1px solid rgba(200,168,75,0.12);
+  border-radius:4px;
+  padding:22px 18px;
+  background:rgba(200,168,75,0.02);
+  transition:all 0.3s;
+}
+.mc:hover{background:rgba(200,168,75,0.06);transform:translateY(-2px);}
+.mc-icon{font-size:20px;margin-bottom:10px;}
+.mc-title{
+  font-family:'Playfair Display',serif;
+  font-size:14px;color:var(--gold-pale);
+  margin-bottom:8px;
+}
+.mc-text{font-size:13px;color:var(--dust);line-height:1.75;}
+
+.goshen-callout{
+  border:1px solid rgba(200,168,75,0.2);
+  border-radius:4px;
+  padding:24px 28px;
+  background:rgba(200,168,75,0.04);
+  max-width:640px;margin:0 auto;
+}
+.goshen-callout h3{
+  font-family:'Playfair Display',serif;
+  font-size:15px;color:var(--gold-pale);
+  margin-bottom:10px;letter-spacing:0.04em;
+}
+.goshen-callout p{
+  font-size:14px;color:var(--white);line-height:1.8;
+}
+.goshen-callout strong{color:var(--gold-pale);}
+
+/* footer */
+footer{
+  text-align:center;padding:28px 24px;
+  border-top:1px solid rgba(200,168,75,0.08);
+  font-family:'EB Garamond',serif;
+  font-size:11px;letter-spacing:0.2em;
+  color:var(--ash);
+}
+
+/* ─────────────────────────────────────────────
+   ANIMATIONS
+───────────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.55s ease,transform 0.55s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ─────────────────────────────────────────────
+   TABLET (NEW BREAKPOINT — FIX)
+───────────────────────────────────────────── */
+@media(max-width:768px){
+  .body-grid{ grid-template-columns:1fr;}
+  .body-inner{ padding:0 20px 0 20px;}
+  .plague-head{ grid-template-columns:60px 50px 1fr 52px;}
+  .goshen-callout{ padding:20px;}
+  .meaning{ padding:40px 20px 56px;}
+}
+
+/* ─────────────────────────────────────────────
+   MOBILE (max 480px — FIX: breakpoint diperluas, padding diperbaiki)
+───────────────────────────────────────────── */
+@media(max-width:480px){
+  /* FIX: kolom chevron 52px memenuhi standar 44px minimum touch target */
+  .plague-head{ grid-template-columns:48px 44px 1fr 52px; min-height:72px;}
+  .plague-num{ font-size:15px; padding:0 6px;}
+  .plague-icon{ font-size:18px; padding:0 4px;}
+  /* FIX: padding kiri-kanan 20px (bukan 14px) agar tidak terlalu mepet tepi */
+  .body-inner{ padding:0 20px 0 20px;}
+  .body-grid{ grid-template-columns:1fr;}
+  .meaning-grid{grid-template-columns:1fr;}
+  .hero-title .num{font-size:clamp(60px,22vw,120px);}
+  /* FIX: letter-spacing eyebrow dikurangi agar tidak terpotong di layar sempit */
+  .hero-eyebrow{ font-size:11px; letter-spacing:0.1em;}
+  /* FIX: hero verse lebih compact di mobile */
+  .hero-verse{ margin:20px auto; font-size:15px;}
+  .plague-meta{ padding:12px 12px;}
+  .plague-tagline{ display:none;} /* sembunyikan tagline di layar sangat kecil, hemat ruang */
+  .group-label{ font-size:10px; letter-spacing:0.12em; padding:16px 16px 6px;}
+  /* FIX: badge inline di plague-name bungkus ke baris baru di mobile */
+  .plague-name span{ display:block; margin-left:0; margin-top:4px;}
+  .goshen-callout{ padding:16px 18px;}
+  .tag{ font-size:10px; padding:3px 10px;}
+}
+
+/* FIX: prefers-reduced-motion sudah ada, dipertahankan */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important;}
+  .reveal{opacity:1;transform:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-drips"></div>
+  <div class="hero-eyebrow">Bab 12 · 1446 SM · Tahun ke-636 Perjanjian Obor</div>
+  <div class="hero-title">
+    <span class="num" aria-hidden="true">X</span>
+    <h1><em>Sepuluh</em>Tulah Mesir</h1>
+  </div>
+  <blockquote class="hero-verse">
+    "Aku akan menghakimi bangsa yang akan mereka pekerjakan, dan setelah itu mereka akan keluar dengan membawa banyak harta."
+    <cite>Kejadian 15:14 — Perjanjian Obor</cite>
+  </blockquote>
+  <!-- FIX: "Klik" diganti "Sentuh atau klik" — netral untuk mouse & touch -->
+  <div class="scroll-hint">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    Sentuh setiap tulah
+  </div>
+</div>
+
+<!-- ══════════════════ CONTEXT ══════════════════ -->
+<div class="context reveal">
+  <div class="context-inner">
+    Sepuluh tulah adalah <strong>penggenapan langsung firman Allah</strong> dalam Perjanjian Obor.
+    Setiap tulah menyerang dewa-dewa Mesir secara langsung — membuktikan bahwa semua ilah mereka <strong>tidak berdaya</strong> di hadapan Allah Israel.
+    Dan di tengah semua hukuman ini, tanah Goshen tempat tinggal Israel tetap terlindungi.
+  </div>
+</div>
+
+<!-- ══════════════════ PLAGUE LIST ══════════════════ -->
+<div class="plague-list">
+
+  <!-- GROUP 1 -->
+  <div class="group-label">Tulah 1–3 · Ahli sihir mampu meniru</div>
+
+  <!-- PLAGUE 1: BLOOD -->
+  <div class="plague reveal" style="--ac:#B22222">
+    <div class="plague-head" onclick="toggle(this)" tabindex="0" role="button" aria-expanded="false" aria-label="Tulah Pertama: Darah">
+      <div class="plague-num" style="color:#B22222">I</div>
+      <div class="plague-icon">🩸</div>
+      <div class="plague-meta">
+        <div class="plague-ref">Keluaran 7:19–25</div>
+        <div class="plague-name" style="color:#C43030">Tulah Darah</div>
+        <div class="plague-tagline">Seluruh air Mesir berubah menjadi darah — sungai, kanal, danau, bejana</div>
+      </div>
+      <div class="plague-chevron">▾</div>
+    </div>
+    <div class="plague-body">
+      <div class="body-inner">
+        <div class="body-grid">
+          <div>
+            <div class="block-label">Kejadian</div>
+            <div class="block-text">Harun memukul sungai Nil dengan tongkatnya di hadapan Firaun. Seketika seluruh air di Mesir berubah menjadi darah — dari sungai besar hingga air di bejana kayu dan batu. Ikan-ikan mati, sungai busuk, dan orang Mesir tidak dapat meminumnya selama 7 hari.</div>
+          </div>
+          <div>
+            <div class="block-label">Respons Firaun</div>
+            <div class="block-text">Ahli-ahli sihir Mesir berhasil meniru tulah ini dengan seni gaib mereka. Karena itu hati Firaun mengeras — ia masuk ke istananya dan tidak menaruh perhatian pada tulah ini.</div>
+          </div>
+        </div>
+        <div class="scripture" style="border-color:#B22222">
+          "Aku akan memukul air yang ada di sungai Nil dengan tongkat yang di tanganku, dan air itu akan berubah menjadi darah."
+          <cite>Keluaran 7:17</cite>
+        </div>
+        <div class="tag-row">
+          <span class="tag" style="border-color:#B22222;color:#C43030">🏛 Dewa Hapi — dewa Sungai Nil</span>
+          <span class="tag" style="border-color:#8B7230;color:#C8A84B">Ahli sihir meniru ✓</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLAGUE 2: FROGS -->
+  <div class="plague reveal" style="--ac:#2E8B57">
+    <div class="plague-head" onclick="toggle(this)" tabindex="0" role="button" aria-expanded="false" aria-label="Tulah Kedua: Katak">
+      <div class="plague-num" style="color:#2E8B57">II</div>
+      <div class="plague-icon">🐸</div>
+      <div class="plague-meta">
+        <div class="plague-ref">Keluaran 8:1–15</div>
+        <div class="plague-name" style="color:#3AA368">Tulah Katak</div>
+        <div class="plague-tagline">Katak memenuhi istana, ranjang, tungku roti, dan tempat adonan Mesir</div>
+      </div>
+      <div class="plague-chevron">▾</div>
+    </div>
+    <div class="plague-body">
+      <div class="body-inner">
+        <div class="body-grid">
+          <div>
+            <div class="block-label">Kejadian</div>
+            <div class="block-text">Harun mengulurkan tangannya ke atas sungai-sungai Mesir, dan katak-katak naik menutupi seluruh tanah Mesir. Katak masuk ke istana Firaun, kamar tidurnya, ranjangnya, rumah para pegawai, tungku roti, dan tempat adonan. Tidak ada satu sudut pun yang luput.</div>
+          </div>
+          <div>
+            <div class="block-label">Momen Penting</div>
+            <div class="block-text">Firaun memanggil Musa dan memintanya berdoa kepada Allah agar menyingkirkan katak — berjanji akan melepaskan Israel. Namun setelah Allah mematikan semua katak dan katak-katak bertumpuk berbau busuk, Firaun ingkar janji. Hatinya kembali keras.</div>
+          </div>
+        </div>
+        <div class="scripture" style="border-color:#2E8B57">
+          "Maka berkatalah Firaun kepada Musa dan Harun: 'Berdoalah kepada TUHAN supaya katak-katak itu dijauhkan dari padaku dan dari rakyatku, maka aku akan membiarkan bangsa itu pergi.'"
+          <cite>Keluaran 8:8</cite>
+        </div>
+        <div class="tag-row">
+          <span class="tag" style="border-color:#2E8B57;color:#3AA368">🐸 Dewi Heqet — dewi kesuburan berbentuk katak</span>
+          <span class="tag" style="border-color:#8B7230;color:#C8A84B">Ahli sihir meniru ✓</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLAGUE 3: GNATS -->
+  <div class="plague reveal" style="--ac:#8B7355">
+    <div class="plague-head" onclick="toggle(this)" tabindex="0" role="button" aria-expanded="false" aria-label="Tulah Ketiga: Nyamuk">
+      <div class="plague-num" style="color:#8B7355">III</div>
+      <div class="plague-icon">🦟</div>
+      <div class="plague-meta">
+        <div class="plague-ref">Keluaran 8:16–19</div>
+        <div class="plague-name" style="color:#A08A6A">Tulah Nyamuk</div>
+        <div class="plague-tagline">Debu tanah seluruh Mesir berubah menjadi nyamuk — tanpa peringatan sebelumnya</div>
+      </div>
+      <div class="plague-chevron">▾</div>
+    </div>
+    <div class="plague-body">
+      <div class="body-inner">
+        <div class="body-grid">
+          <div>
+            <div class="block-label">Kejadian</div>
+            <div class="block-text">Harun memukul debu tanah dengan tongkatnya. Seketika seluruh debu di Mesir menjadi nyamuk yang mengerubuti manusia dan hewan. Berbeda dengan tulah sebelumnya, tulah ini datang tanpa peringatan terlebih dahulu kepada Firaun.</div>
+          </div>
+          <div>
+            <div class="block-label">⚡ Titik Balik Sejarah</div>
+            <div class="block-text">Para ahli sihir Mesir <strong style="color:#E8D49A">gagal meniru</strong> tulah ini. Mereka mengakui kepada Firaun: <em>"Ini adalah jari Allah."</em> Mulai dari tulah ketiga, kekuatan supranatural Mesir tidak lagi mampu menandingi karya Allah.</div>
+          </div>
+        </div>
+        <div class="scripture" style="border-color:#8B7355">
+          "Maka berkatalah para ahli sihir kepada Firaun: 'Inilah jari Allah.' Tetapi hati Firaun tetap keras, sehingga ia tidak mau mendengar mereka."
+          <cite>Keluaran 8:19</cite>
+        </div>
+        <div class="tag-row">
+          <span class="tag" style="border-color:#8B7355;color:#A08A6A">⚡ Ahli sihir menyerah mulai di sini</span>
+          <span class="tag" style="border-color:#8B1A1A;color:#C43030">Tanpa peringatan</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GROUP 2 -->
+  <div class="group-label">Tulah 4–6 · Goshen mulai dikecualikan</div>
+
+  <!-- PLAGUE 4: FLIES -->
+  <div class="plague reveal" style="--ac:#B8860B">
+    <div class="plague-head" onclick="toggle(this)" tabindex="0" role="button" aria-expanded="false" aria-label="Tulah Keempat: Lalat">
+      <div class="plague-num" style="color:#B8860B">IV</div>
+      <div class="plague-icon">🪰</div>
+      <div class="plague-meta">
+        <div class="plague-ref">Keluaran 8:20–24</div>
+        <div class="plague-name" style="color:#D4A017">Tulah Lalat</div>
+        <div class="plague-tagline">Kawanan lalat memenuhi istana Firaun dan seluruh Mesir — tanah rusak karenanya</div>
+      </div>
+      <div class="plague-chevron">▾</div>
+    </div>
+    <div class="plague-body">
+      <div class="body-inner">
+        <div class="body-grid">
+          <div>
+            <div class="block-label">Kejadian</div>
+            <div class="block-text">Kawanan lalat yang padat memenuhi istana Firaun, rumah para pegawainya, dan seluruh tanah Mesir. Tanah menjadi rusak karena banyaknya lalat. Allah kali ini langsung menyatakan tujuan-Nya kepada Firaun: supaya Firaun tahu bahwa Dialah TUHAN di tengah-tengah bumi.</div>
+          </div>
+          <div>
+            <div class="block-label">🛡 Goshen Dikecualikan — Pertama Kali</div>
+            <div class="block-text">Untuk pertama kalinya secara eksplisit, Allah <strong style="color:#E8D49A">memisahkan tanah Goshen</strong> dari hukuman. Di Goshen tidak ada lalat. Kata Ibrani untuk "pemisahan" (<em>peduth</em>) bermakna "penebusan, ransom" — tanda bahwa Israel akan ditebus.</div>
+          </div>
+        </div>
+        <div class="scripture" style="border-color:#B8860B">
+          "Pada hari itu Aku akan mengecualikan tanah Gosyen... supaya engkau tahu bahwa Akulah TUHAN di tengah-tengah bumi ini."
+          <cite>Keluaran 8:22</cite>
+        </div>
+        <div class="tag-row">
+          <span class="tag" style="border-color:#2E7D52;color:#3AA368">🛡 Goshen terlindungi — 1</span>
+          <span class="tag" style="border-color:#B8860B;color:#D4A017">Mesir & Israel dibedakan secara eksplisit</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLAGUE 5: PESTILENCE -->
+  <div class="plague reveal" style="--ac:#7B3FA0">
+    <div class="plague-head" onclick="toggle(this)" tabindex="0" role="button" aria-expanded="false" aria-label="Tulah Kelima: Penyakit Sampar">
+      <div class="plague-num" style="color:#7B3FA0">V</div>
+      <div class="plague-icon">🐄</div>
+      <div class="plague-meta">
+        <div class="plague-ref">Keluaran 9:1–7</div>
+        <div class="plague-name" style="color:#9455BE">Tulah Penyakit Sampar</div>
+        <div class="plague-tagline">Semua ternak Mesir mati — tidak seekor pun ternak Israel yang mati</div>
+      </div>
+      <div class="plague-chevron">▾</div>
+    </div>
+    <div class="plague-body">
+      <div class="body-inner">
+        <div class="body-grid">
+          <div>
+            <div class="block-label">Kejadian</div>
+            <div class="block-text">Allah menetapkan waktu dengan tepat: "Besok TUHAN akan melakukan hal itu." Dan keesokan harinya semua ternak Mesir — kuda, keledai, unta, sapi, domba, kambing — mati seketika. Dari ternak Israel: tidak seekor pun mati.</div>
+          </div>
+          <div>
+            <div class="block-label">Firaun Memeriksa Sendiri</div>
+            <div class="block-text">Firaun mengutus orang untuk memeriksa, dan memang benar — tidak seekor pun ternak Israel mati. Namun hatinya tetap keras dan ia tidak melepaskan bangsa Israel. Allah menghakimi dewa-dewa ternak Mesir secara langsung.</div>
+          </div>
+        </div>
+        <div class="scripture" style="border-color:#7B3FA0">
+          "Dan TUHAN menentukan waktu, kata-Nya: Besok TUHAN akan melakukan hal itu di negeri ini."
+          <cite>Keluaran 9:5</cite>
+        </div>
+        <div class="tag-row">
+          <span class="tag" style="border-color:#7B3FA0;color:#9455BE">🐂 Dewa Apis (banteng) & Hathor (sapi)</span>
+          <span class="tag" style="border-color:#2E7D52;color:#3AA368">Ternak Israel aman ✓</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLAGUE 6: BOILS -->
+  <div class="plague reveal" style="--ac:#C05020">
+    <div class="plague-head" onclick="toggle(this)" tabindex="0" role="button" aria-expanded="false" aria-label="Tulah Keenam: Barah">
+      <div class="plague-num" style="color:#C05020">VI</div>
+      <div class="plague-icon">🫧</div>
+      <div class="plague-meta">
+        <div class="plague-ref">Keluaran 9:8–12</div>
+        <div class="plague-name" style="color:#DA6030">Tulah Barah</div>
+        <div class="plague-tagline">Abu perapian ditaburkan — menimbulkan barah bernanah pada manusia dan hewan</div>
+      </div>
+      <div class="plague-chevron">▾</div>
+    </div>
+    <div class="plague-body">
+      <div class="body-inner">
+        <div class="body-grid">
+          <div>
+            <div class="block-label">Kejadian</div>
+            <div class="block-text">Allah menyuruh Musa mengambil penuh-penuh kedua tangannya abu dari perapian dan menaburkannya ke udara. Abu itu menjadi debu yang menimbulkan barah bernanah pada manusia dan hewan di seluruh tanah Mesir. Tulah ini menyerang tubuh manusia secara langsung.</div>
+          </div>
+          <div>
+            <div class="block-label">Ahli Sihir Lumpuh Total</div>
+            <div class="block-text">Para ahli sihir sendiri terkena barah sehingga mereka tidak sanggup berdiri di hadapan Musa. Untuk pertama kalinya, musuh Allah merasakan sendiri tulah yang sebelumnya mereka coba tiru. Kekuatan sihir Mesir tidak hanya gagal — kini mereka menjadi korban.</div>
+          </div>
+        </div>
+        <div class="scripture" style="border-color:#C05020">
+          "Ahli-ahli sihir itu tidak tahan berdiri di hadapan Musa oleh sebab barah itu, karena ahli-ahli sihir itu kena barah seperti semua orang Mesir lainnya."
+          <cite>Keluaran 9:11</cite>
+        </div>
+        <div class="tag-row">
+          <span class="tag" style="border-color:#C05020;color:#DA6030">Ahli sihir turut menjadi korban</span>
+          <span class="tag" style="border-color:#8B7230;color:#C8A84B">Serangan pertama pada tubuh manusia</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GROUP 3 -->
+  <div class="group-label">Tulah 7–9 · Kehancuran total — Goshen tetap aman</div>
+
+  <!-- PLAGUE 7: HAIL -->
+  <div class="plague reveal" style="--ac:#4A90C8">
+    <div class="plague-head" onclick="toggle(this)" tabindex="0" role="button" aria-expanded="false" aria-label="Tulah Ketujuh: Hujan Es">
+      <div class="plague-num" style="color:#4A90C8">VII</div>
+      <div class="plague-icon">⛈️</div>
+      <div class="plague-meta">
+        <div class="plague-ref">Keluaran 9:18–35</div>
+        <div class="plague-name" style="color:#5AAADA">Tulah Hujan Es</div>
+        <div class="plague-tagline">Hujan es bercampur api — paling dahsyat sepanjang sejarah Mesir — menghancurkan ladang</div>
+      </div>
+      <div class="plague-chevron">▾</div>
+    </div>
+    <div class="plague-body">
+      <div class="body-inner">
+        <div class="body-grid">
+          <div>
+            <div class="block-label">Kejadian</div>
+            <div class="block-text">Allah memberi peringatan terlebih dahulu — siapa yang takut akan firman-Nya harus memasukkan ternaknya ke dalam rumah. Beberapa pegawai Firaun percaya dan bertindak. Kemudian Musa mengangkat tongkatnya dan TUHAN mengirimkan guruh dan hujan es bercampur api yang berlomba-lomba jatuh ke bumi.</div>
+          </div>
+          <div>
+            <div class="block-label">🛡 Goshen Dikecualikan — Kedua Kali</div>
+            <div class="block-text">Hanya di tanah Goshen tidak ada hujan es. Di seluruh Mesir semua tumbuhan dan pohon di ladang hancur. Namun gandum dan jelai belum rusak karena belum waktunya — tanda bahwa Tuhan mengatur waktu setiap detail hukuman-Nya.</div>
+          </div>
+        </div>
+        <div class="scripture" style="border-color:#4A90C8">
+          "Hujan es itu menimpa di seluruh tanah Mesir, yaitu segala sesuatu yang ada di padang, baik manusia maupun binatang; hujan es itu memukuli setiap tumbuh-tumbuhan di padang."
+          <cite>Keluaran 9:25</cite>
+        </div>
+        <div class="tag-row">
+          <span class="tag" style="border-color:#2E7D52;color:#3AA368">🛡 Goshen terlindungi — 2</span>
+          <span class="tag" style="border-color:#4A90C8;color:#5AAADA">☁ Nut — dewi langit</span>
+          <span class="tag" style="border-color:#8B7230;color:#C8A84B">Beberapa orang Mesir percaya</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLAGUE 8: LOCUSTS -->
+  <div class="plague reveal" style="--ac:#808020">
+    <div class="plague-head" onclick="toggle(this)" tabindex="0" role="button" aria-expanded="false" aria-label="Tulah Kedelapan: Belalang">
+      <div class="plague-num" style="color:#808020">VIII</div>
+      <div class="plague-icon">🦗</div>
+      <div class="plague-meta">
+        <div class="plague-ref">Keluaran 10:4–20</div>
+        <div class="plague-name" style="color:#9A9A25">Tulah Belalang</div>
+        <div class="plague-tagline">Kawanan belalang menutupi permukaan bumi — memakan habis semua sisa setelah hujan es</div>
+      </div>
+      <div class="plague-chevron">▾</div>
+    </div>
+    <div class="plague-body">
+      <div class="body-inner">
+        <div class="body-grid">
+          <div>
+            <div class="block-label">Kejadian</div>
+            <div class="block-text">Angin timur bertiup seharian semalam membawa kawanan belalang yang menutupi seluruh permukaan tanah Mesir sehingga tanah tidak kelihatan. Belalang memakan habis semua sisa tanaman yang selamat dari hujan es — tidak ada yang hijau tersisa di pohon dan tumbuhan.</div>
+          </div>
+          <div>
+            <div class="block-label">Tekanan dari Dalam Istana</div>
+            <div class="block-text">Para pegawai Firaun sendiri mendesak: <em>"Sampai berapa lama orang ini menjadi jerat bagi kita? Biarkanlah orang-orang ini pergi!"</em> Allah menyatakan tujuan-Nya secara eksplisit: agar Israel menceritakannya kepada anak-cucu mereka dari generasi ke generasi (Kel 10:2).</div>
+          </div>
+        </div>
+        <div class="scripture" style="border-color:#808020">
+          "Sebab sebelum engkau, tidak pernah ada belalang seperti itu, dan sesudah engkau pun tidak akan ada lagi yang seperti itu."
+          <cite>Keluaran 10:14</cite>
+        </div>
+        <div class="tag-row">
+          <span class="tag" style="border-color:#808020;color:#9A9A25">🌾 Min — dewa pertanian &amp; kesuburan tanah</span>
+          <span class="tag" style="border-color:#8B7230;color:#C8A84B">Warisan iman lintas generasi</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLAGUE 9: DARKNESS -->
+  <div class="plague reveal" style="--ac:#555580">
+    <div class="plague-head" onclick="toggle(this)" tabindex="0" role="button" aria-expanded="false" aria-label="Tulah Kesembilan: Kegelapan">
+      <div class="plague-num" style="color:#8080B0">IX</div>
+      <div class="plague-icon">🌑</div>
+      <div class="plague-meta">
+        <div class="plague-ref">Keluaran 10:21–29</div>
+        <div class="plague-name" style="color:#9090C0">Tulah Kegelapan</div>
+        <div class="plague-tagline">Kegelapan yang dapat diraba menyelimuti Mesir 3 hari — namun Israel bersinar dengan terang</div>
+      </div>
+      <div class="plague-chevron">▾</div>
+    </div>
+    <div class="plague-body">
+      <div class="body-inner">
+        <div class="body-grid">
+          <div>
+            <div class="block-label">Kejadian</div>
+            <div class="block-text">Musa mengulurkan tangannya ke langit, dan terjadilah kegelapan pekat yang menyelimuti seluruh Mesir selama tiga hari. Kegelapan yang begitu total sampai dapat <em>diraba</em>. Tidak ada yang dapat melihat satu sama lain. Tidak seorang pun berani bangkit dari tempatnya selama tiga hari.</div>
+          </div>
+          <div>
+            <div class="block-label">🛡 Goshen: Terang di Tengah Kegelapan</div>
+            <div class="block-text">Kontras yang paling dramatis sepanjang seluruh tulah: di tengah kegelapan total yang melingkupi seluruh Mesir, <strong style="color:#E8D49A">semua orang Israel mempunyai terang di tempat tinggal mereka.</strong> Ini adalah deklarasi visual yang tidak bisa diabaikan Firaun.</div>
+          </div>
+        </div>
+        <div class="scripture" style="border-color:#555580">
+          "Tetapi di tempat tinggal orang Israel semuanya ada terang."
+          <cite>Keluaran 10:23</cite>
+        </div>
+        <div class="tag-row">
+          <span class="tag" style="border-color:#555580;color:#9090C0">☀ Ra / Re — dewa Matahari, dewa tertinggi Mesir</span>
+          <span class="tag" style="border-color:#2E7D52;color:#3AA368">🛡 Goshen terlindungi — 3</span>
+          <span class="tag" style="border-color:#8B1A1A;color:#C43030">Firaun = dewa yang tidak bisa bersinar</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GROUP 4 -->
+  <div class="group-label">Tulah 10 · Allah sendiri yang turun — penggenapan Perjanjian Obor</div>
+
+  <!-- PLAGUE 10: FIRSTBORN -->
+  <div class="plague reveal" style="--ac:#C8A84B;border-top:1px solid rgba(200,168,75,0.2)">
+    <div class="plague-head" onclick="toggle(this)" tabindex="0" role="button" aria-expanded="false" aria-label="Tulah Kesepuluh: Anak Sulung">
+      <div class="plague-num" style="color:#C8A84B">X</div>
+      <div class="plague-icon">⚰️</div>
+      <div class="plague-meta">
+        <div class="plague-ref">Keluaran 12:1–36 · Ps 135:8 · Ps 136:10</div>
+        <div class="plague-name" style="color:#E8CC7A">Tulah Anak Sulung
+          <span style="font-family:'EB Garamond',serif;font-size:11px;letter-spacing:0.12em;background:rgba(200,168,75,0.15);border:1px solid rgba(200,168,75,0.3);border-radius:3px;padding:2px 8px;margin-left:10px;vertical-align:middle;font-weight:400;color:#C8A84B">Penggenapan Kej 15:14</span>
+        </div>
+        <div class="plague-tagline">Allah sendiri turun — semua anak sulung Mesir mati tengah malam, dari Firaun hingga tawanan</div>
+      </div>
+      <div class="plague-chevron">▾</div>
+    </div>
+    <div class="plague-body">
+      <div class="body-inner">
+        <div class="body-grid">
+          <div>
+            <div class="block-label">Kejadian</div>
+            <div class="block-text">Tidak dilakukan melalui Musa atau Harun — <strong style="color:#E8D49A">Allah sendiri turun ke tanah Mesir pada tengah malam.</strong> Semua anak sulung mati: dari anak sulung Firaun yang duduk di tahtanya sampai anak sulung tawanan di penjara, dan semua anak sulung ternak. Terjadilah ratapan besar yang tak tertandingi di Mesir.</div>
+          </div>
+          <div>
+            <div class="block-label">Darah Anak Domba Paskah</div>
+            <div class="block-text">Israel diperintahkan mengolesi ambang pintu dengan darah anak domba jantan tak bercacat. "Apabila Aku melihat darah itu, Aku akan lewat dari padamu." Ini adalah institusi Paskah — bayangan langsung dari <strong style="color:#E8D49A">Kristus sebagai Anak Domba Allah</strong> yang akan datang.</div>
+          </div>
+        </div>
+        <div class="body-grid">
+          <div>
+            <div class="block-label">Makna "Anak Sulung"</div>
+            <div class="block-text">Anak sulung melambangkan "awal dari kekuatan" (Kej 49:3; Ul 21:17; Mzm 78:51; 105:36). Menghancurkan anak sulung Mesir adalah memukul inti kekuatan dan kebanggaan seluruh bangsa Mesir sekaligus.</div>
+          </div>
+          <div>
+            <div class="block-label">Israel = Anak Sulung Allah</div>
+            <div class="block-text">"Israel adalah anak-Ku, anak-Ku yang sulung" (Kel 4:22–23). Hosea 11:1 dan Matius 2:15 mengaitkan ini langsung dengan Yesus Kristus — penggenapan makna terdalam: Allah membebaskan anak sulung-Nya.</div>
+          </div>
+        </div>
+        <div class="scripture" style="border-color:#C8A84B">
+          "Sebab pada malam ini Aku akan menjalani tanah Mesir, dan semua anak sulung akan Aku bunuh di tanah Mesir, dari manusia sampai ternak; dan terhadap semua allah orang Mesir akan Aku melakukan hukuman, sebab Akulah TUHAN."
+          <cite>Keluaran 12:12</cite>
+        </div>
+        <div class="tag-row">
+          <span class="tag" style="border-color:#C8A84B;color:#E8CC7A">✦ Penggenapan Kej 15:14</span>
+          <span class="tag" style="border-color:#C8A84B;color:#E8CC7A">🐑 Bayangan Anak Domba Paskah</span>
+          <span class="tag" style="border-color:#B22222;color:#C43030">Firaun melepaskan Israel setelah ini</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /plague-list -->
+
+<!-- ══════════════════ MEANING ══════════════════ -->
+<section class="meaning">
+  <div class="meaning-inner">
+    <h2 class="reveal">Dua Tujuan Utama Sepuluh Tulah</h2>
+    <p class="meaning-sub reveal">— menurut Abraham Park, Bab 12 —</p>
+
+    <div class="meaning-grid reveal">
+      <div class="mc">
+        <div class="mc-icon">👑</div>
+        <div class="mc-title">Menunjukkan Kuasa &amp; Kemuliaan Allah</div>
+        <div class="mc-text">Allah mempertontonkan kuasa-Nya kepada Firaun, para pegawainya, dan bangsa Israel. Bahkan pengerasan hati Firaun adalah bagian dari rencana Allah untuk memperbanyak tanda-tanda-Nya dan menjadikannya kesaksian lintas generasi (Kel 10:1–2).</div>
+      </div>
+      <div class="mc">
+        <div class="mc-icon">⚔️</div>
+        <div class="mc-title">Menghakimi Semua Dewa Mesir</div>
+        <div class="mc-text">"Terhadap semua dewa orang Mesir akan Aku melakukan hukuman" (Kel 12:12). Frasa "semua dewa" dalam teks aslinya berarti "tidak ada satu pun yang dikecualikan." Setiap tulah menyerang satu dewa Mesir secara langsung — dari Nil hingga matahari.</div>
+      </div>
+      <div class="mc">
+        <div class="mc-icon">📖</div>
+        <div class="mc-title">Warisan Iman Lintas Generasi</div>
+        <div class="mc-text">"Supaya kamu dapat menceritakan kepada anak cucumu... supaya kamu mengetahui bahwa Akulah TUHAN" (Kel 10:2). Allah memaksudkan peristiwa ini menjadi kesaksian yang diceritakan dari ayah ke anak, dari generasi ke generasi.</div>
+      </div>
+    </div>
+
+    <div class="goshen-callout reveal">
+      <h3>🛡 Tanah Goshen — Perlindungan di Tengah Penghakiman</h3>
+      <p>
+        Selama tulah <strong>lalat (IV), hujan es (VII), dan kegelapan (IX)</strong>, Allah secara eksplisit mengecualikan tanah Goshen. Kata Ibrani untuk "pemisahan" (<em>peduth</em>) dalam Kel 8:23 bermakna <strong>"penebusan, ransom"</strong> (Mzm 111:9; 130:7). Perlindungan Goshen bukan sekadar kebetulan — itu adalah tanda bahwa Allah <em>sungguh-sungguh akan menebus</em> umat-Nya dari Mesir, tepat seperti yang dijanjikan dalam Perjanjian Obor 636 tahun sebelumnya.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Bab 12 · The Covenant of the Torch — Abraham Park · 1446 SM · Keluaran 7–12
+</footer>
+
+<script>
+// ─── Toggle accordion ────────────────────────────────────────────────────────
+function toggle(head) {
+  const plague = head.closest('.plague');
+  const isOpen = plague.classList.contains('open');
+
+  // Tutup semua
+  document.querySelectorAll('.plague.open').forEach(p => {
+    p.classList.remove('open');
+    p.querySelector('.plague-head').setAttribute('aria-expanded','false');
+  });
+
+  if (!isOpen) {
+    plague.classList.add('open');
+    head.setAttribute('aria-expanded','true');
+
+    // FIX: Scroll agar konten yang baru dibuka terlihat,
+    // bukan hanya jika header keluar viewport ke atas
+    setTimeout(() => {
+      const plagueRect = plague.getBoundingClientRect();
+      const viewH = window.innerHeight;
+
+      // Jika header masih di viewport tapi konten di bawah terpotong, scroll ke bawah
+      if (plagueRect.bottom > viewH * 0.75) {
+        plague.scrollIntoView({ behavior:'smooth', block:'start' });
+      }
+      // Jika header sudah di atas viewport, scroll naik
+      else if (plagueRect.top < 60) {
+        window.scrollBy({ top: plagueRect.top - 80, behavior:'smooth' });
+      }
+    }, 60);
+  }
+}
+
+// ─── Keyboard navigation ─────────────────────────────────────────────────────
+document.querySelectorAll('.plague-head').forEach(h => {
+  h.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(h); }
+    // FIX: Arrow key navigation antar tulah
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      const next = h.closest('.plague')?.nextElementSibling;
+      const nextHead = next?.querySelector?.('.plague-head');
+      if (nextHead) nextHead.focus();
+    }
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      const prev = h.closest('.plague')?.previousElementSibling;
+      const prevHead = prev?.querySelector?.('.plague-head');
+      if (prevHead) prevHead.focus();
+    }
+  });
+});
+
+// ─── Intersection Observer — fade in reveal ──────────────────────────────────
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.07 });
+
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// ─── FIX: Deteksi touch device — ubah teks scroll-hint ───────────────────────
+// Sudah diatasi di HTML dengan teks "Sentuh setiap tulah"
+// (fallback pointer media query tidak diperlukan karena teks sudah netral)
+</script>
+</body>
+</html>

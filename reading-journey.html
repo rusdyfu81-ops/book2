@@ -1,0 +1,2762 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading Companion — The Covenant of the Torch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black: #09080a;
+  --deep: #0f0d12;
+  --surface: #151218;
+  --card: #1a1620;
+  --ember: #c4622d;
+  --flame: #e8843a;
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --gold-dim: rgba(201,168,76,0.15);
+  --gold-border: rgba(201,168,76,0.25);
+  --ember-dim: rgba(196,98,45,0.12);
+  --ember-border: rgba(196,98,45,0.3);
+  --ash: #a09285;
+  --parchment: #d4c9b0;
+  --fog: #4a4240;
+  --smoke: #2a2226;
+  --green: #3a8c6e;
+  --green-dim: rgba(58,140,110,0.12);
+  --green-border: rgba(58,140,110,0.3);
+  --green-light: #5aac8e;
+  --ink: #e8e0d0;
+  --mid: #a09080;
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background-color: var(--black);
+  color: var(--parchment);
+  font-family: 'EB Garamond', serif;
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── PROGRESS BAR ── */
+.progress-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: rgba(201,168,76,0.1);
+  z-index: 200;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--ember), var(--gold));
+  transition: width 0.2s;
+  width: 0%;
+}
+
+/* ── PRINT ── */
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; color: #111; font-family: serif; font-size: 11pt; }
+  .cover { min-height: auto; padding: 40px; border: none; }
+  .chapter-card { page-break-inside: avoid; }
+}
+
+/* ── COVER ── */
+.cover {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 32px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--fog);
+}
+
+.cover::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 400px;
+  background: radial-gradient(ellipse at center bottom, rgba(196,98,45,0.2) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.cover-flame {
+  font-size: 32px;
+  margin-bottom: 36px;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 12px rgba(232,132,58,0.6));
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.cover-pretitle {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.35em;
+  color: var(--ember);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.cover-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 7vw, 84px);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--parchment);
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+
+.cover-title em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.cover-author {
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--ash);
+  margin-bottom: 36px;
+}
+
+.cover-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 240px;
+  margin: 0 auto 32px;
+}
+.cover-divider::before,
+.cover-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--fog), transparent);
+}
+.cover-divider-dot {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 6px rgba(201,168,76,0.5);
+}
+
+.cover-desc {
+  max-width: 480px;
+  font-size: 18px;
+  font-style: italic;
+  color: var(--ash);
+  line-height: 1.8;
+  margin-bottom: 40px;
+}
+
+.cover-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.cover-nav a {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--ash);
+  text-decoration: none;
+  padding: 8px 16px;
+  border: 1px solid var(--fog);
+  transition: all 0.25s;
+}
+
+.cover-nav a:hover,
+.cover-nav a:active {
+  color: var(--gold-light);
+  border-color: var(--gold-border);
+  background: var(--gold-dim);
+}
+
+.cover-nav a.primary {
+  color: var(--parchment);
+  border-color: var(--ember-border);
+  background: var(--ember-dim);
+}
+
+/* ── SECTION EYEBROW ── */
+.section-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--ember);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 20px;
+}
+
+/* ── PARK SECTION ── */
+.park-section {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 80px 24px 72px;
+  border-bottom: 1px solid var(--fog);
+}
+
+.park-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(26px, 4vw, 48px);
+  font-weight: 300;
+  line-height: 1.2;
+  color: var(--parchment);
+  margin-bottom: 28px;
+}
+
+.park-body {
+  font-size: 17px;
+  color: var(--ash);
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
+.park-pull {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(18px, 2.5vw, 24px);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--gold-light);
+  line-height: 1.55;
+  padding: 24px 28px;
+  border-left: 2px solid var(--gold);
+  background: var(--gold-dim);
+  margin: 32px 0;
+}
+
+.park-timeline {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-left: 28px;
+  margin: 36px 0;
+}
+
+.park-timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--ember), var(--gold));
+}
+
+.pt-item {
+  position: relative;
+  padding: 0 0 28px 16px;
+}
+
+.pt-item::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--black);
+  border: 1.5px solid var(--ember);
+}
+
+.pt-year {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: var(--ember);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.pt-text {
+  font-size: 16px;
+  color: var(--ash);
+  line-height: 1.7;
+}
+
+.park-closing-quote {
+  font-size: 17px;
+  font-style: italic;
+  color: var(--parchment);
+  line-height: 1.85;
+  padding: 24px 28px;
+  border-left: 2px solid var(--ember);
+  background: var(--ember-dim);
+  margin-top: 32px;
+}
+
+.park-closing-quote cite {
+  display: block;
+  font-style: normal;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--ember);
+  margin-top: 12px;
+  text-transform: uppercase;
+}
+
+/* ── HOW TO USE ── */
+.howto {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 72px 24px;
+  border-bottom: 1px solid var(--fog);
+}
+
+.howto h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(26px, 4vw, 48px);
+  font-weight: 300;
+  color: var(--parchment);
+  margin-bottom: 20px;
+}
+
+.howto p {
+  font-size: 17px;
+  color: var(--ash);
+  line-height: 1.85;
+  margin-bottom: 14px;
+}
+
+.howto-icons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 32px;
+}
+
+@media(max-width: 560px) { .howto-icons { grid-template-columns: 1fr; } }
+
+.howto-icon-box {
+  padding: 24px 20px;
+  border: 1px solid var(--fog);
+  background: var(--surface);
+  text-align: center;
+  transition: border-color 0.25s;
+}
+
+.howto-icon-box:hover {
+  border-color: var(--ember-border);
+}
+
+.howto-icon {
+  font-size: 22px;
+  margin-bottom: 12px;
+  display: block;
+  color: var(--gold);
+}
+
+.howto-icon-title {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--ember);
+  margin-bottom: 10px;
+  display: block;
+  text-transform: uppercase;
+}
+
+.howto-icon-text {
+  font-size: 14px;
+  color: var(--ash);
+  line-height: 1.65;
+}
+
+/* ── PART HEADER ── */
+.part-header {
+  padding: 56px 24px 40px;
+  text-align: center;
+  background: var(--deep);
+  border-top: 1px solid var(--fog);
+  border-bottom: 1px solid var(--fog);
+  position: relative;
+}
+
+.part-header::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--ember);
+  margin: 28px auto 0;
+}
+
+.part-label {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ember);
+  margin-bottom: 14px;
+  display: block;
+}
+
+.part-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(22px, 4vw, 44px);
+  font-weight: 300;
+  line-height: 1.2;
+  color: var(--parchment);
+}
+
+.part-thesis {
+  max-width: 520px;
+  margin: 14px auto 0;
+  font-size: 16px;
+  font-style: italic;
+  color: var(--ash);
+  line-height: 1.8;
+}
+
+/* ── CHAPTER BLOCK & CARD ── */
+.chapter-block {
+  max-width: 760px;
+  margin: 0 auto 32px;
+  padding: 0 20px;
+}
+
+.chapter-card {
+  border: 1px solid var(--fog);
+  background: var(--card);
+  overflow: hidden;
+  transition: border-color 0.3s;
+  margin-bottom: 12px;
+}
+
+.chapter-card:hover,
+.chapter-card:focus-within {
+  border-color: var(--ember-border);
+}
+
+/* chapter header */
+.ch-header {
+  padding: 22px 24px 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+  user-select: none;
+}
+
+.chapter-card.open .ch-header {
+  border-bottom-color: var(--fog);
+}
+
+.ch-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--fog);
+  line-height: 1;
+  min-width: 36px;
+  padding-top: 4px;
+  transition: color 0.3s;
+}
+
+.chapter-card.open .ch-num,
+.chapter-card.read-done .ch-num {
+  color: var(--ember);
+}
+
+.ch-header-text { flex: 1; }
+
+.ch-tag {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--ember);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.ch-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(16px, 2.5vw, 22px);
+  font-weight: 400;
+  color: var(--parchment);
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.ch-park-aim {
+  font-size: 14px;
+  color: var(--ash);
+  line-height: 1.65;
+  font-style: italic;
+}
+
+.ch-chev {
+  font-size: 10px;
+  color: var(--fog);
+  transition: transform 0.4s, color 0.3s;
+  padding-top: 10px;
+  flex-shrink: 0;
+}
+
+.chapter-card.open .ch-chev {
+  transform: rotate(180deg);
+  color: var(--ember);
+}
+
+/* chapter body */
+.ch-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.7s cubic-bezier(.16,1,.3,1);
+}
+.chapter-card.open .ch-body { max-height: 8000px; }
+
+.ch-inner { padding: 24px; }
+
+/* diagram */
+.diagram-label {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--ember);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.diagram-svg-wrap {
+  border: 1px solid var(--fog);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+/* questions */
+.q-section-label {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--ember);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  display: block;
+  opacity: 0.9;
+}
+
+.q-section-label.after { color: var(--green-light); }
+
+.q-item {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 14px;
+  align-items: flex-start;
+}
+
+.q-dot {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.q-dot.before {
+  background: var(--ember-dim);
+  border: 1px solid var(--ember-border);
+  color: var(--ember);
+}
+
+.q-dot.after {
+  background: var(--green-dim);
+  border: 1px solid var(--green-border);
+  color: var(--green-light);
+  width: 26px; height: 26px;
+}
+
+.q-text {
+  font-size: 15px;
+  color: var(--mid);
+  line-height: 1.75;
+  flex: 1;
+}
+
+.q-text strong {
+  color: var(--parchment);
+  font-weight: 500;
+}
+
+.q-after-box {
+  padding: 18px 20px;
+  background: var(--green-dim);
+  border-left: 2px solid var(--green);
+  margin-top: 18px;
+}
+
+.reflection-prompt {
+  font-size: 15px;
+  color: var(--mid);
+  line-height: 1.8;
+}
+.reflection-prompt strong {
+  color: var(--green-light);
+  font-weight: 500;
+}
+
+.ch-divider {
+  height: 1px;
+  background: var(--fog);
+  margin: 20px 0;
+  opacity: 0.4;
+}
+
+/* ── TOOL LINKS ── */
+.tool-links {
+  margin: 18px 0 0;
+  padding: 14px 18px;
+  background: var(--ember-dim);
+  border: 1px solid var(--ember-border);
+}
+
+.tool-links-label {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--ember);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.tool-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tool-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--parchment);
+  background: var(--surface);
+  border: 1px solid var(--fog);
+  padding: 9px 14px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.tool-link-btn:hover,
+.tool-link-btn:active {
+  background: var(--ember);
+  border-color: var(--ember);
+  color: white;
+}
+
+.tl-icon { font-size: 14px; }
+
+.tl-sub {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-size: 11px;
+  letter-spacing: 0;
+  text-transform: none;
+  font-style: italic;
+  color: var(--ash);
+  margin-top: 1px;
+}
+
+/* ── SLOW GATE ── */
+.slow-gate {
+  margin: 20px 0 0;
+  background: var(--green-dim);
+  border: 1px solid var(--green-border);
+  overflow: hidden;
+}
+
+.slow-gate-header {
+  padding: 16px 18px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.gate-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+.gate-label-wrap { flex: 1; }
+
+.gate-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--green-light);
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  display: block;
+}
+
+.gate-question {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(15px, 2vw, 18px);
+  font-weight: 400;
+  color: var(--parchment);
+  line-height: 1.4;
+}
+
+.gate-sub {
+  font-size: 13px;
+  color: var(--ash);
+  margin-top: 6px;
+  font-style: italic;
+}
+
+.gate-body { padding: 0 18px 18px; }
+
+.gate-textarea {
+  width: 100%;
+  min-height: 90px;
+  font-family: 'EB Garamond', serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--parchment);
+  background: var(--card);
+  border: 1px solid var(--green-border);
+  padding: 12px 14px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.25s;
+}
+
+.gate-textarea:focus { border-color: var(--green-light); }
+.gate-textarea::placeholder { color: var(--ash); opacity: 0.5; }
+
+.gate-unlock-btn {
+  margin-top: 10px;
+  width: 100%;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: white;
+  background: var(--green);
+  border: none;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: all 0.25s;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.gate-unlock-btn.ready { opacity: 1; pointer-events: all; }
+.gate-unlock-btn.ready:hover { background: #2d7059; }
+.gate-unlock-btn.unlocked { background: var(--ember); opacity: 1; pointer-events: none; }
+
+.gate-unlocked-msg {
+  display: none;
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--green-dim);
+  border-left: 2px solid var(--green);
+  font-size: 14px;
+  color: var(--green-light);
+  line-height: 1.7;
+  font-style: italic;
+}
+.gate-unlocked-msg.show { display: block; }
+
+.gate-saved {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  color: var(--green-light);
+  opacity: 0;
+  transition: opacity 0.4s;
+  display: block;
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+.gate-saved.show { opacity: 1; }
+
+/* ── EXPAND ALL BUTTON ── */
+.expand-all-btn {
+  display: block;
+  margin: 0 auto 24px;
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ember);
+  background: none;
+  border: 1px solid var(--ember-border);
+  padding: 10px 24px;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.expand-all-btn:hover, .expand-all-btn:active { background: var(--ember); color: white; border-color: var(--ember); }
+
+/* ── READ STATUS ── */
+.ch-read-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 10px 24px 12px;
+  background: rgba(201,168,76,0.03);
+  border-top: 1px solid var(--fog);
+  gap: 12px;
+}
+
+.read-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ash);
+  transition: color 0.25s;
+  user-select: none;
+}
+.read-label:hover { color: var(--gold-light); }
+
+.read-checkbox {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px; height: 16px;
+  border: 1px solid var(--fog);
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.25s;
+  flex-shrink: 0;
+}
+.read-checkbox:checked {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.read-checkbox:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--black);
+  font-size: 10px;
+  line-height: 1;
+}
+
+.chapter-card.read-done {
+  background: rgba(201,168,76,0.03);
+}
+
+/* ── NOTES ── */
+.notes-toggle-btn {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: none;
+  border: 1px solid var(--gold-border);
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: all 0.25s;
+  white-space: nowrap;
+}
+.notes-toggle-btn:hover, .notes-toggle-btn:active, .notes-toggle-btn.active {
+  color: var(--black);
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.notes-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(.16,1,.3,1);
+  background: rgba(201,168,76,0.03);
+  border-top: 1px solid transparent;
+}
+.notes-panel.open {
+  max-height: 320px;
+  border-top-color: var(--fog);
+}
+
+.notes-inner { padding: 16px 24px 20px; }
+
+.notes-label {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.notes-textarea {
+  width: 100%;
+  min-height: 110px;
+  font-family: 'EB Garamond', serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--parchment);
+  background: var(--surface);
+  border: 1px solid var(--fog);
+  padding: 12px 14px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.25s;
+}
+.notes-textarea:focus { border-color: var(--gold); }
+.notes-textarea::placeholder { color: var(--ash); opacity: 0.5; }
+
+.notes-saved-badge {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.4s;
+  margin-top: 6px;
+  display: block;
+}
+.notes-saved-badge.show { opacity: 1; }
+
+/* ── READING PROGRESS PANEL ── */
+.reading-progress-panel {
+  position: fixed;
+  bottom: 28px;
+  left: 28px;
+  background: var(--card);
+  border: 1px solid var(--fog);
+  padding: 14px 18px;
+  z-index: 50;
+  min-width: 160px;
+}
+
+.rp-label {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ember);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.rp-bar-bg {
+  width: 100%;
+  height: 2px;
+  background: var(--fog);
+  margin-bottom: 6px;
+}
+
+.rp-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--ember), var(--gold));
+  transition: width 0.4s;
+}
+
+.rp-count {
+  font-family: 'EB Garamond', serif;
+  font-size: 14px;
+  color: var(--ash);
+}
+
+/* ── PRINT BUTTON ── */
+.print-btn {
+  position: fixed;
+  bottom: 28px; right: 28px;
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ash);
+  background: var(--card);
+  border: 1px solid var(--fog);
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: all 0.25s;
+  z-index: 50;
+}
+.print-btn:hover { color: var(--parchment); border-color: var(--ember-border); }
+
+/* ── CONCLUSION ── */
+.conclusion-wrap {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 80px 24px 100px;
+  text-align: center;
+  border-top: 1px solid var(--ember);
+}
+
+.conc-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 4vw, 56px);
+  font-weight: 300;
+  color: var(--parchment);
+  line-height: 1.1;
+  margin-bottom: 28px;
+}
+
+.conc-title em { font-style: italic; color: var(--gold-light); }
+
+.conc-text {
+  font-size: 17px;
+  color: var(--ash);
+  line-height: 1.85;
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.conc-quote {
+  padding: 24px 28px;
+  border: 1px solid var(--gold-border);
+  background: var(--gold-dim);
+  margin: 32px 0;
+  font-size: 18px;
+  font-style: italic;
+  color: var(--parchment);
+  line-height: 1.8;
+  text-align: left;
+  border-left: 3px solid var(--gold);
+}
+
+.conc-quote cite {
+  display: block;
+  font-style: normal;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  margin-top: 12px;
+  text-transform: uppercase;
+}
+
+/* ── APPENDIX LINK ── */
+.appendix-link-wrap {
+  margin: 40px 0 0;
+  padding: 20px 24px;
+  border-top: 1px solid var(--fog);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.appendix-link-label {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  color: var(--ash);
+  text-transform: uppercase;
+}
+
+.appendix-link-btn {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  background: none;
+  border: 1px solid var(--gold-border);
+  padding: 9px 18px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.appendix-link-btn:hover { color: black; background: var(--gold); border-color: var(--gold); }
+
+/* ── BACK TO TOP ── */
+.back-to-top {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 44px;
+  height: 44px;
+  background: var(--card);
+  border: 1px solid var(--fog);
+  color: var(--ash);
+  font-size: 16px;
+  cursor: pointer;
+  z-index: 51;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s;
+  opacity: 0;
+  pointer-events: none;
+  font-family: serif;
+}
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+.back-to-top:hover, .back-to-top:active { color: var(--gold-light); border-color: var(--gold-border); background: var(--surface); }
+
+@media(max-width: 600px) {
+  /* Progress panel: sticky bottom bar instead of hidden */
+  .reading-progress-panel {
+    left: 0; right: 0; bottom: 0;
+    min-width: 0;
+    border-radius: 0;
+    border-left: none; border-right: none; border-bottom: none;
+    padding: 10px 20px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid var(--fog);
+  }
+  .reading-progress-panel .rp-label { display: none; }
+  .reading-progress-panel .rp-bar-bg { flex: 1; margin-bottom: 0; }
+  .reading-progress-panel .rp-count { white-space: nowrap; font-size: 13px; margin-bottom: 0; }
+
+  /* Hide print button on mobile (back-to-top replaces position) */
+  .print-btn { display: none; }
+
+  /* Back to top replaces print btn position on desktop */
+  .back-to-top { bottom: 68px; right: 16px; }
+
+  /* Chapter header */
+  .ch-header { gap: 10px; padding: 16px 16px 14px; }
+  .ch-inner { padding: 14px 16px; }
+  .ch-num { font-size: 22px; min-width: 28px; }
+
+  /* Cover nav: horizontal scroll instead of wrap */
+  .cover-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    justify-content: flex-start;
+    padding-bottom: 8px;
+    width: 100%;
+    scrollbar-width: none;
+  }
+  .cover-nav::-webkit-scrollbar { display: none; }
+  .cover-nav a {
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+  }
+
+  /* Touch targets: all interactive elements min 44px */
+  .notes-toggle-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    font-size: 10px;
+  }
+  .expand-all-btn {
+    min-height: 44px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .read-label { min-height: 44px; }
+  .tool-link-btn { min-height: 44px; padding: 0 16px; font-size: 10px; }
+  .appendix-link-btn { min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; }
+
+  /* Read row: wrap properly on narrow screens */
+  .ch-read-row {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 16px 12px;
+  }
+
+  /* Park section */
+  .park-section { padding: 56px 20px 52px; }
+  .howto { padding: 52px 20px; }
+  .chapter-block { padding: 0 12px; }
+  .conclusion-wrap { padding: 56px 20px 80px; }
+
+  /* Add bottom padding to account for progress bar */
+  body { padding-bottom: 58px; }
+
+  /* Diagram SVG responsive */
+  .diagram-svg-wrap svg { max-width: 100%; height: auto; }
+
+  /* Appendix link: stack on mobile */
+  .appendix-link-wrap { flex-direction: column; align-items: flex-start; }
+}
+
+/* Desktop: show back-to-top replacing print position */
+@media(min-width: 601px) {
+  .back-to-top { bottom: 28px; right: 28px; }
+  .print-btn { bottom: 80px; right: 28px; }
+}
+
+@media print {
+  .notes-panel, .ch-read-row, .reading-progress-panel, .print-btn, .back-to-top { display: none !important; }
+}
+
+svg text { font-family: 'EB Garamond', serif; }
+</style>
+</head>
+<body>
+
+<div class="progress-bar no-print"><div class="progress-fill" id="prog"></div></div>
+<button class="print-btn no-print" onclick="window.print()">⎙ Cetak / PDF</button>
+<button class="back-to-top no-print" id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Kembali ke atas">↑</button>
+
+<!-- ============ COVER ============ -->
+<div class="cover" id="top">
+  <div class="cover-flame">🔥</div>
+  <div class="cover-pretitle">Reading Companion · Buku 2</div>
+  <h1 class="cover-title">The Covenant<br><em>of the Torch</em></h1>
+  <div class="cover-author">Abraham Park</div>
+  <div class="cover-divider">
+    <span class="cover-divider-dot"></span>
+    <span class="cover-divider-dot"></span>
+    <span class="cover-divider-dot"></span>
+  </div>
+  <p class="cover-desc">Bukan untuk menggantikan buku. Untuk menemani. Setiap bab: satu peta argumen, tiga pertanyaan sebelum membaca, satu pertanyaan penghenti setelah membaca.</p>
+  <nav class="cover-nav no-print">
+    <a href="index.html">← Beranda</a>
+    <a href="covenant-of-the-torch.html" class="primary">↗ Perjanjian Obor</a>
+    <a href="42-camps.html" class="primary">↗ 42 Kemah</a>
+    <a href="#park">Tentang Park</a>
+    <a href="#howto">Cara Pakai</a>
+    <a href="#part1">Bagian 1</a>
+    <a href="#part2">Bagian 2</a>
+    <a href="#part3">Bagian 3</a>
+    <a href="#part4">Bagian 4</a>
+    <a href="#part5">Bagian 5</a>
+  </nav>
+</div>
+
+<!-- ============ PARK SECTION ============ -->
+<div class="park-section" id="park">
+  <span class="section-eyebrow">Sebelum kamu mulai membaca</span>
+  <h2>Siapa Abraham Park — dan apa yang mendorong buku ini</h2>
+
+  <p class="park-body">Buku kedua ini bisa dengan mudah dibaca sebagai riset sejarah — analisis kronologis tentang perjanjian Allah dengan Abraham dan pengenapannya selama 692 tahun. Tapi jika kamu membacanya seperti itu, kamu akan melewatkan apa yang paling penting di dalamnya.</p>
+
+  <div class="park-pull">"Untuk beberapa dekade, saya berlutut dalam doa dan bergumul dengan perjanjian obor ini, meneliti kronologinya dan mempelajari proses pengenapannya secara mendalam."</div>
+
+  <p class="park-body">Park tidak menulis ini dari perpustakaan. Ia menulisnya dari pengalaman panjang bergumul bersama teks — sampai teks itu mulai berbicara tentang kesetiaan Allah yang tidak tergoyang oleh waktu, penantian, atau bahkan ketidaksetiaan manusia.</p>
+
+  <p class="park-body">Buku pertama bertanya: "Di jalur mana kamu berjalan?" Buku ini bertanya sesuatu yang lebih dalam, yang lebih dekat dengan kehidupan sehari-hari: <em>Apakah kamu percaya Allah menepati janji-Nya — ketika semua bukti berkata sebaliknya? Ketika 400 tahun berlalu tanpa jawaban?</em></p>
+
+  <div class="park-timeline">
+    <div class="pt-item">
+      <span class="pt-year">2082 SM</span>
+      <span class="pt-text">Allah membuat perjanjian dengan Abraham dalam kegelapan malam — tabung asap dan obor api melewati potongan-potongan daging. Perjanjian sepihak. Bukan apa yang harus Abraham lakukan, tapi apa yang Allah jamin.</span>
+    </div>
+    <div class="pt-item">
+      <span class="pt-year">1882 SM</span>
+      <span class="pt-text">Keturunan Abraham masuk Mesir. 400 tahun dalam perbudakan dimulai. Tidak ada suara dari surga. Tidak ada tanda bahwa Allah masih mengingat perjanjian-Nya.</span>
+    </div>
+    <div class="pt-item">
+      <span class="pt-year">1446 SM</span>
+      <span class="pt-text">"Allah mendengar rintihan mereka; dan Allah mengingat perjanjian-Nya." (Keluaran 2:24). Satu kalimat yang menghantui seluruh buku ini — Allah tidak pernah lupa.</span>
+    </div>
+    <div class="pt-item">
+      <span class="pt-year">1390 SM</span>
+      <span class="pt-text">Tulang Yusuf dikuburkan di Sikhem. Janji kepada Abraham digenapi. 692 tahun setelah perjanjian obor itu dibuat — tidak ada satu kata pun yang jatuh ke tanah.</span>
+    </div>
+  </div>
+
+  <p class="park-body">Park menghabiskan bagian terpanjang buku ini bukan pada argumen teologis, tapi pada detail perjalanan: 42 nama kemah di padang gurun, arti setiap nama, apa yang terjadi di sana. Karena menurutnya, dalam setiap langkah perjalanan itu ada bukti bahwa Allah hadir.</p>
+
+  <div class="park-closing-quote">
+    Baca buku ini seperti seseorang yang sedang menunggu jawaban dari Allah — dan ingin tahu apakah orang lain pernah menunggu selama ini, dan apakah Allah akhirnya datang. Pertanyaannya bukan <em>"apakah kronologi ini akurat?"</em> Pertanyaannya adalah <em>"apakah Allah yang seperti ini adalah Allah yang bisa aku percayai?"</em>
+    <cite>Catatan editorial — Reading Companion ini</cite>
+  </div>
+</div>
+
+<!-- ============ HOW TO USE ============ -->
+<div class="howto" id="howto">
+  <span class="section-eyebrow">Cara Menggunakan</span>
+  <h2>Companion, bukan pengganti</h2>
+  <p>Park menulis dengan kedalaman yang tidak bisa diringkas. Companion ini dirancang untuk <em>dibuka bersamaan</em> dengan buku — bukan dibaca sendirian.</p>
+  <p>Setiap bab punya tiga lapisan: peta visual argumen Park, tiga pertanyaan orientasi <em>sebelum</em> membaca, dan satu pertanyaan penghenti <em>setelah</em> membaca yang bersifat personal.</p>
+  <div class="howto-icons">
+    <div class="howto-icon-box">
+      <span class="howto-icon">◈</span>
+      <span class="howto-icon-title">Sebelum Membaca</span>
+      <div class="howto-icon-text">Buka bagian orientasi. Baca 3 pertanyaan. Biarkan mereka membangun rasa ingin tahu — bukan menjawab lebih dulu.</div>
+    </div>
+    <div class="howto-icon-box">
+      <span class="howto-icon">⊕</span>
+      <span class="howto-icon-title">Saat Membaca</span>
+      <div class="howto-icon-text">Lihat diagram argumen sebagai panduan arah. Ini peta — bukan ringkasan. Park-lah yang menceritakan isinya.</div>
+    </div>
+    <div class="howto-icon-box">
+      <span class="howto-icon">✦</span>
+      <span class="howto-icon-title">Setelah Membaca</span>
+      <div class="howto-icon-text">Baca pertanyaan penghenti. Jangan terburu-buru menjawab. Ini undangan untuk diam sebentar bersama apa yang baru kamu baca.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PART 1 ============ -->
+<div id="part1" class="part-header">
+  <span class="part-label">Bagian Pertama</span>
+  <h2 class="part-title">Perjanjian Obor dan Administrasi Allah dalam Sejarah Penebusan</h2>
+  <p class="part-thesis">Park meletakkan fondasi: seluruh buku ini adalah tentang Kristus sebagai pusat sejarah penebusan, dan perjanjian sebagai cara Allah bekerja di dalam waktu.</p>
+</div>
+
+<button class="expand-all-btn no-print" onclick="expandPart('p1')">Buka semua bab — Bagian 1</button>
+
+<div class="chapter-block" data-part="p1">
+  <div class="chapter-card" id="c1">
+    <div class="ch-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleChapter('c1')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleChapter('c1')}">
+      <div class="ch-num">1</div>
+      <div class="ch-header-text">
+        <div class="ch-tag">Bagian 1 · Bab 1</div>
+        <div class="ch-title">Yesus Kristus, Pusat Administrasi Penebusan Allah</div>
+        <div class="ch-park-aim">Park memulai bukan dengan Abraham, tapi dengan Kristus — karena seluruh perjanjian obor, seluruh 692 tahun itu, adalah tentang Dia.</div>
+      </div>
+      <div class="ch-chev">▾</div>
+    </div>
+    <div class="ch-body">
+      <div class="ch-inner">
+        <span class="diagram-label">Peta Argumen</span>
+        <div class="diagram-svg-wrap">
+          <svg viewBox="0 0 680 160" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="680" height="160" fill="#0f0d12"/>
+            <!-- box 1: kejatuhan -->
+            <rect x="10" y="35" width="150" height="90" rx="2" fill="rgba(196,98,45,0.08)" stroke="rgba(196,98,45,0.3)" stroke-width="1"/>
+            <text x="85" y="58" text-anchor="middle" font-size="10" fill="#c4622d">Titik awal</text>
+            <text x="85" y="76" text-anchor="middle" font-size="12" fill="#d4c9b0">Adam jatuh</text>
+            <text x="85" y="93" text-anchor="middle" font-size="11" fill="#8a7e6e">→ diusir dari Eden</text>
+            <text x="85" y="110" text-anchor="middle" font-size="11" fill="#8a7e6e">manusia butuh penebusan</text>
+            <line x1="160" y1="80" x2="205" y2="80" stroke="rgba(196,98,45,0.4)" stroke-width="1.5" marker-end="url(#a1)"/>
+            <!-- box 2: kristus -->
+            <rect x="205" y="30" width="175" height="100" rx="2" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+            <text x="292" y="54" text-anchor="middle" font-size="10" fill="#c9a84c">Satu-satunya jalan</text>
+            <text x="292" y="73" text-anchor="middle" font-size="13" fill="#e8c97a" font-style="italic">Yesus Kristus</text>
+            <text x="292" y="92" text-anchor="middle" font-size="11" fill="#d4c9b0">salib → darah</text>
+            <text x="292" y="109" text-anchor="middle" font-size="11" fill="#8a7e6e">→ pendamaian sempurna</text>
+            <line x1="380" y1="80" x2="420" y2="80" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" marker-end="url(#a1)"/>
+            <!-- box 3: misteri + implikasi -->
+            <rect x="420" y="30" width="245" height="100" rx="2" fill="rgba(196,98,45,0.06)" stroke="rgba(196,98,45,0.25)" stroke-width="1"/>
+            <text x="542" y="54" text-anchor="middle" font-size="10" fill="#c4622d">Misteri tersembunyi — kini dinyatakan</text>
+            <text x="542" y="71" text-anchor="middle" font-size="11" fill="#8a7e6e">Kol 1:26–27: Kristus di dalam kamu</text>
+            <text x="542" y="89" text-anchor="middle" font-size="11" fill="#d4c9b0">Implikasi: seluruh 692 tahun ini</text>
+            <text x="542" y="106" text-anchor="middle" font-size="12" fill="#e8c97a" font-style="italic">berputar pada Kristus</text>
+            <defs><marker id="a1" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="rgba(196,98,45,0.5)"/></marker></defs>
+          </svg>
+        </div>
+        <div class="ch-divider"></div>
+        <span class="q-section-label">Sebelum membaca · Tiga pertanyaan orientasi</span>
+        <div class="questions-before">
+          <div class="q-item"><div class="q-dot before">1</div><div class="q-text">Mengapa Park memulai buku tentang perjanjian Abraham dengan Kristus — bukan dengan Abraham sendiri? Apa yang ingin ia katakan tentang cara membaca Perjanjian Lama?</div></div>
+          <div class="q-item"><div class="q-dot before">2</div><div class="q-text">Kata "administrasi" (atau "dispensasi") muncul berkali-kali. <strong>Apa artinya Allah punya "administrasi" dalam sejarah?</strong> Apa bedanya dengan "Allah mengendalikan segalanya"?</div></div>
+          <div class="q-item"><div class="q-dot before">3</div><div class="q-text">Jika seluruh sejarah Alkitab adalah tentang Kristus — apa artinya kisah Abraham, perbudakan Mesir, dan perjalanan padang gurun bagi kita yang hidup setelah Kristus datang?</div></div>
+        </div>
+        <div class="q-after-box">
+          <span class="q-section-label after">Setelah membaca · Pertanyaan penghenti</span>
+          <div class="reflection-prompt"><strong>Di mana dalam hidupmu</strong> kamu paling kesulitan melihat Allah bekerja — dan bagaimana cara Park melihat sejarah bisa mengubah cara kamu melihat titik itu?</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="chapter-block" data-part="p1">
+  <div class="chapter-card" id="c2">
+    <div class="ch-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleChapter('c2')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleChapter('c2')}">
+      <div class="ch-num">2</div>
+      <div class="ch-header-text">
+        <div class="ch-tag">Bagian 1 · Bab 2</div>
+        <div class="ch-title">Administrasi Penebusan Allah dan Perjanjian</div>
+        <div class="ch-park-aim">Park mendefinisikan perjanjian — bukan sekadar kontrak, tapi inisiatif sepihak Allah yang membawa jaminan. Tiga tipe perjanjian (Karya, Penebusan, Kasih Karunia) dan bagaimana semuanya berpusat pada satu tema.</div>
+      </div>
+      <div class="ch-chev">▾</div>
+    </div>
+    <div class="ch-body">
+      <div class="ch-inner">
+        <span class="diagram-label">Peta Argumen</span>
+        <div class="diagram-svg-wrap">
+          <svg viewBox="0 0 680 170" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="680" height="170" fill="#0f0d12"/>
+            <!-- box 1: 3 tipe perjanjian -->
+            <rect x="10" y="20" width="155" height="130" rx="2" fill="rgba(196,98,45,0.06)" stroke="rgba(196,98,45,0.25)" stroke-width="1"/>
+            <text x="87" y="44" text-anchor="middle" font-size="10" fill="#c4622d">3 Tipe Perjanjian</text>
+            <text x="87" y="63" text-anchor="middle" font-size="11" fill="#8a7e6e">① Perjanjian Karya</text>
+            <text x="87" y="79" text-anchor="middle" font-size="10" fill="#5a5048">(Adam — gagal)</text>
+            <text x="87" y="98" text-anchor="middle" font-size="11" fill="#8a7e6e">② Perjanjian Penebusan</text>
+            <text x="87" y="114" text-anchor="middle" font-size="10" fill="#5a5048">(Allah &amp; Kristus)</text>
+            <text x="87" y="133" text-anchor="middle" font-size="11" fill="#d4c9b0">③ Perjanjian Kasih Karunia</text>
+            <text x="87" y="147" text-anchor="middle" font-size="10" fill="#8a7e6e">(Allah &amp; manusia jatuh)</text>
+            <line x1="165" y1="85" x2="210" y2="85" stroke="rgba(196,98,45,0.4)" stroke-width="1.5" marker-end="url(#a2)"/>
+            <!-- box 2: karakteristik -->
+            <rect x="210" y="40" width="175" height="90" rx="2" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.25)" stroke-width="1"/>
+            <text x="297" y="63" text-anchor="middle" font-size="10" fill="#c9a84c">Karakteristik khas</text>
+            <text x="297" y="82" text-anchor="middle" font-size="12" fill="#d4c9b0">Sepihak — inisiatif Allah</text>
+            <text x="297" y="99" text-anchor="middle" font-size="11" fill="#8a7e6e">kekal — tidak bisa dibatalkan</text>
+            <text x="297" y="116" text-anchor="middle" font-size="11" fill="#8a7e6e">progresif — semakin jelas</text>
+            <line x1="385" y1="85" x2="425" y2="85" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" marker-end="url(#a2)"/>
+            <!-- box 3: puncak -->
+            <rect x="425" y="35" width="240" height="100" rx="2" fill="rgba(196,98,45,0.08)" stroke="rgba(196,98,45,0.3)" stroke-width="1"/>
+            <text x="545" y="59" text-anchor="middle" font-size="10" fill="#c4622d">Manifestasi paling jelas</text>
+            <text x="545" y="78" text-anchor="middle" font-size="12" fill="#d4c9b0">Perjanjian kasih karunia</text>
+            <text x="545" y="95" text-anchor="middle" font-size="13" fill="#e8c97a" font-style="italic">→ Perjanjian Obor</text>
+            <text x="545" y="113" text-anchor="middle" font-size="11" fill="#8a7e6e">Kejadian 15 — paling eksplisit</text>
+            <text x="545" y="127" text-anchor="middle" font-size="10" fill="#5a5048">menguraikan rencana penebusan Allah</text>
+            <defs><marker id="a2" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="rgba(196,98,45,0.5)"/></marker></defs>
+          </svg>
+        </div>
+        <div class="ch-divider"></div>
+        <span class="q-section-label">Sebelum membaca · Tiga pertanyaan orientasi</span>
+        <div class="questions-before">
+          <div class="q-item"><div class="q-dot before">1</div><div class="q-text">Apa bedanya perjanjian dengan janji biasa? Mengapa Park menekankan bahwa perjanjian Allah bersifat "sepihak" — tidak bergantung pada respons manusia?</div></div>
+          <div class="q-item"><div class="q-dot before">2</div><div class="q-text"><strong>Setiap perjanjian membawa "revelasi yang semakin ekspansif."</strong> Apa artinya Allah menyatakan diri-Nya secara progresif — bukan sekaligus dari awal?</div></div>
+          <div class="q-item"><div class="q-dot before">3</div><div class="q-text">Jika Allah membuat perjanjian yang tidak bergantung pada kesetiaan manusia — mengapa ketidaksetiaan Israel tetap punya konsekuensi serius?</div></div>
+        </div>
+        <div class="q-after-box">
+          <span class="q-section-label after">Setelah membaca · Pertanyaan penghenti</span>
+          <div class="reflection-prompt">Perjanjian Allah bersifat sepihak — keselamatanmu tidak bergantung pada konsistensimu. <strong>Bagaimana pemahaman ini mengubah cara kamu memandang kegagalan spiritualmu sendiri?</strong></div>
+        </div>
+        <div class="tool-links no-print">
+          <span class="tool-links-label">Tool yang relevan untuk bab ini</span>
+          <div class="tool-links-row">
+            <a href="part1-theology-diagram.html" class="tool-link-btn"><span class="tl-icon">✝</span><span class="tl-text">Struktur Teologi Bagian 1<span class="tl-sub">Diagram interaktif — 7 ucapan salib & 3 perjanjian</span></span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PART 2 ============ -->
+<div id="part2" class="part-header">
+  <span class="part-label">Bagian Kedua</span>
+  <h2 class="part-title">Perjanjian Obor dan Empat Generasi</h2>
+  <p class="part-thesis">Park masuk ke inti: isi perjanjian Kejadian 15, kapan ia diratifikasi, dan apa artinya "dalam generasi keempat mereka akan kembali."</p>
+</div>
+
+<button class="expand-all-btn no-print" onclick="expandPart('p2')">Buka semua bab — Bagian 2</button>
+
+<div class="chapter-block" data-part="p2">
+  <div class="chapter-card" id="c3">
+    <div class="ch-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleChapter('c3')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleChapter('c3')}">
+      <div class="ch-num">3</div>
+      <div class="ch-header-text">
+        <div class="ch-tag">Bagian 2 · Bab 3</div>
+        <div class="ch-title">Isi dan Konfirmasi Perjanjian</div>
+        <div class="ch-park-aim">Apa yang benar-benar terjadi di Kejadian 15. Dua simbol dengan makna berbeda: tungku asap (penderitaan Israel = proses pemurnian seperti emas) dan obor api (kehadiran dan jaminan Allah). Tujuh konfirmasi perjanjian. Kesetiaan Allah sebagai dasar — bukan kesetiaan Abraham.</div>
+      </div>
+      <div class="ch-chev">▾</div>
+    </div>
+    <div class="ch-body">
+      <div class="ch-inner">
+        <span class="diagram-label">Peta Argumen</span>
+        <div class="diagram-svg-wrap">
+          <svg viewBox="0 0 680 200" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="680" height="200" fill="#0f0d12"/>
+            <!-- box 1: two symbols -->
+            <rect x="10" y="20" width="180" height="160" rx="2" fill="rgba(196,98,45,0.1)" stroke="rgba(196,98,45,0.35)" stroke-width="1"/>
+            <text x="100" y="42" text-anchor="middle" font-size="10" fill="#c4622d">Dua Simbol — Kej 15:17</text>
+            <text x="100" y="60" text-anchor="middle" font-size="11" fill="#e8c97a">① Tungku Asap</text>
+            <text x="100" y="77" text-anchor="middle" font-size="10" fill="#8a7e6e">penderitaan Israel =</text>
+            <text x="100" y="92" text-anchor="middle" font-size="10" fill="#8a7e6e">proses pemurnian emas</text>
+            <text x="100" y="110" text-anchor="middle" font-size="11" fill="#e8c97a">② Obor Api</text>
+            <text x="100" y="127" text-anchor="middle" font-size="10" fill="#8a7e6e">kehadiran + jaminan Allah</text>
+            <text x="100" y="142" text-anchor="middle" font-size="10" fill="#8a7e6e">melewati potongan hewan</text>
+            <text x="100" y="160" text-anchor="middle" font-size="10" fill="#5a5048">Hanya Allah yang berjalan</text>
+            <line x1="190" y1="100" x2="225" y2="100" stroke="rgba(196,98,45,0.4)" stroke-width="1.5" marker-end="url(#a3)"/>
+            <rect x="225" y="30" width="165" height="140" rx="2" fill="rgba(201,168,76,0.06)" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+            <text x="307" y="52" text-anchor="middle" font-size="10" fill="#c9a84c">7 Konfirmasi dengan Abraham</text>
+            <text x="307" y="69" text-anchor="middle" font-size="10" fill="#8a7e6e">① Kej 12:1–3 · ② Kej 12:7</text>
+            <text x="307" y="84" text-anchor="middle" font-size="10" fill="#8a7e6e">③ Kej 13:15–18</text>
+            <text x="307" y="99" text-anchor="middle" font-size="11" fill="#e8c97a">④ Kej 15 — Perjanjian Obor</text>
+            <text x="307" y="114" text-anchor="middle" font-size="10" fill="#8a7e6e">⑤ Kej 17 · ⑥ Kej 18:10</text>
+            <text x="307" y="129" text-anchor="middle" font-size="10" fill="#8a7e6e">⑦ Kej 22:15–18 (final)</text>
+            <text x="307" y="148" text-anchor="middle" font-size="10" fill="#5a5048">semua kepada Abraham saja</text>
+            <line x1="390" y1="100" x2="425" y2="100" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" marker-end="url(#a3)"/>
+            <rect x="425" y="40" width="240" height="120" rx="2" fill="rgba(196,98,45,0.06)" stroke="rgba(196,98,45,0.25)" stroke-width="1"/>
+            <text x="545" y="64" text-anchor="middle" font-size="10" fill="#c4622d">Kesimpulan Park</text>
+            <text x="545" y="82" text-anchor="middle" font-size="12" fill="#d4c9b0">Allah sendiri yang berjalan</text>
+            <text x="545" y="99" text-anchor="middle" font-size="12" fill="#d4c9b0">melewati potongan — Ia</text>
+            <text x="545" y="116" text-anchor="middle" font-size="12" fill="#e8c97a" font-style="italic">menanggung konsekuensinya</text>
+            <text x="545" y="133" text-anchor="middle" font-size="10" fill="#5a5048">bukan tergantung kesetiaan Abraham</text>
+            <defs><marker id="a3" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="rgba(196,98,45,0.5)"/></marker></defs>
+          </svg>
+        </div>
+        <div class="ch-divider"></div>
+        <div class="tool-links no-print">
+          <span class="tool-links-label">Tool yang relevan untuk bab ini</span>
+          <div class="tool-links-row">
+            <a href="covenant-of-the-torch.html" class="tool-link-btn"><span class="tl-icon">🔥</span><span class="tl-text">Perjanjian Obor<span class="tl-sub">Visualisasi Kejadian 15 interaktif</span></span></a>
+          </div>
+        </div>
+        <div class="ch-divider"></div>
+        <span class="q-section-label">Sebelum membaca · Tiga pertanyaan orientasi</span>
+        <div class="questions-before">
+          <div class="q-item"><div class="q-dot before">1</div><div class="q-text">Dalam ritual perjanjian kuno, kedua pihak berjalan melewati hewan yang dipotong — artinya: "biarlah aku seperti ini jika aku melanggar janji." Tapi di Kejadian 15, hanya Allah yang berjalan. Apa artinya?</div></div>
+          <div class="q-item"><div class="q-dot before">2</div><div class="q-text">Kata Ibrani <em>berith</em> dan Yunani <em>diatheke</em> keduanya diterjemahkan "perjanjian" — tapi maknanya berbeda secara halus. <strong>Apa yang hilang jika kita hanya membaca terjemahan tanpa melihat kata aslinya?</strong></div></div>
+          <div class="q-item"><div class="q-dot before">3</div><div class="q-text">Abraham tertidur saat perjanjian dibuat. Ia tidak sadar. Ia tidak bisa menandatangani apapun. Apa yang dikatakan fakta ini tentang dasar keselamatan kita?</div></div>
+        </div>
+        <div class="q-after-box">
+          <span class="q-section-label after">Setelah membaca · Pertanyaan penghenti</span>
+          <div class="reflection-prompt">Jika Allah sendiri yang menanggung konsekuensi perjanjian — <strong>apa yang paling sering membuat kamu merasa bahwa hubunganmu dengan Allah bergantung pada performa spiritualmu?</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="chapter-block" data-part="p2">
+  <div class="chapter-card" id="c4">
+    <div class="ch-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleChapter('c4')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleChapter('c4')}">
+      <div class="ch-num">4</div>
+      <div class="ch-header-text">
+        <div class="ch-tag">Bagian 2 · Bab 4</div>
+        <div class="ch-title">Waktu Ratifikasi Perjanjian</div>
+        <div class="ch-park-aim">Park menghitung mundur: kapan tepatnya perjanjian obor dibuat? Kronologi yang presisi — dan mengapa ketepatan angka ini penting bagi iman, bukan sekadar akademis.</div>
+      </div>
+      <div class="ch-chev">▾</div>
+    </div>
+    <div class="ch-body">
+      <div class="ch-inner">
+        <span class="diagram-label">Peta Argumen</span>
+        <div class="diagram-svg-wrap">
+          <svg viewBox="0 0 680 140" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="680" height="140" fill="#0f0d12"/>
+            <rect x="20" y="35" width="130" height="70" rx="2" fill="rgba(201,168,76,0.06)" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+            <text x="85" y="62" text-anchor="middle" font-size="10" fill="#c9a84c">Keluaran terjadi</text>
+            <text x="85" y="80" text-anchor="middle" font-size="13" fill="#e8c97a" font-weight="bold">1446 SM</text>
+            <text x="85" y="97" text-anchor="middle" font-size="11" fill="#8a7e6e">1 Raj 6:1 → mundur</text>
+            <line x1="150" y1="70" x2="200" y2="70" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" marker-end="url(#a4)"/>
+            <rect x="200" y="35" width="150" height="70" rx="2" fill="rgba(196,98,45,0.08)" stroke="rgba(196,98,45,0.25)" stroke-width="1"/>
+            <text x="275" y="62" text-anchor="middle" font-size="10" fill="#c4622d">Perjanjian dibuat</text>
+            <text x="275" y="80" text-anchor="middle" font-size="13" fill="#e8843a" font-weight="bold">2082 SM</text>
+            <text x="275" y="97" text-anchor="middle" font-size="11" fill="#8a7e6e">636 tahun sebelum Keluaran</text>
+            <line x1="350" y1="70" x2="400" y2="70" stroke="rgba(196,98,45,0.4)" stroke-width="1.5" marker-end="url(#a4)"/>
+            <rect x="400" y="35" width="250" height="70" rx="2" fill="rgba(201,168,76,0.06)" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+            <text x="525" y="58" text-anchor="middle" font-size="10" fill="#c9a84c">Digenapi ketika tulang Yusuf</text>
+            <text x="525" y="76" text-anchor="middle" font-size="11" fill="#d4c9b0">dikuburkan di Sikhem</text>
+            <text x="525" y="94" text-anchor="middle" font-size="13" fill="#e8c97a" font-weight="bold">1390 SM</text>
+            <text x="525" y="111" text-anchor="middle" font-size="11" fill="#8a7e6e">692 tahun kemudian</text>
+            <defs><marker id="a4" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="rgba(201,168,76,0.5)"/></marker></defs>
+          </svg>
+        </div>
+        <div class="ch-divider"></div>
+        <span class="q-section-label">Sebelum membaca · Tiga pertanyaan orientasi</span>
+        <div class="questions-before">
+          <div class="q-item"><div class="q-dot before">1</div><div class="q-text">Mengapa Park menghabiskan waktu untuk menghitung angka-angka ini? Apakah presisi kronologis ini sekadar akademis — atau ada alasan teologis yang lebih dalam?</div></div>
+          <div class="q-item"><div class="q-dot before">2</div><div class="q-text"><strong>Jika kamu tahu bahwa suatu janji akan digenapi dalam tepat 692 tahun — tapi kamu tidak tahu bagaimana — bagaimana kamu akan hidup selama menunggu?</strong></div></div>
+          <div class="q-item"><div class="q-dot before">3</div><div class="q-text">Park menggunakan 1 Raja-raja 6:1 ("480 tahun setelah Keluaran, Solomon membangun Bait Allah") sebagai titik awal perhitungan mundur untuk menetapkan tahun 1446 SM. <strong>Mengapa argumen berbasis teks Alkitab sendiri ini lebih kuat daripada argumen dari data arkeologi saja?</strong></div></div>
+        </div>
+        <div class="q-after-box">
+          <span class="q-section-label after">Setelah membaca · Pertanyaan penghenti</span>
+          <div class="reflection-prompt">Ada janji Allah yang kamu sudah tunggu. <strong>Berapa lama sudah kamu menunggu — dan apa yang membuat kamu tetap menunggu (atau berhenti)?</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="chapter-block" data-part="p2">
+  <div class="chapter-card" id="c5">
+    <div class="ch-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleChapter('c5')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleChapter('c5')}">
+      <div class="ch-num">5</div>
+      <div class="ch-header-text">
+        <div class="ch-tag">Bagian 2 · Bab 5</div>
+        <div class="ch-title">Makna Nubuat "Dalam Generasi Keempat Mereka Akan Kembali"</div>
+        <div class="ch-park-aim">400 tahun ≠ empat generasi — Park menolak pandangan mayoritas yang menyamakannya. Satu "generasi" (<em>dor</em> dalam Ibrani) bukan umur hidup manusia, tapi interval antar-kelahiran (~30 tahun). Dua angka ini adalah dua nubuat yang berbeda, bukan satu hal yang dinyatakan dua cara.</div>
+      </div>
+      <div class="ch-chev">▾</div>
+    </div>
+    <div class="ch-body">
+      <div class="ch-inner">
+        <span class="diagram-label">Peta Argumen</span>
+        <div class="diagram-svg-wrap">
+          <svg viewBox="0 0 680 160" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="680" height="160" fill="#0f0d12"/>
+            <rect x="20" y="40" width="140" height="80" rx="2" fill="rgba(196,98,45,0.08)" stroke="rgba(196,98,45,0.3)" stroke-width="1"/>
+            <text x="90" y="66" text-anchor="middle" font-size="10" fill="#c4622d">Pertanyaan</text>
+            <text x="90" y="84" text-anchor="middle" font-size="12" fill="#d4c9b0">400 tahun =</text>
+            <text x="90" y="101" text-anchor="middle" font-size="12" fill="#d4c9b0">4 generasi?</text>
+            <text x="90" y="115" text-anchor="middle" font-size="11" fill="#8a7e6e">Gen 15:13 vs 15:16</text>
+            <line x1="160" y1="80" x2="210" y2="80" stroke="rgba(196,98,45,0.4)" stroke-width="1.5" marker-end="url(#a5)"/>
+            <rect x="210" y="35" width="160" height="90" rx="2" fill="rgba(201,168,76,0.06)" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+            <text x="290" y="60" text-anchor="middle" font-size="10" fill="#c9a84c">Argumen Park</text>
+            <text x="290" y="79" text-anchor="middle" font-size="12" fill="#d4c9b0">400 tahun ≠ 4 generasi</text>
+            <text x="290" y="97" text-anchor="middle" font-size="11" fill="#8a7e6e">dua nubuat berbeda</text>
+            <text x="290" y="113" text-anchor="middle" font-size="10" fill="#5a5048">1 generasi ≈ 30 thn, bukan 100</text>
+            <line x1="370" y1="80" x2="420" y2="80" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" marker-end="url(#a5)"/>
+            <rect x="420" y="40" width="230" height="80" rx="2" fill="rgba(196,98,45,0.06)" stroke="rgba(196,98,45,0.25)" stroke-width="1"/>
+            <text x="535" y="66" text-anchor="middle" font-size="10" fill="#c4622d">Implikasi</text>
+            <text x="535" y="85" text-anchor="middle" font-size="12" fill="#d4c9b0">4 generasi: Abraham</text>
+            <text x="535" y="103" text-anchor="middle" font-size="12" fill="#d4c9b0">Ishak · Yakub · Yusuf</text>
+            <defs><marker id="a5" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="rgba(196,98,45,0.5)"/></marker></defs>
+          </svg>
+        </div>
+        <div class="ch-divider"></div>
+        <span class="q-section-label">Sebelum membaca · Tiga pertanyaan orientasi</span>
+        <div class="questions-before">
+          <div class="q-item"><div class="q-dot before">1</div><div class="q-text">Kata "generasi" dalam Alkitab tidak selalu berarti satu rentang hidup manusia. Mengapa konteks budaya dan teologis penting untuk memahami angka-angka seperti ini?</div></div>
+          <div class="q-item"><div class="q-dot before">2</div><div class="q-text">Park berargumen bahwa kata <em>dor</em> dalam bahasa Ibrani berarti interval antar-kelahiran (~30 tahun), bukan umur hidup manusia. <strong>Jika 400 tahun dan empat generasi adalah dua nubuat yang berbeda — bukan satu hal — apa implikasinya bagi cara kita membaca nubuat Alkitab secara umum?</strong></div></div>
+          <div class="q-item"><div class="q-dot before">3</div><div class="q-text">Park berargumen bahwa kronologi yang presisi memverifikasi keandalan Alkitab dalam pikiran rasional. Apakah kamu setuju? Apakah angka-angka seperti ini memperkuat imanmu, atau justru memunculkan pertanyaan?</div></div>
+        </div>
+        <div class="q-after-box">
+          <span class="q-section-label after">Setelah membaca · Pertanyaan penghenti</span>
+          <div class="reflection-prompt">Abraham adalah generasi pertama — ia tidak melihat penggenapan janjinya sendiri. <strong>Apakah kamu bisa berdamai dengan kemungkinan bahwa sebagian dari janji Allah atas hidupmu mungkin digenapi melalui keturunanmu, bukan dalam hidupmu?</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="chapter-block" data-part="p2">
+  <div class="chapter-card" id="c6">
+    <div class="ch-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleChapter('c6')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleChapter('c6')}">
+      <div class="ch-num">6</div>
+      <div class="ch-header-text">
+        <div class="ch-tag">Bagian 2 · Bab 6</div>
+        <div class="ch-title">Titik Awal Empat Generasi</div>
+        <div class="ch-park-aim">Dua pandangan yang berbeda tentang dari mana empat generasi dihitung — dan mengapa Park memilih yang dimulai dari Abraham sendiri. Ini bukan debat akademis: ini menentukan siapa "generasi keempat" itu.</div>
+      </div>
+      <div class="ch-chev">▾</div>
+    </div>
+    <div class="ch-body">
+      <div class="ch-inner">
+        <span class="diagram-label">Peta Argumen</span>
+        <div class="diagram-svg-wrap">
+          <svg viewBox="0 0 680 165" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="680" height="165" fill="#0f0d12"/>
+            <!-- two views -->
+            <rect x="20" y="25" width="155" height="55" rx="2" fill="rgba(74,66,64,0.4)" stroke="rgba(74,66,64,0.6)" stroke-width="1"/>
+            <text x="97" y="47" text-anchor="middle" font-size="10" fill="#8a7e6e">Pandangan Umum ✗</text>
+            <text x="97" y="63" text-anchor="middle" font-size="11" fill="#8a7e6e">Mulai dari Mesir</text>
+            <text x="97" y="76" text-anchor="middle" font-size="10" fill="#4a4240">→ Musa = generasi 4 (tidak akurat)</text>
+            <rect x="20" y="90" width="155" height="55" rx="2" fill="rgba(196,98,45,0.1)" stroke="rgba(196,98,45,0.35)" stroke-width="1.5"/>
+            <text x="97" y="112" text-anchor="middle" font-size="10" fill="#c4622d">Pandangan Park</text>
+            <text x="97" y="128" text-anchor="middle" font-size="12" fill="#d4c9b0">Mulai dari Abraham</text>
+            <text x="97" y="143" text-anchor="middle" font-size="12" fill="#e8c97a">→ Yusuf = generasi 4</text>
+            <line x1="175" y1="120" x2="225" y2="100" stroke="rgba(196,98,45,0.5)" stroke-width="1.5" marker-end="url(#a6)"/>
+            <rect x="225" y="50" width="200" height="100" rx="2" fill="rgba(201,168,76,0.06)" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+            <text x="325" y="74" text-anchor="middle" font-size="10" fill="#c9a84c">4 Generasi (Park)</text>
+            <text x="325" y="93" text-anchor="middle" font-size="12" fill="#c4622d">Abraham</text>
+            <text x="325" y="110" text-anchor="middle" font-size="12" fill="#d4c9b0">Ishak → Yakub</text>
+            <text x="325" y="127" text-anchor="middle" font-size="12" fill="#e8c97a">Yusuf ← Generasi ke-4</text>
+            <line x1="425" y1="100" x2="475" y2="100" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" marker-end="url(#a6)"/>
+            <rect x="475" y="65" width="180" height="70" rx="2" fill="rgba(196,98,45,0.08)" stroke="rgba(196,98,45,0.25)" stroke-width="1"/>
+            <text x="565" y="90" text-anchor="middle" font-size="10" fill="#c4622d">Konfirmasi</text>
+            <text x="565" y="108" text-anchor="middle" font-size="11" fill="#d4c9b0">Tulang Yusuf kembali</text>
+            <text x="565" y="124" text-anchor="middle" font-size="11" fill="#8a7e6e">ke Kanaan — Yos 24:32</text>
+            <defs><marker id="a6" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="rgba(201,168,76,0.5)"/></marker></defs>
+          </svg>
+        </div>
+        <div class="ch-divider"></div>
+        <div class="tool-links no-print">
+          <span class="tool-links-label">Tool yang relevan</span>
+          <div class="tool-links-row">
+            <a href="four-generations.html" class="tool-link-btn"><span class="tl-icon">⧖</span><span class="tl-text">Empat Generasi<span class="tl-sub">Timeline Abraham → Yusuf interaktif</span></span></a>
+          </div>
+        </div>
+        <div class="ch-divider"></div>
+        <span class="q-section-label">Sebelum membaca · Tiga pertanyaan orientasi</span>
+        <div class="questions-before">
+          <div class="q-item"><div class="q-dot before">1</div><div class="q-text">Mengapa titik awal penghitungan generasi ini begitu penting? Apa yang berubah dalam pemahaman tentang penggenapan janji jika kita mulai dari Abraham vs mulai dari Mesir?</div></div>
+          <div class="q-item"><div class="q-dot before">2</div><div class="q-text"><strong>Yusuf mati di Mesir — jasadnya tidak pernah dimakamkan di Kanaan semasa hidupnya. Tapi ia minta tulangnya dibawa ketika Israel keluar.</strong> Bagaimana permintaan terakhir ini mencerminkan iman yang luar biasa?</div></div>
+          <div class="q-item"><div class="q-dot before">3</div><div class="q-text">Park mengatakan Yusuf adalah "generasi keempat" yang menggenapkan janji — tapi Yusuf sendiri tidak masuk Kanaan. Bagaimana kamu memahami penggenapan janji yang "hadir sekaligus belum hadir" ini?</div></div>
+        </div>
+        <div class="q-after-box">
+          <span class="q-section-label after">Setelah membaca · Pertanyaan penghenti</span>
+          <div class="reflection-prompt">Yusuf meninggal dengan keyakinan bahwa janji Allah akan digenapi — walaupun ia tidak melihatnya. <strong>Janji apa yang kamu pegang dengan cara yang sama — percaya, meski belum melihat?</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PART 3 ============ -->
+<div id="part3" class="part-header">
+  <span class="part-label">Bagian Ketiga</span>
+  <h2 class="part-title">Sejarah Para Leluhur</h2>
+  <p class="part-thesis">360 tahun dalam empat kehidupan — Abraham, Ishak, Yakub, Yusuf. Satu perjanjian yang diwariskan, kadang dipercaya, sering dikhianati, tapi tidak pernah dibatalkan.</p>
+</div>
+
+<button class="expand-all-btn no-print" onclick="expandPart('p3')">Buka semua bab — Bagian 3</button>
+
+<div class="chapter-block" data-part="p3">
+  <div class="chapter-card" id="c7">
+    <div class="ch-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleChapter('c7')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleChapter('c7')}">
+      <div class="ch-num">7</div>
+      <div class="ch-header-text">
+        <div class="ch-tag">Bagian 3 · Bab 7</div>
+        <div class="ch-title">Sejarah Abraham</div>
+        <div class="ch-park-aim">Dari kelahiran sampai kelahiran Ishak — tujuh momen penting yang membentuk fondasi iman Abraham. Semuanya terhubung ke satu janji yang ia terima di bawah langit berbintang.</div>
+      </div>
+      <div class="ch-chev">▾</div>
+    </div>
+    <div class="ch-body">
+      <div class="ch-inner">
+        <span class="diagram-label">Peta Argumen</span>
+        <div class="diagram-svg-wrap">
+          <svg viewBox="0 0 680 175" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="680" height="175" fill="#0f0d12"/>
+            <!-- 7 momen Abraham dalam Bab 7 -->
+            <text x="340" y="22" text-anchor="middle" font-size="10" fill="#c4622d">7 Momen Abraham — Bab 7 (hingga Kelahiran Ishak)</text>
+            <!-- baris atas: 4 momen -->
+            <rect x="10" y="32" width="142" height="52" rx="2" fill="rgba(196,98,45,0.07)" stroke="rgba(196,98,45,0.25)" stroke-width="1"/>
+            <text x="81" y="52" text-anchor="middle" font-size="10" fill="#c9a84c">① Kelahiran Abraham</text>
+            <text x="81" y="68" text-anchor="middle" font-size="11" fill="#8a7e6e">2166 SM — Ur Kasdim</text>
+            <text x="81" y="80" text-anchor="middle" font-size="10" fill="#5a5048">Kej 11:26</text>
+            <rect x="162" y="32" width="142" height="52" rx="2" fill="rgba(196,98,45,0.07)" stroke="rgba(196,98,45,0.25)" stroke-width="1"/>
+            <text x="233" y="52" text-anchor="middle" font-size="10" fill="#c9a84c">② Panggilan</text>
+            <text x="233" y="68" text-anchor="middle" font-size="11" fill="#8a7e6e">Ur → Kanaan (usia 75)</text>
+            <text x="233" y="80" text-anchor="middle" font-size="10" fill="#5a5048">Kej 12:1–4</text>
+            <rect x="314" y="32" width="145" height="52" rx="2" fill="rgba(196,98,45,0.07)" stroke="rgba(196,98,45,0.25)" stroke-width="1"/>
+            <text x="386" y="52" text-anchor="middle" font-size="10" fill="#c9a84c">③ Perjanjian Obor</text>
+            <text x="386" y="68" text-anchor="middle" font-size="11" fill="#8a7e6e">Usia 84 — 2082 SM</text>
+            <text x="386" y="80" text-anchor="middle" font-size="10" fill="#5a5048">Kej 15</text>
+            <rect x="469" y="32" width="200" height="52" rx="2" fill="rgba(74,66,64,0.4)" stroke="rgba(196,98,45,0.2)" stroke-width="1"/>
+            <text x="569" y="52" text-anchor="middle" font-size="10" fill="#8a7e6e">④ Solusi Hagar</text>
+            <text x="569" y="68" text-anchor="middle" font-size="11" fill="#5a5048">Ketidaksabaran → Ismail</text>
+            <text x="569" y="80" text-anchor="middle" font-size="10" fill="#5a5048">Kej 16 (2081 SM)</text>
+            <!-- baris bawah: 3 momen -->
+            <rect x="80" y="100" width="155" height="60" rx="2" fill="rgba(74,66,64,0.4)" stroke="rgba(74,66,64,0.4)" stroke-width="1"/>
+            <text x="157" y="120" text-anchor="middle" font-size="10" fill="#8a7e6e">⑤ Kelahiran Ismail</text>
+            <text x="157" y="137" text-anchor="middle" font-size="11" fill="#5a5048">Abraham usia 86</text>
+            <text x="157" y="152" text-anchor="middle" font-size="10" fill="#5a5048">Kej 16:16 (2080 SM)</text>
+            <rect x="255" y="100" width="165" height="60" rx="2" fill="rgba(196,98,45,0.07)" stroke="rgba(196,98,45,0.25)" stroke-width="1"/>
+            <text x="337" y="120" text-anchor="middle" font-size="10" fill="#c9a84c">⑥ Perjanjian Sunat</text>
+            <text x="337" y="137" text-anchor="middle" font-size="11" fill="#d4c9b0">Nama diubah → Abraham</text>
+            <text x="337" y="152" text-anchor="middle" font-size="10" fill="#5a5048">Kej 17 (usia 99)</text>
+            <rect x="440" y="100" width="195" height="60" rx="2" fill="rgba(201,168,76,0.1)" stroke="rgba(201,168,76,0.35)" stroke-width="1.5"/>
+            <text x="537" y="120" text-anchor="middle" font-size="10" fill="#c9a84c">⑦ Kelahiran Ishak</text>
+            <text x="537" y="137" text-anchor="middle" font-size="12" fill="#e8c97a">Usia 100 — mustahil</text>
+            <text x="537" y="152" text-anchor="middle" font-size="11" fill="#8a7e6e">secara manusiawi (Kej 21)</text>
+            <defs><marker id="a7" markerWidth="5" markerHeight="5" refX="3" refY="3" orient="auto"><path d="M0,0 L5,3 L0,5 Z" fill="rgba(196,98,45,0.4)"/></marker></defs>
+          </svg>
+        </div>
+        <div class="ch-divider"></div>
+        <div class="tool-links no-print">
+          <span class="tool-links-label">Tool yang relevan</span>
+          <div class="tool-links-row">
+            <a href="four-generations.html" class="tool-link-btn"><span class="tl-icon">⧖</span><span class="tl-text">Empat Generasi<span class="tl-sub">Buka dan zoom ke Abraham</span></span></a>
+          </div>
+        </div>
+        <div class="ch-divider"></div>
+        <span class="q-section-label">Sebelum membaca · Tiga pertanyaan orientasi</span>
+        <div class="questions-before">
+          <div class="q-item"><div class="q-dot before">1</div><div class="q-text">Park menyusun hidup Abraham dalam tujuh momen — dari panggilan sampai kelahiran Ishak. Mengapa ia tidak sekadar menceritakan kronologi, tapi memilih <em>tujuh momen spesifik</em> ini?</div></div>
+          <div class="q-item"><div class="q-dot before">2</div><div class="q-text">Abraham mengambil Hagar sebagai solusi atas ketidaksabaran. <strong>Apa yang "solusi Hagar" ini katakan tentang bagaimana kita merespons ketika janji Allah terasa terlambat?</strong></div></div>
+          <div class="q-item"><div class="q-dot before">3</div><div class="q-text">Ishak lahir ketika Abraham berusia 100 tahun. Apa yang kamu pikirkan tentang waktu Allah — yang memilih menunggu sampai "secara manusiawi sudah mustahil"?</div></div>
+        </div>
+        <div class="q-after-box">
+          <span class="q-section-label after">Setelah membaca · Pertanyaan penghenti</span>
+          <div class="reflection-prompt">Abraham membuat "solusi Hagar" — mencoba membantu Allah menggenapkan janji-Nya dengan cara sendiri. <strong>Apa "solusi Hagar" dalam hidupmu — langkah yang kamu ambil karena kamu tidak sabar menunggu Allah?</strong></div>
+        </div>
+
+        <!-- SLOW GATE -->
+        <div class="slow-gate" id="gate-c7">
+          <div class="slow-gate-header">
+            <span class="gate-icon">🔥</span>
+            <div class="gate-label-wrap">
+              <span class="gate-eyebrow">Pertanyaan yang lebih dalam</span>
+              <div class="gate-question">Pernahkah kamu pernah mengambil "solusi Hagar" — dan apa yang terjadi setelahnya?</div>
+              <div class="gate-sub">Tulis setidaknya beberapa kalimat. Ini hanya untuk dirimu sendiri.</div>
+            </div>
+          </div>
+          <div class="gate-body">
+            <textarea class="gate-textarea" id="gate-ta-c7" placeholder="Ceritakan satu situasi di mana kamu mencoba menggenapkan sendiri apa yang kamu percaya sebagai janji Allah…" oninput="onGateInput('c7', this)"></textarea>
+            <span class="gate-saved" id="gate-saved-c7">✦ Tersimpan</span>
+            <button class="gate-unlock-btn" id="gate-btn-c7" onclick="unlockGate('c7')">Lanjutkan membaca Bab 7 →</button>
+            <div class="gate-unlocked-msg" id="gate-msg-c7">Perjalanan Abraham dimulai dari tempat yang sama — ketidaksabaran, ketakutan, dan solusi sendiri. Tapi Allah tidak meninggalkan Hagar di padang gurun. Dan Ia tidak meninggalkanmu juga.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="chapter-block" data-part="p3">
+  <div class="chapter-card" id="c8">
+    <div class="ch-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleChapter('c8')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleChapter('c8')}">
+      <div class="ch-num">8</div>
+      <div class="ch-header-text">
+        <div class="ch-tag">Bagian 3 · Bab 8</div>
+        <div class="ch-title">Sejarah Ishak</div>
+        <div class="ch-park-aim">Ishak: anak perjanjian yang hampir dikurbankan. Warisan iman yang ia terima dan teruskan — dan mengapa Park menyebutnya sebagai "mata rantai paling tenang" dalam empat generasi.</div>
+      </div>
+      <div class="ch-chev">▾</div>
+    </div>
+    <div class="ch-body">
+      <div class="ch-inner">
+        <span class="diagram-label">Peta Argumen</span>
+        <div class="diagram-svg-wrap">
+          <svg viewBox="0 0 680 140" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="680" height="140" fill="#0f0d12"/>
+            <rect x="20" y="35" width="140" height="70" rx="2" fill="rgba(196,98,45,0.1)" stroke="rgba(196,98,45,0.35)" stroke-width="1"/>
+            <text x="90" y="60" text-anchor="middle" font-size="10" fill="#c4622d">Titik puncak</text>
+            <text x="90" y="78" text-anchor="middle" font-size="12" fill="#d4c9b0" font-style="italic">Moriah — Ishak</text>
+            <text x="90" y="95" text-anchor="middle" font-size="12" fill="#d4c9b0">hampir dikurbankan</text>
+            <line x1="160" y1="70" x2="210" y2="70" stroke="rgba(196,98,45,0.4)" stroke-width="1.5" marker-end="url(#a7)"/>
+            <rect x="210" y="35" width="175" height="70" rx="2" fill="rgba(201,168,76,0.06)" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+            <text x="297" y="60" text-anchor="middle" font-size="10" fill="#c9a84c">Allah menyediakan</text>
+            <text x="297" y="78" text-anchor="middle" font-size="12" fill="#d4c9b0">domba di semak duri</text>
+            <text x="297" y="95" text-anchor="middle" font-size="12" fill="#8a7e6e">→ konfirmasi ke-7 (terakhir)</text>
+            <line x1="385" y1="70" x2="435" y2="70" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" marker-end="url(#a7)"/>
+            <rect x="435" y="35" width="220" height="70" rx="2" fill="rgba(196,98,45,0.06)" stroke="rgba(196,98,45,0.25)" stroke-width="1"/>
+            <text x="545" y="58" text-anchor="middle" font-size="10" fill="#c4622d">Warisan Ishak</text>
+            <text x="545" y="76" text-anchor="middle" font-size="12" fill="#d4c9b0">Meneruskan perjanjian</text>
+            <text x="545" y="93" text-anchor="middle" font-size="12" fill="#d4c9b0">tanpa drama — dengan setia</text>
+            <defs><marker id="a7" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="rgba(196,98,45,0.5)"/></marker></defs>
+          </svg>
+        </div>
+        <div class="ch-divider"></div>
+        <span class="q-section-label">Sebelum membaca · Tiga pertanyaan orientasi</span>
+        <div class="questions-before">
+          <div class="q-item"><div class="q-dot before">1</div><div class="q-text">Ishak sering tampak "pasif" dalam narasi Alkitab — ia tidak berinisiatif seperti Abraham, tidak bergumul seperti Yakub. Tapi Park melihat ini berbeda. Apa yang Park lihat dalam "ketenangan" Ishak?</div></div>
+          <div class="q-item"><div class="q-dot before">2</div><div class="q-text"><strong>Peristiwa Moriah pasti meninggalkan bekas dalam jiwa Ishak.</strong> Bagaimana mungkin seseorang tetap setia kepada Allah setelah hampir dijadikan korban persembahan oleh bapanya sendiri?</div></div>
+          <div class="q-item"><div class="q-dot before">3</div><div class="q-text">Ishak meneruskan perjanjian tanpa banyak konflik — berbeda dari bapanya dan anaknya. Apa nilai dari "kesetiaan yang tidak dramatis" ini dalam sejarah keselamatan?</div></div>
+        </div>
+        <div class="q-after-box">
+          <span class="q-section-label after">Setelah membaca · Pertanyaan penghenti</span>
+          <div class="reflection-prompt">Ada nilai dalam kesetiaan yang tenang dan tidak dramatis — yang tidak viral, tidak terkenal. <strong>Siapa dalam hidupmu yang memainkan peran "Ishak" — setia tanpa sorot lampu — dan sudahkah kamu menghargai mereka?</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="chapter-block" data-part="p3">
+  <div class="chapter-card" id="c9">
+    <div class="ch-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleChapter('c9')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleChapter('c9')}">
+      <div class="ch-num">9</div>
+      <div class="ch-header-text">
+        <div class="ch-tag">Bagian 3 · Bab 9</div>
+        <div class="ch-title">Sejarah Yakub dan Esau</div>
+        <div class="ch-park-aim">Dua bersaudara, satu berkat, dua jalur yang sangat berbeda. Yakub bergumul, menipu, melarikan diri — dan Allah tetap setia kepadanya. Park menunjukkan bahwa perjanjian tidak bergantung pada karakter Yakub.</div>
+      </div>
+      <div class="ch-chev">▾</div>
+    </div>
+    <div class="ch-body">
+      <div class="ch-inner">
+        <span class="diagram-label">Peta Argumen</span>
+        <div class="diagram-svg-wrap">
+          <svg viewBox="0 0 680 175" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="680" height="175" fill="#0f0d12"/>
+            <!-- esau -->
+            <rect x="20" y="20" width="130" height="60" rx="2" fill="rgba(74,66,64,0.4)" stroke="rgba(74,66,64,0.5)" stroke-width="1"/>
+            <text x="85" y="45" text-anchor="middle" font-size="10" fill="#8a7e6e">Esau</text>
+            <text x="85" y="63" text-anchor="middle" font-size="12" fill="#8a7e6e">Menjual hak sulung</text>
+            <text x="85" y="78" text-anchor="middle" font-size="11" fill="#4a4240">→ menolak perjanjian</text>
+            <!-- jacob -->
+            <rect x="20" y="95" width="130" height="60" rx="2" fill="rgba(196,98,45,0.1)" stroke="rgba(196,98,45,0.35)" stroke-width="1"/>
+            <text x="85" y="120" text-anchor="middle" font-size="10" fill="#c4622d">Yakub</text>
+            <text x="85" y="138" text-anchor="middle" font-size="12" fill="#d4c9b0">Memanipulasi berkat</text>
+            <text x="85" y="153" text-anchor="middle" font-size="11" fill="#8a7e6e">tapi menginginkan perjanjian</text>
+            <!-- arrow to peniel -->
+            <line x1="150" y1="125" x2="210" y2="100" stroke="rgba(196,98,45,0.5)" stroke-width="1.5" marker-end="url(#a8)"/>
+            <rect x="210" y="55" width="160" height="90" rx="2" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.25)" stroke-width="1"/>
+            <text x="290" y="80" text-anchor="middle" font-size="10" fill="#c9a84c">Peniel</text>
+            <text x="290" y="98" text-anchor="middle" font-size="12" fill="#d4c9b0">Bergumul dengan Allah</text>
+            <text x="290" y="115" text-anchor="middle" font-size="12" fill="#d4c9b0">→ Israel</text>
+            <text x="290" y="133" text-anchor="middle" font-size="11" fill="#8a7e6e">"yang bergumul dengan Allah"</text>
+            <line x1="370" y1="100" x2="420" y2="100" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" marker-end="url(#a8)"/>
+            <rect x="420" y="60" width="230" height="80" rx="2" fill="rgba(196,98,45,0.06)" stroke="rgba(196,98,45,0.25)" stroke-width="1"/>
+            <text x="535" y="86" text-anchor="middle" font-size="10" fill="#c4622d">Kesimpulan Park</text>
+            <text x="535" y="105" text-anchor="middle" font-size="11" fill="#d4c9b0">Allah memilih Yakub bukan karena</text>
+            <text x="535" y="122" text-anchor="middle" font-size="11" fill="#d4c9b0">karakternya — tapi karena janji-Nya</text>
+            <defs><marker id="a8" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="rgba(196,98,45,0.5)"/></marker></defs>
+          </svg>
+        </div>
+        <div class="ch-divider"></div>
+        <span class="q-section-label">Sebelum membaca · Tiga pertanyaan orientasi</span>
+        <div class="questions-before">
+          <div class="q-item"><div class="q-dot before">1</div><div class="q-text">Yakub mendapatkan berkat melalui penipuan. Esau kehilangan berkat karena ketidakpedulian. <strong>Mengapa Alkitab tidak menghukum Yakub dengan mencabut perjanjian darinya?</strong></div></div>
+          <div class="q-item"><div class="q-dot before">2</div><div class="q-text">Di Peniel, Yakub bergumul dengan Allah sepanjang malam dan menang — tapi dengan pinggul yang cedera. Apa makna dari "kemenangan yang melukai" ini dalam perjalanan iman?</div></div>
+          <div class="q-item"><div class="q-dot before">3</div><div class="q-text">Nama Yakub diubah menjadi Israel — "yang bergumul dengan Allah." Park melihat ini sebagai warisan yang diteruskan ke seluruh bangsa Israel. <strong>Apa artinya iman yang "bergumul" vs iman yang pasif?</strong></div></div>
+        </div>
+        <div class="q-after-box">
+          <span class="q-section-label after">Setelah membaca · Pertanyaan penghenti</span>
+          <div class="reflection-prompt">Yakub bergumul, curang, melarikan diri — tapi ia tidak pernah berhenti menginginkan berkat Allah. <strong>Dalam skala "Esau yang tidak peduli" sampai "Yakub yang bergumul" — di mana kamu saat ini?</strong></div>
+        </div>
+        <div class="tool-links no-print">
+          <span class="tool-links-label">Tool yang relevan untuk bab ini</span>
+          <div class="tool-links-row">
+            <a href="jacob-twelve-sons.html" class="tool-link-btn"><span class="tl-icon">🌿</span><span class="tl-text">12 Anak Yakub<span class="tl-sub">Dari 12 anak jadi 12 suku — warisan yang membentuk Israel</span></span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="chapter-block" data-part="p3">
+  <div class="chapter-card" id="c10">
+    <div class="ch-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleChapter('c10')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleChapter('c10')}">
+      <div class="ch-num">10</div>
+      <div class="ch-header-text">
+        <div class="ch-tag">Bagian 3 · Bab 10</div>
+        <div class="ch-title">Sejarah Yusuf</div>
+        <div class="ch-park-aim">Generasi keempat. 13 tahun pencobaan, penjara, pengasingan — lalu menjadi tangan kanan Firaun. Yusuf adalah ujung penggenapan dari empat generasi janji. Dan tulang-tulangnya adalah segel terakhir perjanjian itu.</div>
+      </div>
+      <div class="ch-chev">▾</div>
+    </div>
+    <div class="ch-body">
+      <div class="ch-inner">
+        <span class="diagram-label">Peta Argumen</span>
+        <div class="diagram-svg-wrap">
+          <svg viewBox="0 0 680 160" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="680" height="160" fill="#0f0d12"/>
+            <!-- trial -->
+            <rect x="20" y="35" width="130" height="90" rx="2" fill="rgba(74,66,64,0.4)" stroke="rgba(74,66,64,0.5)" stroke-width="1"/>
+            <text x="85" y="58" text-anchor="middle" font-size="10" fill="#8a7e6e">13 tahun percobaan</text>
+            <text x="85" y="76" text-anchor="middle" font-size="11" fill="#8a7e6e">Dibuang ke sumur</text>
+            <text x="85" y="93" text-anchor="middle" font-size="11" fill="#8a7e6e">Dijual ke Mesir</text>
+            <text x="85" y="110" text-anchor="middle" font-size="11" fill="#8a7e6e">Dipenjara</text>
+            <line x1="150" y1="80" x2="200" y2="80" stroke="rgba(196,98,45,0.4)" stroke-width="1.5" marker-end="url(#a9)"/>
+            <rect x="200" y="40" width="155" height="80" rx="2" fill="rgba(196,98,45,0.1)" stroke="rgba(196,98,45,0.35)" stroke-width="1"/>
+            <text x="277" y="64" text-anchor="middle" font-size="10" fill="#c4622d">Tangan Allah</text>
+            <text x="277" y="82" text-anchor="middle" font-size="12" fill="#d4c9b0">Naik ke takhta</text>
+            <text x="277" y="99" text-anchor="middle" font-size="12" fill="#d4c9b0">sebagai Perdana Menteri</text>
+            <text x="277" y="113" text-anchor="middle" font-size="11" fill="#8a7e6e">dalam 1 hari</text>
+            <line x1="355" y1="80" x2="405" y2="80" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" marker-end="url(#a9)"/>
+            <rect x="405" y="35" width="250" height="90" rx="2" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.25)" stroke-width="1.5"/>
+            <text x="530" y="60" text-anchor="middle" font-size="10" fill="#c9a84c">Permintaan terakhir Yusuf</text>
+            <text x="530" y="79" text-anchor="middle" font-size="12" fill="#d4c9b0" font-style="italic">"Bawa tulangku keluar"</text>
+            <text x="530" y="97" text-anchor="middle" font-size="11" fill="#8a7e6e">Kej 50:25 → Jos 24:32</text>
+            <text x="530" y="113" text-anchor="middle" font-size="11" fill="#e8c97a">= segel perjanjian obor</text>
+            <defs><marker id="a9" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="rgba(196,98,45,0.5)"/></marker></defs>
+          </svg>
+        </div>
+        <div class="ch-divider"></div>
+        <div class="tool-links no-print">
+          <span class="tool-links-label">Tool yang relevan untuk bab ini</span>
+          <div class="tool-links-row">
+            <a href="four-generations.html" class="tool-link-btn"><span class="tl-icon">⧖</span><span class="tl-text">Empat Generasi<span class="tl-sub">Zoom ke Yusuf — generasi keempat</span></span></a>
+          </div>
+        </div>
+        <div class="ch-divider"></div>
+        <span class="q-section-label">Sebelum membaca · Tiga pertanyaan orientasi</span>
+        <div class="questions-before">
+          <div class="q-item"><div class="q-dot before">1</div><div class="q-text">Yusuf mengalami 13 tahun penderitaan sebelum "naik takhta dalam satu hari." <strong>Apa yang Allah sedang bangun dalam Yusuf selama 13 tahun yang tidak terlihat itu?</strong></div></div>
+          <div class="q-item"><div class="q-dot before">2</div><div class="q-text">Yusuf berkata kepada saudara-saudaranya: "Kamu bermaksud jahat kepadaku, tapi Allah bermaksud baik." (Kej 50:20). Bagaimana seseorang bisa sampai pada kesimpulan itu — bukan sebagai klise, tapi sebagai keyakinan nyata?</div></div>
+          <div class="q-item"><div class="q-dot before">3</div><div class="q-text">Permintaan terakhir Yusuf bukan tentang warisan harta — tapi tentang tulangnya. <strong>Apa yang dikatakan permintaan ini tentang di mana iman Yusuf tertancap?</strong></div></div>
+        </div>
+        <div class="q-after-box">
+          <span class="q-section-label after">Setelah membaca · Pertanyaan penghenti</span>
+          <div class="reflection-prompt">Yusuf melihat ke belakang dan melihat tangan Allah di setiap titik — termasuk di sumur dan di penjara. <strong>Jika kamu melihat ke belakang hidupmu saat ini, di titik mana yang paling sulit kamu lihat tangan Allah — dan apakah ada yang mulai terlihat sekarang?</strong></div>
+        </div>
+
+        <!-- SLOW GATE -->
+        <div class="slow-gate" id="gate-c10">
+          <div class="slow-gate-header">
+            <span class="gate-icon">🔥</span>
+            <div class="gate-label-wrap">
+              <span class="gate-eyebrow">Sebelum melanjutkan ke Bagian 4</span>
+              <div class="gate-question">Di mana dalam hidupmu kamu paling butuh percaya bahwa Allah punya maksud baik — bahkan dari yang terasa jahat?</div>
+              <div class="gate-sub">Ini adalah pertanyaan jantung Bagian 3. Jawab sebelum membaca Keluaran.</div>
+            </div>
+          </div>
+          <div class="gate-body">
+            <textarea class="gate-textarea" id="gate-ta-c10" placeholder="Situasi, hubungan, atau masa lalu yang mana yang paling butuh kamu lihat ulang dengan cara yang Yusuf lihat…" oninput="onGateInput('c10', this)"></textarea>
+            <span class="gate-saved" id="gate-saved-c10">✦ Tersimpan</span>
+            <button class="gate-unlock-btn" id="gate-btn-c10" onclick="unlockGate('c10')">Lanjutkan ke Bagian 4 →</button>
+            <div class="gate-unlocked-msg" id="gate-msg-c10">Yusuf tidak sampai pada kesimpulan itu dalam satu hari. Ia butuh waktu — bertahun-tahun di penjara untuk mengolahnya. Begitu juga kita. Yang penting adalah kita tidak berhenti bertanya.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PART 4 ============ -->
+<div id="part4" class="part-header">
+  <span class="part-label">Bagian Keempat</span>
+  <h2 class="part-title">Sejarah Keluaran Hingga Penaklukan Kanaan</h2>
+  <p class="part-thesis">Moses muncul. Israel keluar. 42 kemah di padang gurun. Dan akhirnya — Kanaan. Park menunjukkan bahwa setiap langkah perjalanan ini adalah bukti Allah hadir.</p>
+</div>
+
+<button class="expand-all-btn no-print" onclick="expandPart('p4')">Buka semua bab — Bagian 4</button>
+
+<div class="chapter-block" data-part="p4">
+  <div class="chapter-card" id="c11">
+    <div class="ch-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleChapter('c11')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleChapter('c11')}">
+      <div class="ch-num">11</div>
+      <div class="ch-header-text">
+        <div class="ch-tag">Bagian 4 · Bab 11</div>
+        <div class="ch-title">Kemunculan Musa</div>
+        <div class="ch-park-aim">Park membuka Bab 11 dengan bukti penggenapan janji: Israel bertumbuh dari 70 orang menjadi ~2 juta — menggunakan lima kata Ibrani dari Keluaran 1:7 yang sama dengan Kejadian 1:28. Baru kemudian Park memperkenalkan Musa: 80 tahun persiapan untuk 40 tahun pelayanan.</div>
+      </div>
+      <div class="ch-chev">▾</div>
+    </div>
+    <div class="ch-body">
+      <div class="ch-inner">
+        <span class="diagram-label">Peta Argumen</span>
+        <div class="diagram-svg-wrap">
+          <svg viewBox="0 0 680 185" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="680" height="185" fill="#0f0d12"/>
+            <!-- opening argument: population growth -->
+            <rect x="10" y="20" width="195" height="80" rx="2" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.25)" stroke-width="1"/>
+            <text x="107" y="42" text-anchor="middle" font-size="10" fill="#c9a84c">Pembuka Bab — Kel 1:7</text>
+            <text x="107" y="59" text-anchor="middle" font-size="11" fill="#d4c9b0">70 orang → ~2 juta</text>
+            <text x="107" y="76" text-anchor="middle" font-size="10" fill="#8a7e6e">Lima kata Ibrani = penggenapan</text>
+            <text x="107" y="89" text-anchor="middle" font-size="10" fill="#8a7e6e">janji keturunan (Kej 1:28; 15:5)</text>
+            <line x1="205" y1="60" x2="240" y2="60" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" marker-end="url(#a10)"/>
+            <!-- three 40s -->
+            <rect x="240" y="20" width="100" height="80" rx="2" fill="rgba(201,168,76,0.06)" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+            <text x="290" y="42" text-anchor="middle" font-size="10" fill="#c9a84c">40 Thn 1</text>
+            <text x="290" y="60" text-anchor="middle" font-size="11" fill="#d4c9b0">Istana Mesir</text>
+            <text x="290" y="78" text-anchor="middle" font-size="11" fill="#8a7e6e">Kekuatan manusia</text>
+            <rect x="350" y="20" width="100" height="80" rx="2" fill="rgba(201,168,76,0.06)" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+            <text x="400" y="42" text-anchor="middle" font-size="10" fill="#c9a84c">40 Thn 2</text>
+            <text x="400" y="60" text-anchor="middle" font-size="11" fill="#d4c9b0">Padang Midian</text>
+            <text x="400" y="78" text-anchor="middle" font-size="11" fill="#8a7e6e">Pengosongan diri</text>
+            <rect x="460" y="20" width="110" height="80" rx="2" fill="rgba(196,98,45,0.1)" stroke="rgba(196,98,45,0.35)" stroke-width="1.5"/>
+            <text x="515" y="42" text-anchor="middle" font-size="10" fill="#c4622d">Panggilan Allah</text>
+            <text x="515" y="60" text-anchor="middle" font-size="12" fill="#e8c97a" font-style="italic">Semak terbakar</text>
+            <text x="515" y="78" text-anchor="middle" font-size="11" fill="#8a7e6e">Usia 80 (Kel 3)</text>
+            <rect x="580" y="30" width="90" height="60" rx="2" fill="rgba(196,98,45,0.06)" stroke="rgba(196,98,45,0.25)" stroke-width="1"/>
+            <text x="625" y="52" text-anchor="middle" font-size="10" fill="#c4622d">Pelajaran</text>
+            <text x="625" y="68" text-anchor="middle" font-size="10" fill="#d4c9b0">Allah mempersiapkan</text>
+            <text x="625" y="82" text-anchor="middle" font-size="10" fill="#8a7e6e">lebih lama dari kita</text>
+            <defs><marker id="a10" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="rgba(196,98,45,0.5)"/></marker></defs>
+          </svg>
+        </div>
+        <div class="ch-divider"></div>
+        <span class="q-section-label">Sebelum membaca · Tiga pertanyaan orientasi</span>
+        <div class="questions-before">
+          <div class="q-item"><div class="q-dot before">1</div><div class="q-text">Musa dipersiapkan 80 tahun untuk 40 tahun pelayanan. <strong>Apa artinya bagi kita yang sering merasa "sudah siap" jauh lebih awal dari yang Allah rasa perlu?</strong></div></div>
+          <div class="q-item"><div class="q-dot before">2</div><div class="q-text">Di semak yang terbakar, Musa berkata: "Siapa aku, sehingga aku harus pergi?" — seorang mantan pangeran yang sekarang hanya seorang gembala. Mengapa justru ketika ia paling rendah hati Allah memanggilnya?</div></div>
+          <div class="q-item"><div class="q-dot before">3</div><div class="q-text">Firaun yang baru "tidak mengenal Yusuf" — ia tidak melihat bagaimana Israel pernah menyelamatkan Mesir. Bagaimana ingatan yang hilang bisa menjadi akar penganiayaan?</div></div>
+        </div>
+        <div class="q-after-box">
+          <span class="q-section-label after">Setelah membaca · Pertanyaan penghenti</span>
+          <div class="reflection-prompt">Allah menunggu 80 tahun untuk memanggil Musa. <strong>Ada panggilan atau tujuan dalam hidupmu yang terasa terlambat — dan apakah kamu bisa membuka diri untuk kemungkinan bahwa Allah sedang mempersiapkan, bukan melupakan?</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="chapter-block" data-part="p4">
+  <div class="chapter-card" id="c12">
+    <div class="ch-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleChapter('c12')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleChapter('c12')}">
+      <div class="ch-num">12</div>
+      <div class="ch-header-text">
+        <div class="ch-tag">Bagian 4 · Bab 12</div>
+        <div class="ch-title">Keluaran Bangsa Israel</div>
+        <div class="ch-park-aim">"Allah mendengar rintihan mereka; dan Allah mengingat perjanjian-Nya." Sepuluh tulah. Laut Merah terbelah. Dan Musa membawa tulang Yusuf — segel iman yang menunggu 400 tahun.</div>
+      </div>
+      <div class="ch-chev">▾</div>
+    </div>
+    <div class="ch-body">
+      <div class="ch-inner">
+        <span class="diagram-label">Peta Argumen</span>
+        <div class="diagram-svg-wrap">
+          <svg viewBox="0 0 680 160" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="680" height="160" fill="#0f0d12"/>
+            <!-- box 1: Allah mengingat -->
+            <rect x="10" y="30" width="165" height="100" rx="2" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+            <text x="92" y="52" text-anchor="middle" font-size="10" fill="#c9a84c">Pemicu Keluaran</text>
+            <text x="92" y="70" text-anchor="middle" font-size="12" fill="#e8c97a" font-style="italic">Allah mengingat</text>
+            <text x="92" y="87" text-anchor="middle" font-size="11" fill="#d4c9b0">perjanjian-Nya</text>
+            <text x="92" y="104" text-anchor="middle" font-size="11" fill="#8a7e6e">Kel 2:24 — setelah</text>
+            <text x="92" y="118" text-anchor="middle" font-size="10" fill="#5a5048">400 tahun — Allah bekerja dalam tersembunyi</text>
+            <line x1="175" y1="80" x2="215" y2="80" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" marker-end="url(#a12)"/>
+            <!-- box 2: 10 tulah -->
+            <rect x="215" y="30" width="165" height="100" rx="2" fill="rgba(196,98,45,0.08)" stroke="rgba(196,98,45,0.25)" stroke-width="1"/>
+            <text x="297" y="52" text-anchor="middle" font-size="10" fill="#c4622d">10 Tulah</text>
+            <text x="297" y="70" text-anchor="middle" font-size="11" fill="#d4c9b0">Bukan sekadar hukuman</text>
+            <text x="297" y="87" text-anchor="middle" font-size="11" fill="#d4c9b0">→ revelasi: siapa Allah</text>
+            <text x="297" y="104" text-anchor="middle" font-size="10" fill="#8a7e6e">Setiap tulah membongkar</text>
+            <text x="297" y="118" text-anchor="middle" font-size="10" fill="#5a5048">ketidakberdayaan dewa Mesir</text>
+            <line x1="380" y1="80" x2="420" y2="80" stroke="rgba(196,98,45,0.4)" stroke-width="1.5" marker-end="url(#a12)"/>
+            <!-- box 3: tulang Yusuf + Laut Merah -->
+            <rect x="420" y="30" width="245" height="100" rx="2" fill="rgba(201,168,76,0.1)" stroke="rgba(201,168,76,0.3)" stroke-width="1.5"/>
+            <text x="542" y="52" text-anchor="middle" font-size="10" fill="#c9a84c">Dua Tanda Iman</text>
+            <text x="542" y="70" text-anchor="middle" font-size="12" fill="#e8c97a">Tulang Yusuf dibawa</text>
+            <text x="542" y="87" text-anchor="middle" font-size="11" fill="#8a7e6e">Kel 13:19 — iman menunggu</text>
+            <text x="542" y="104" text-anchor="middle" font-size="12" fill="#d4c9b0">Laut Merah terbelah</text>
+            <text x="542" y="118" text-anchor="middle" font-size="10" fill="#5a5048">Israel bebas — bukan hamba lagi</text>
+            <defs><marker id="a12" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="rgba(201,168,76,0.5)"/></marker></defs>
+          </svg>
+        </div>
+        <div class="ch-divider"></div>
+        <div class="tool-links no-print">
+          <span class="tool-links-label">Tool yang relevan untuk bab ini</span>
+          <div class="tool-links-row">
+            <a href="ten-plagues.html" class="tool-link-btn"><span class="tl-icon">⚡</span><span class="tl-text">Sepuluh Tulah Mesir<span class="tl-sub">Visualisasi interaktif — setiap tulah vs dewa Mesir</span></span></a>
+            <a href="42-camps.html" class="tool-link-btn"><span class="tl-icon">🗺</span><span class="tl-text">42 Kemah Padang Gurun<span class="tl-sub">Mulai dari Rameses — kemah pertama</span></span></a>
+          </div>
+        </div>
+        <div class="ch-divider"></div>
+        <span class="q-section-label">Sebelum membaca · Tiga pertanyaan orientasi</span>
+        <div class="questions-before">
+          <div class="q-item"><div class="q-dot before">1</div><div class="q-text">Kalimat "Allah mengingat perjanjian-Nya" (Kel 2:24) muncul setelah 400 tahun. Park berargumen Allah tidak "diam" — Ia membesarkan populasi Israel, mempersiapkan Musa, bekerja dalam tersembunyi. <strong>Apa bedanya "Allah yang tersembunyi" dengan "Allah yang absen"?</strong></div></div>
+          <div class="q-item"><div class="q-dot before">2</div><div class="q-text">Musa membawa tulang Yusuf keluar dari Mesir (Kel 13:19). Di tengah kepanikan besar eksodus — mengapa ia berhenti untuk mengangkat peti tulang? Apa yang tindakan ini katakan tentang iman?</div></div>
+          <div class="q-item"><div class="q-dot before">3</div><div class="q-text">Sepuluh tulah ditujukan langsung kepada dewa-dewa Mesir — setiap tulah membongkar ketidakberdayaan satu dewa Mesir. Bagaimana Park melihat ini bukan sekadar hukuman, tapi sebagai revelasi tentang siapa Allah?</div></div>
+        </div>
+        <div class="q-after-box">
+          <span class="q-section-label after">Setelah membaca · Pertanyaan penghenti</span>
+          <div class="reflection-prompt">Selama 400 tahun itu, Allah tidak diam — Ia sedang mengerjakan sesuatu yang tidak terlihat. <strong>Kamu sedang menunggu Allah merespons sesuatu. Apakah kamu bisa mempercayai bahwa ketiadaan jawaban yang terlihat bukan sama dengan ketidakhadiran Allah?</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="chapter-block" data-part="p4">
+  <div class="chapter-card" id="c13">
+    <div class="ch-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleChapter('c13')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleChapter('c13')}">
+      <div class="ch-num">13</div>
+      <div class="ch-header-text">
+        <div class="ch-tag">Bagian 4 · Bab 13</div>
+        <div class="ch-title">40 Tahun di Padang Gurun</div>
+        <div class="ch-park-aim">Bab terpanjang buku ini. 42 kemah, 5 fase, 40 tahun. Setiap nama kemah punya makna. Park berargumen bahwa tidak ada satu hari pun di padang gurun yang terjadi tanpa penyelenggaraan Allah.</div>
+      </div>
+      <div class="ch-chev">▾</div>
+    </div>
+    <div class="ch-body">
+      <div class="ch-inner">
+        <span class="diagram-label">Peta Argumen</span>
+        <div class="diagram-svg-wrap">
+          <svg viewBox="0 0 680 185" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="680" height="185" fill="#0f0d12"/>
+            <text x="340" y="20" text-anchor="middle" font-size="10" fill="#c4622d">42 Kemah — Struktur Perjalanan 40 Tahun</text>
+            <!-- 5 phases -->
+            <rect x="10" y="30" width="118" height="80" rx="2" fill="rgba(201,168,76,0.07)" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+            <text x="69" y="52" text-anchor="middle" font-size="9" fill="#c9a84c">Fase 1 · 10 kemah</text>
+            <text x="69" y="68" text-anchor="middle" font-size="10" fill="#d4c9b0">Rameses → Sinai</text>
+            <text x="69" y="83" text-anchor="middle" font-size="10" fill="#8a7e6e">1446 SM</text>
+            <text x="69" y="98" text-anchor="middle" font-size="9" fill="#5a5048">Laut Merah + Sinai</text>
+            <rect x="138" y="30" width="118" height="80" rx="2" fill="rgba(201,168,76,0.07)" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+            <text x="197" y="52" text-anchor="middle" font-size="9" fill="#c9a84c">Fase 2 · 8 kemah</text>
+            <text x="197" y="68" text-anchor="middle" font-size="10" fill="#d4c9b0">Sinai → Kadesh</text>
+            <text x="197" y="83" text-anchor="middle" font-size="10" fill="#8a7e6e">Hukum Taurat</text>
+            <text x="197" y="98" text-anchor="middle" font-size="9" fill="#5a5048">+ mata-mata Kanaan</text>
+            <rect x="266" y="30" width="118" height="80" rx="2" fill="rgba(196,98,45,0.1)" stroke="rgba(196,98,45,0.3)" stroke-width="1"/>
+            <text x="325" y="52" text-anchor="middle" font-size="9" fill="#c4622d">Fase 3 · 9 kemah</text>
+            <text x="325" y="68" text-anchor="middle" font-size="10" fill="#d4c9b0">Kadesh (38 tahun)</text>
+            <text x="325" y="83" text-anchor="middle" font-size="10" fill="#8a7e6e">Hukuman — satu generasi</text>
+            <text x="325" y="98" text-anchor="middle" font-size="9" fill="#c4622d">mati di padang gurun</text>
+            <rect x="394" y="30" width="118" height="80" rx="2" fill="rgba(201,168,76,0.07)" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+            <text x="453" y="52" text-anchor="middle" font-size="9" fill="#c9a84c">Fase 4 · 14 kemah</text>
+            <text x="453" y="68" text-anchor="middle" font-size="10" fill="#d4c9b0">Menuju Moab</text>
+            <text x="453" y="83" text-anchor="middle" font-size="10" fill="#8a7e6e">3 pemimpin wafat</text>
+            <text x="453" y="98" text-anchor="middle" font-size="9" fill="#5a5048">Miriam, Harun, Musa</text>
+            <rect x="522" y="30" width="148" height="80" rx="2" fill="rgba(201,168,76,0.1)" stroke="rgba(201,168,76,0.3)" stroke-width="1.5"/>
+            <text x="596" y="52" text-anchor="middle" font-size="9" fill="#c9a84c">Fase 5 · 1 kemah</text>
+            <text x="596" y="68" text-anchor="middle" font-size="10" fill="#d4c9b0">Dataran Moab</text>
+            <text x="596" y="83" text-anchor="middle" font-size="10" fill="#8a7e6e">Persiapan masuk Kanaan</text>
+            <text x="596" y="98" text-anchor="middle" font-size="9" fill="#e8c97a">→ Yosua memimpin</text>
+            <!-- bottom conclusion -->
+            <rect x="80" y="124" width="520" height="48" rx="2" fill="rgba(201,168,76,0.06)" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
+            <text x="340" y="144" text-anchor="middle" font-size="10" fill="#c9a84c">Kesimpulan Park: Setiap kemah dicatat "atas perintah Tuhan" (Bil 33:2)</text>
+            <text x="340" y="162" text-anchor="middle" font-size="11" fill="#d4c9b0">Tidak ada satu hari pun di padang gurun yang terjadi di luar penyelenggaraan Allah</text>
+            <defs><marker id="a13b" markerWidth="5" markerHeight="5" refX="3" refY="3" orient="auto"><path d="M0,0 L5,3 L0,5 Z" fill="rgba(201,168,76,0.4)"/></marker></defs>
+          </svg>
+        </div>
+        <div class="ch-divider"></div>
+        <div class="tool-links no-print">
+          <span class="tool-links-label">Tool utama untuk bab terpanjang ini</span>
+          <div class="tool-links-row">
+            <a href="42-camps.html" class="tool-link-btn"><span class="tl-icon">🗺</span><span class="tl-text">42 Kemah Padang Gurun<span class="tl-sub">Jelajahi semua 42 kemah interaktif</span></span></a>
+          </div>
+        </div>
+        <div class="ch-divider"></div>
+        <span class="q-section-label">Sebelum membaca · Tiga pertanyaan orientasi</span>
+        <div class="questions-before">
+          <div class="q-item"><div class="q-dot before">1</div><div class="q-text">40 tahun untuk perjalanan yang seharusnya bisa ditempuh dalam beberapa minggu. Mengapa Allah tidak mempercepat Israel ke Kanaan — apa yang Ia sedang lakukan selama 40 tahun itu?</div></div>
+          <div class="q-item"><div class="q-dot before">2</div><div class="q-text"><strong>Park menghabiskan lebih banyak halaman di sini daripada di bagian manapun.</strong> Apa yang seharusnya kita lihat dalam daftar 42 nama kemah yang tampaknya biasa ini?</div></div>
+          <div class="q-item"><div class="q-dot before">3</div><div class="q-text">Generasi yang keluar dari Mesir tidak masuk Kanaan — hanya Yosua dan Kaleb yang tersisa. Bagaimana Park melihat kematian satu generasi sebagai bagian dari rencana Allah, bukan kegagalan janji-Nya?</div></div>
+        </div>
+        <div class="q-after-box">
+          <span class="q-section-label after">Setelah membaca · Pertanyaan penghenti</span>
+          <div class="reflection-prompt">Mana "padang gurun" dalam hidupmu saat ini — masa di mana kamu merasa berjalan berputar-putar, tanpa kemajuan yang jelas? <strong>Apakah ada hal yang Allah coba bangun dalam dirimu melalui padang gurun itu?</strong></div>
+        </div>
+
+        <!-- SLOW GATE — critical chapter -->
+        <div class="slow-gate" id="gate-c13">
+          <div class="slow-gate-header">
+            <span class="gate-icon">🔥</span>
+            <div class="gate-label-wrap">
+              <span class="gate-eyebrow">Sebelum menggunakan tool 42 kemah</span>
+              <div class="gate-question">Sebelum kamu menjelajahi 42 kemah itu — tuliskan dulu: apa nama "kemah" dalam hidupmu yang paling terasa seperti jalan buntu?</div>
+              <div class="gate-sub">Ini akan mengubah cara kamu membaca setiap nama kemah itu.</div>
+            </div>
+          </div>
+          <div class="gate-body">
+            <textarea class="gate-textarea" id="gate-ta-c13" placeholder="Tulis nama situasi, tempat, atau musim dalam hidupmu yang terasa seperti padang gurun…" oninput="onGateInput('c13', this)"></textarea>
+            <span class="gate-saved" id="gate-saved-c13">✦ Tersimpan</span>
+            <button class="gate-unlock-btn" id="gate-btn-c13" onclick="unlockGate('c13')">Buka 42 Kemah →</button>
+            <div class="gate-unlocked-msg" id="gate-msg-c13">Setiap kemah dalam daftar itu adalah tempat di mana Allah hadir — bahkan yang namanya berarti "kepahitan," "kematian," atau "kegagalan." Bawa padang gurunmu bersamamu saat kamu membaca.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="chapter-block" data-part="p4">
+  <div class="chapter-card" id="c14">
+    <div class="ch-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleChapter('c14')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleChapter('c14')}">
+      <div class="ch-num">14</div>
+      <div class="ch-header-text">
+        <div class="ch-tag">Bagian 4 · Bab 14</div>
+        <div class="ch-title">Penaklukan Kanaan</div>
+        <div class="ch-park-aim">Yosua memimpin. Kaleb masih berjuang di usia 85 tahun. ~16 tahun menaklukkan dan mendistribusikan tanah yang dijanjikan 692 tahun sebelumnya (7 tahun penaklukan aktif + 9 tahun distribusi — Park menghitung keduanya). Tidak ada yang kebetulan dalam timing Allah.</div>
+      </div>
+      <div class="ch-chev">▾</div>
+    </div>
+    <div class="ch-body">
+      <div class="ch-inner">
+        <span class="diagram-label">Peta Argumen</span>
+        <div class="diagram-svg-wrap">
+          <svg viewBox="0 0 680 140" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="680" height="140" fill="#0f0d12"/>
+            <rect x="20" y="35" width="130" height="70" rx="2" fill="rgba(201,168,76,0.06)" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+            <text x="85" y="60" text-anchor="middle" font-size="10" fill="#c9a84c">Yosua</text>
+            <text x="85" y="78" text-anchor="middle" font-size="12" fill="#d4c9b0">Pemimpin baru</text>
+            <text x="85" y="95" text-anchor="middle" font-size="11" fill="#8a7e6e">Tidak mengubah janji</text>
+            <line x1="150" y1="70" x2="200" y2="70" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" marker-end="url(#a11)"/>
+            <rect x="200" y="35" width="140" height="70" rx="2" fill="rgba(196,98,45,0.1)" stroke="rgba(196,98,45,0.35)" stroke-width="1.5"/>
+            <text x="270" y="60" text-anchor="middle" font-size="10" fill="#c4622d">Kaleb, usia 85</text>
+            <text x="270" y="78" text-anchor="middle" font-size="12" fill="#d4c9b0" font-style="italic">"Beri aku gunung ini"</text>
+            <text x="270" y="95" text-anchor="middle" font-size="11" fill="#8a7e6e">Yos 14:12</text>
+            <line x1="340" y1="70" x2="390" y2="70" stroke="rgba(196,98,45,0.4)" stroke-width="1.5" marker-end="url(#a11)"/>
+            <rect x="390" y="35" width="270" height="70" rx="2" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.25)" stroke-width="1.5"/>
+            <text x="525" y="58" text-anchor="middle" font-size="10" fill="#c9a84c">~16 tahun penaklukan + distribusi</text>
+            <text x="525" y="77" text-anchor="middle" font-size="12" fill="#d4c9b0">1390 SM — tulang Yusuf di Sikhem</text>
+            <text x="525" y="95" text-anchor="middle" font-size="12" fill="#e8c97a">Perjanjian obor digenapi ✦</text>
+            <defs><marker id="a11" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="rgba(201,168,76,0.5)"/></marker></defs>
+          </svg>
+        </div>
+        <div class="ch-divider"></div>
+        <span class="q-section-label">Sebelum membaca · Tiga pertanyaan orientasi</span>
+        <div class="questions-before">
+          <div class="q-item"><div class="q-dot before">1</div><div class="q-text">Kaleb, di usia 85 tahun, masih meminta "gunung" yang paling sulit ditaklukkan. <strong>Apa yang dikatakan Kaleb kepada kita tentang iman yang tidak melemah karena usia atau lelah?</strong></div></div>
+          <div class="q-item"><div class="q-dot before">2</div><div class="q-text">Park menghitung durasi penaklukan Kanaan sekitar <strong>16 tahun</strong> (bukan 7) — 7 tahun penaklukan aktif ditambah 9 tahun distribusi tanah. Mengapa penggenapan janji Allah sering masih membutuhkan perjuangan manusia yang panjang, padahal Allah yang menjamin hasilnya?</div></div>
+          <div class="q-item"><div class="q-dot before">3</div><div class="q-text">Yosua "berbeda dari Musa" — ia tidak menggantikan perjanjian, tapi meneruskannya. Apa yang bisa kita pelajari dari seorang pemimpin yang tugasnya bukan memulai sesuatu yang baru, tapi menggenapkan yang sudah dimulai?</div></div>
+        </div>
+        <div class="q-after-box">
+          <span class="q-section-label after">Setelah membaca · Pertanyaan penghenti</span>
+          <div class="reflection-prompt">Kaleb di usia 85 masih bertanya: "Beri aku gunung ini." <strong>Tantangan atau impian apa dalam hidupmu yang mulai kamu anggap "terlalu besar" atau "sudah terlambat" — dan apa yang Kaleb katakan tentang itu?</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PART 5 ============ -->
+<div id="part5" class="part-header">
+  <span class="part-label">Bagian Kelima</span>
+  <h2 class="part-title">Penggenapan Perjanjian</h2>
+  <p class="part-thesis">692 tahun berakhir. Tulang Yusuf dikuburkan di Sikhem. Park membuktikan penggenapan — dan kemudian mengajukan pertanyaan yang lebih besar: perjanjian ini belum sepenuhnya selesai.</p>
+</div>
+
+<button class="expand-all-btn no-print" onclick="expandPart('p5')">Buka semua bab — Bagian 5</button>
+
+<div class="chapter-block" data-part="p5">
+  <div class="chapter-card" id="c15">
+    <div class="ch-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleChapter('c15')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleChapter('c15')}">
+      <div class="ch-num">15</div>
+      <div class="ch-header-text">
+        <div class="ch-tag">Bagian 5 · Bab 15</div>
+        <div class="ch-title">Penggenapan Nubuat tentang Abraham dan Keturunannya</div>
+        <div class="ch-park-aim">Park memeriksa satu per satu: apa yang dijanjikan kepada Abraham, dan apakah semuanya terjadi. Ini bukan argumen retoris — ini pembuktian yang sistematis, item per item.</div>
+      </div>
+      <div class="ch-chev">▾</div>
+    </div>
+    <div class="ch-body">
+      <div class="ch-inner">
+        <span class="diagram-label">Peta Argumen</span>
+        <div class="diagram-svg-wrap">
+          <svg viewBox="0 0 680 150" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="680" height="150" fill="#0f0d12"/>
+            <!-- promised items -->
+            <rect x="20" y="25" width="175" height="100" rx="2" fill="rgba(196,98,45,0.06)" stroke="rgba(196,98,45,0.2)" stroke-width="1"/>
+            <text x="107" y="48" text-anchor="middle" font-size="10" fill="#c4622d">Yang dijanjikan (Kej 15)</text>
+            <text x="107" y="66" text-anchor="middle" font-size="11" fill="#8a7e6e">Keturunan yang banyak</text>
+            <text x="107" y="82" text-anchor="middle" font-size="11" fill="#8a7e6e">Tanah Kanaan</text>
+            <text x="107" y="98" text-anchor="middle" font-size="11" fill="#8a7e6e">400 tahun perbudakan</text>
+            <text x="107" y="114" text-anchor="middle" font-size="11" fill="#8a7e6e">Keluar dengan banyak harta</text>
+            <line x1="195" y1="75" x2="245" y2="75" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" marker-end="url(#a12)"/>
+            <text x="270" y="60" text-anchor="middle" font-size="18" fill="#3a8c6e">✓</text>
+            <text x="270" y="80" text-anchor="middle" font-size="11" fill="#5aac8e">Digenapi</text>
+            <text x="270" y="96" text-anchor="middle" font-size="11" fill="#5aac8e">semua</text>
+            <line x1="300" y1="75" x2="350" y2="75" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" marker-end="url(#a12)"/>
+            <rect x="350" y="35" width="300" height="80" rx="2" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.25)" stroke-width="1.5"/>
+            <text x="500" y="60" text-anchor="middle" font-size="10" fill="#c9a84c">Kesimpulan Park</text>
+            <text x="500" y="79" text-anchor="middle" font-size="12" fill="#d4c9b0">Tidak satu kata pun</text>
+            <text x="500" y="97" text-anchor="middle" font-size="12" fill="#e8c97a">yang jatuh ke tanah</text>
+            <defs><marker id="a12" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="rgba(201,168,76,0.5)"/></marker></defs>
+          </svg>
+        </div>
+        <div class="ch-divider"></div>
+        <span class="q-section-label">Sebelum membaca · Tiga pertanyaan orientasi</span>
+        <div class="questions-before">
+          <div class="q-item"><div class="q-dot before">1</div><div class="q-text">Park memeriksa penggenapan janji secara sistematis, satu per satu. Mengapa pendekatan "cek daftar" ini penting bagi iman — bukan sekadar argumen teologis?</div></div>
+          <div class="q-item"><div class="q-dot before">2</div><div class="q-text"><strong>Jika setiap detail kecil dari janji kepada Abraham digenapi dengan presisi — apa implikasinya untuk janji-janji lain yang masih belum digenapi dalam Alkitab?</strong></div></div>
+          <div class="q-item"><div class="q-dot before">3</div><div class="q-text">Penggenapan ini membutuhkan 692 tahun dan keterlibatan ribuan orang yang tidak pernah tahu mereka adalah bagian dari satu narasi yang lebih besar. Bagaimana kamu memandang hidupmu sendiri dalam terang ini?</div></div>
+        </div>
+        <div class="q-after-box">
+          <span class="q-section-label after">Setelah membaca · Pertanyaan penghenti</span>
+          <div class="reflection-prompt">Park membuktikan bahwa tidak satu kata pun dari janji Allah yang jatuh ke tanah. <strong>Janji Allah yang mana dalam hidupmu yang paling kamu butuhkan untuk dipegang erat saat ini — dan apakah bukti dari sejarah Abraham bisa menguatkanmu?</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="chapter-block" data-part="p5">
+  <div class="chapter-card" id="c16">
+    <div class="ch-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleChapter('c16')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleChapter('c16')}">
+      <div class="ch-num">16</div>
+      <div class="ch-header-text">
+        <div class="ch-tag">Bagian 5 · Bab 16</div>
+        <div class="ch-title">"Dalam Generasi Keempat Mereka Akan Kembali ke Sini" — Digenapi</div>
+        <div class="ch-park-aim">Park membuktikan secara metodologis siapa "generasi keempat" itu: mengapa silsilah Musa tidak bisa dipakai (banyak generasi yang dihilangkan), mengapa silsilah Yosua menunjukkan 14 generasi, dan bagaimana akhirnya Yusuf — bukan Musa — adalah penggenapan nubuat itu. Warisan iman Ruben dan Yusuf: dua cara yang sangat berbeda merespons janji Allah.</div>
+      </div>
+      <div class="ch-chev">▾</div>
+    </div>
+    <div class="ch-body">
+      <div class="ch-inner">
+        <span class="diagram-label">Peta Argumen</span>
+        <div class="diagram-svg-wrap">
+          <svg viewBox="0 0 680 230" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="680" height="230" fill="#0f0d12"/>
+            <!-- Top row: methodology -->
+            <text x="340" y="20" text-anchor="middle" font-size="10" fill="#c4622d">Bagaimana Park Membuktikan Siapa "Generasi Keempat"</text>
+            <rect x="10" y="30" width="195" height="80" rx="2" fill="rgba(74,66,64,0.3)" stroke="rgba(74,66,64,0.4)" stroke-width="1"/>
+            <text x="107" y="52" text-anchor="middle" font-size="10" fill="#8a7e6e">Silsilah Musa (Kel 6:16–20)</text>
+            <text x="107" y="69" text-anchor="middle" font-size="11" fill="#8a7e6e">Levi → Kohath → Amram → Musa</text>
+            <text x="107" y="85" text-anchor="middle" font-size="10" fill="#4a4240">= 4 generasi? ✗ Banyak yang dihilangkan</text>
+            <rect x="215" y="30" width="205" height="80" rx="2" fill="rgba(196,98,45,0.08)" stroke="rgba(196,98,45,0.25)" stroke-width="1"/>
+            <text x="317" y="52" text-anchor="middle" font-size="10" fill="#c4622d">Silsilah Yosua (lengkap)</text>
+            <text x="317" y="69" text-anchor="middle" font-size="11" fill="#d4c9b0">Abraham → ... → Yosua</text>
+            <text x="317" y="85" text-anchor="middle" font-size="10" fill="#8a7e6e">= 14 generasi (tidak 4 literal)</text>
+            <rect x="430" y="30" width="240" height="80" rx="2" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.25)" stroke-width="1"/>
+            <text x="550" y="52" text-anchor="middle" font-size="10" fill="#c9a84c">Kesimpulan Park</text>
+            <text x="550" y="68" text-anchor="middle" font-size="11" fill="#d4c9b0">"Generasi keempat" = warisan iman</text>
+            <text x="550" y="84" text-anchor="middle" font-size="10" fill="#8a7e6e">Abraham → Ishak → Yakub → Yusuf</text>
+            <!-- divider -->
+            <line x1="10" y1="125" x2="670" y2="125" stroke="rgba(74,66,64,0.3)" stroke-width="1" stroke-dasharray="4,4"/>
+            <!-- Bottom row: Ruben vs Yusuf -->
+            <text x="340" y="145" text-anchor="middle" font-size="10" fill="#c4622d">Dua Cara Merespons Warisan Iman</text>
+            <rect x="20" y="155" width="130" height="65" rx="2" fill="rgba(74,66,64,0.3)" stroke="rgba(74,66,64,0.4)" stroke-width="1"/>
+            <text x="85" y="175" text-anchor="middle" font-size="10" fill="#8a7e6e">Ruben</text>
+            <text x="85" y="192" text-anchor="middle" font-size="10" fill="#4a4240">Menentang tapi tidak</text>
+            <text x="85" y="207" text-anchor="middle" font-size="10" fill="#4a4240">cukup kuat → tak tuntas</text>
+            <rect x="165" y="155" width="130" height="65" rx="2" fill="rgba(196,98,45,0.1)" stroke="rgba(196,98,45,0.35)" stroke-width="1.5"/>
+            <text x="230" y="175" text-anchor="middle" font-size="10" fill="#c4622d">Yusuf</text>
+            <text x="230" y="192" text-anchor="middle" font-size="11" fill="#e8c97a" font-style="italic">"Bawa tulangku"</text>
+            <text x="230" y="207" text-anchor="middle" font-size="10" fill="#c4622d">→ iman yang selesai</text>
+            <line x1="295" y1="188" x2="345" y2="188" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" marker-end="url(#a16)"/>
+            <rect x="345" y="155" width="310" height="65" rx="2" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.25)" stroke-width="1.5"/>
+            <text x="500" y="176" text-anchor="middle" font-size="10" fill="#c9a84c">692 tahun terpenuhi</text>
+            <text x="500" y="194" text-anchor="middle" font-size="12" fill="#e8c97a">Tulang Yusuf di Sikhem — Yos 24:32</text>
+            <text x="500" y="212" text-anchor="middle" font-size="10" fill="#8a7e6e">Perjanjian obor selesai ✦</text>
+            <defs><marker id="a16" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="rgba(201,168,76,0.5)"/></marker></defs>
+          </svg>
+        </div>
+        <div class="ch-divider"></div>
+        <span class="q-section-label">Sebelum membaca · Tiga pertanyaan orientasi</span>
+        <div class="questions-before">
+          <div class="q-item"><div class="q-dot before">1</div><div class="q-text">Park membandingkan Ruben dan Yusuf — keduanya dari generasi yang sama, tapi warisan iman mereka sangat berbeda. <strong>Apa yang membedakan "iman yang tuntas" dari "iman yang setengah-setengah"?</strong></div></div>
+          <div class="q-item"><div class="q-dot before">2</div><div class="q-text">Park menunjukkan bahwa silsilah Musa (Levi-Kohath-Amram-Musa) melewatkan banyak generasi, sementara silsilah Yosua dicatat lengkap. <strong>Mengapa perbedaan cara pencatatan silsilah ini sangat penting bagi argumen Park tentang siapa "generasi keempat"?</strong></div></div>
+          <div class="q-item"><div class="q-dot before">3</div><div class="q-text">Perjanjian obor "digenapi di Sikhem" — tempat yang sama di mana Yakub pernah membeli tanah, dan di mana nanti Yesus akan berbicara dengan perempuan Samaria. Apa artinya satu tempat muncul berkali-kali dalam sejarah keselamatan?</div></div>
+        </div>
+        <div class="q-after-box">
+          <span class="q-section-label after">Setelah membaca · Pertanyaan penghenti</span>
+          <div class="reflection-prompt">Yusuf mati dengan iman yang "selesai" — ia sudah melakukan bagiannya, dan percaya Allah akan menggenapkan sisanya. <strong>Apakah ada bagian dari panggilanmu yang bisa kamu "serahkan" dengan percaya — bahkan jika kamu tidak melihat penggenapannya?</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="chapter-block" data-part="p5">
+  <div class="chapter-card" id="c17">
+    <div class="ch-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleChapter('c17')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleChapter('c17')}">
+      <div class="ch-num">17</div>
+      <div class="ch-header-text">
+        <div class="ch-tag">Bagian 5 · Bab 17</div>
+        <div class="ch-title">Berkat-Berkat Perjanjian Obor</div>
+        <div class="ch-park-aim">Berkat Yusuf — lima berkat yang diterima karena imannya. Park menutup bukan dengan kronologi, tapi dengan pertanyaan yang lebih personal: berkat perjanjian ini tersedia untuk siapa?</div>
+      </div>
+      <div class="ch-chev">▾</div>
+    </div>
+    <div class="ch-body">
+      <div class="ch-inner">
+        <span class="diagram-label">Peta Argumen</span>
+        <div class="diagram-svg-wrap">
+          <svg viewBox="0 0 680 210" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="680" height="210" fill="#0f0d12"/>
+            <!-- blessings tree analogy -->
+            <rect x="10" y="20" width="150" height="120" rx="2" fill="rgba(196,98,45,0.08)" stroke="rgba(196,98,45,0.25)" stroke-width="1"/>
+            <text x="85" y="42" text-anchor="middle" font-size="10" fill="#c4622d">Analogi Pohon — Kej 49:22</text>
+            <text x="85" y="59" text-anchor="middle" font-size="11" fill="#8a7e6e">Abraham — akar iman</text>
+            <text x="85" y="75" text-anchor="middle" font-size="11" fill="#8a7e6e">Ishak — tunas</text>
+            <text x="85" y="91" text-anchor="middle" font-size="11" fill="#8a7e6e">Yakub — batang</text>
+            <text x="85" y="107" text-anchor="middle" font-size="12" fill="#e8c97a">Yusuf — ranting</text>
+            <text x="85" y="123" text-anchor="middle" font-size="11" fill="#e8c97a">paling subur</text>
+            <line x1="160" y1="80" x2="200" y2="80" stroke="rgba(196,98,45,0.4)" stroke-width="1.5" marker-end="url(#a14)"/>
+            <!-- five blessings -->
+            <rect x="200" y="20" width="235" height="120" rx="2" fill="rgba(201,168,76,0.06)" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+            <text x="317" y="40" text-anchor="middle" font-size="10" fill="#c9a84c">Lima Berkat Yusuf — Kej 49:22–26</text>
+            <text x="317" y="57" text-anchor="middle" font-size="10" fill="#8a7e6e">① Ranting berbuah lebat</text>
+            <text x="317" y="73" text-anchor="middle" font-size="10" fill="#8a7e6e">② Melampaui tembok (berkat mengalir ke orang lain)</text>
+            <text x="317" y="89" text-anchor="middle" font-size="10" fill="#8a7e6e">③ Berkat langit (hujan + embun)</text>
+            <text x="317" y="105" text-anchor="middle" font-size="10" fill="#8a7e6e">④ Berkat laut dalam (air bawah tanah)</text>
+            <text x="317" y="121" text-anchor="middle" font-size="10" fill="#8a7e6e">⑤ Berkat kandungan dan rahim</text>
+            <line x1="435" y1="80" x2="470" y2="80" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" marker-end="url(#a14)"/>
+            <!-- conclusion -->
+            <rect x="470" y="35" width="195" height="90" rx="2" fill="rgba(201,168,76,0.1)" stroke="rgba(201,168,76,0.3)" stroke-width="1.5"/>
+            <text x="567" y="58" text-anchor="middle" font-size="10" fill="#c9a84c">Pertanyaan Park</text>
+            <text x="567" y="76" text-anchor="middle" font-size="11" fill="#d4c9b0">Bukan karena kebaikan Yusuf</text>
+            <text x="567" y="93" text-anchor="middle" font-size="11" fill="#d4c9b0">→ karena perjanjian</text>
+            <text x="567" y="110" text-anchor="middle" font-size="11" fill="#e8c97a">tersedia bagi semua yang percaya</text>
+            <!-- dasar berkat note -->
+            <text x="340" y="165" text-anchor="middle" font-size="10" fill="#8a7e6e">Berkat Yusuf melampaui dirinya sendiri — Potifar, penjara, Firaun, dan seluruh Mesir ikut diberkati (Kej 39:5)</text>
+            <text x="340" y="182" text-anchor="middle" font-size="10" fill="#8a7e6e">Keturunan Yusuf (Efraim + Manasye): 72.700 → 85.200 — lebih besar dari suku lain (Bil 2:18–21; 26:34–37)</text>
+            <defs><marker id="a14" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="rgba(201,168,76,0.5)"/></marker></defs>
+          </svg>
+        </div>
+        <div class="ch-divider"></div>
+        <span class="q-section-label">Sebelum membaca · Tiga pertanyaan orientasi</span>
+        <div class="questions-before">
+          <div class="q-item"><div class="q-dot before">1</div><div class="q-text">Park mengidentifikasi lima berkat Yusuf. Berkat-berkat ini datang karena iman Yusuf — tapi bukan karena ia sempurna. <strong>Apa perbedaan antara berkat yang datang "karena iman" dan berkat yang datang "karena kesempurnaan"?</strong></div></div>
+          <div class="q-item"><div class="q-dot before">2</div><div class="q-text">Park berargumen bahwa iman Yusuf adalah iman yang diarahkan kepada Kristus — meski Yusuf tidak tahu nama Yesus. Bagaimana iman bisa "ditujukan" kepada seseorang yang belum datang?</div></div>
+          <div class="q-item"><div class="q-dot before">3</div><div class="q-text">Buku ini dimulai dengan Kristus sebagai pusat (Bab 1) dan berakhir dengan berkat perjanjian yang tersedia melalui Kristus. Bagaimana struktur seperti ini mempengaruhi cara kamu memahami seluruh perjalanan yang Park bawa kamu lalui?</div></div>
+        </div>
+        <div class="q-after-box">
+          <span class="q-section-label after">Setelah membaca · Pertanyaan penghenti</span>
+          <div class="reflection-prompt">Kamu sudah menyelesaikan 692 tahun sejarah — dari Abraham tertidur dalam kegelapan sampai tulang Yusuf di Sikhem. <strong>Satu hal apa yang paling berubah dalam cara kamu memandang Allah setelah perjalanan ini?</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PARK CONCLUSION CHAPTER ============ -->
+<div class="chapter-block" data-part="p5">
+  <div class="chapter-card" id="ckonkl">
+    <div class="ch-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleChapter('ckonkl')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleChapter('ckonkl')}">
+      <div class="ch-num" style="font-size:12px;padding:0 4px;">Pntp</div>
+      <div class="ch-header-text">
+        <div class="ch-tag">Penutup Buku</div>
+        <div class="ch-title">Perjanjian Obor yang Masih Akan Digenapi</div>
+        <div class="ch-park-aim">Park menutup bukan dengan sejarah yang sudah selesai, tapi dengan undangan: perjanjian ini belum final. Penggenapan historis sudah terjadi — tapi penggenapan personal (dalam hidupmu) dan eskatologis (akhir zaman) masih berjalan. Kecemburuan Allah yang mendorong semua ini tidak pernah berhenti.</div>
+      </div>
+      <div class="ch-chev">▾</div>
+    </div>
+    <div class="ch-body">
+      <div class="ch-inner">
+        <span class="diagram-label">Peta Argumen</span>
+        <div class="diagram-svg-wrap">
+          <svg viewBox="0 0 680 150" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="680" height="150" fill="#0f0d12"/>
+            <rect x="10" y="25" width="175" height="100" rx="2" fill="rgba(58,140,110,0.1)" stroke="rgba(58,140,110,0.3)" stroke-width="1.5"/>
+            <text x="97" y="50" text-anchor="middle" font-size="10" fill="#5aac8e">✓ Digenapi secara historis</text>
+            <text x="97" y="68" text-anchor="middle" font-size="11" fill="#d4c9b0">1390 SM</text>
+            <text x="97" y="85" text-anchor="middle" font-size="11" fill="#d4c9b0">Tulang Yusuf di Sikhem</text>
+            <text x="97" y="102" text-anchor="middle" font-size="10" fill="#8a7e6e">692 tahun sejak janji</text>
+            <line x1="185" y1="75" x2="225" y2="75" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" marker-end="url(#akonkl)"/>
+            <rect x="225" y="25" width="175" height="100" rx="2" fill="rgba(196,98,45,0.1)" stroke="rgba(196,98,45,0.3)" stroke-width="1.5"/>
+            <text x="312" y="50" text-anchor="middle" font-size="10" fill="#c4622d">⟳ Sedang digenapi — personal</text>
+            <text x="312" y="68" text-anchor="middle" font-size="11" fill="#d4c9b0">Setiap orang percaya</text>
+            <text x="312" y="85" text-anchor="middle" font-size="11" fill="#d4c9b0">berjalan menuju Kanaan</text>
+            <text x="312" y="102" text-anchor="middle" font-size="10" fill="#8a7e6e">rohani = Kerajaan Allah</text>
+            <line x1="400" y1="75" x2="440" y2="75" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" marker-end="url(#akonkl)"/>
+            <rect x="440" y="25" width="230" height="100" rx="2" fill="rgba(201,168,76,0.1)" stroke="rgba(201,168,76,0.3)" stroke-width="1.5"/>
+            <text x="555" y="50" text-anchor="middle" font-size="10" fill="#c9a84c">◎ Akan digenapi — eskatologis</text>
+            <text x="555" y="68" text-anchor="middle" font-size="12" fill="#e8c97a" font-style="italic">Kecemburuan Allah</text>
+            <text x="555" y="85" text-anchor="middle" font-size="11" fill="#d4c9b0">tidak pernah berhenti bekerja</text>
+            <text x="555" y="102" text-anchor="middle" font-size="10" fill="#8a7e6e">sampai segala sesuatu digenapi</text>
+            <defs><marker id="akonkl" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="rgba(201,168,76,0.5)"/></marker></defs>
+          </svg>
+        </div>
+        <div class="ch-divider"></div>
+        <span class="q-section-label">Sebelum membaca · Tiga pertanyaan orientasi</span>
+        <div class="questions-before">
+          <div class="q-item"><div class="q-dot before">1</div><div class="q-text">Park berargumen bahwa perjanjian obor adalah "perjanjian kekal" (Mzm 105:8–10) — bukan hanya untuk Abraham dan Israel. <strong>Apa yang membuatnya relevan bagi kamu yang hidup 3.400 tahun setelah penggenapan di Sikhem?</strong></div></div>
+          <div class="q-item"><div class="q-dot before">2</div><div class="q-text">Park menggunakan kata "kecemburuan Allah" (<em>kana'ah</em>) untuk menggambarkan gairah Allah dalam menggenapkan perjanjian-Nya. Bagaimana gambaran Allah yang "cemburu" ini mengubah cara kamu membayangkan relasi antara Allah dan umat-Nya?</div></div>
+          <div class="q-item"><div class="q-dot before">3</div><div class="q-text">Buku ini dimulai dengan manusia yang jatuh (Bab 1) dan berakhir dengan janji yang belum selesai. <strong>Di antara keduanya ada 692 tahun sejarah yang Park telusuri. Bagaimana perjalanan membaca ini mengubah cara kamu melihat posisimu sendiri dalam sejarah keselamatan yang masih berjalan?</strong></div></div>
+        </div>
+        <div class="q-after-box">
+          <span class="q-section-label after">Setelah membaca · Pertanyaan penghenti</span>
+          <div class="reflection-prompt">Park menutup dengan sebuah keyakinan: Allah yang menyelesaikan perjanjian kepada Abraham, Ishak, Yakub, dan Yusuf — adalah Allah yang sama yang sedang mengerjakan sesuatu dalam hidupmu. <strong>Apa satu hal yang ingin kamu percayakan kepada Allah yang "cemburu" ini — hal yang belum kamu lihat penggenapannya?</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CONCLUSION ============ -->
+<div class="conclusion-wrap">
+  <h2 class="conc-title">Allah <em>tidak lupa</em></h2>
+  <p class="conc-text">692 tahun. Empat generasi. 42 kemah. Satu perjanjian yang dibuat dalam kegelapan malam di Kejadian 15 — dan digenapi kata per kata, detail per detail, sampai tulang Yusuf menyentuh tanah Sikhem.</p>
+  <p class="conc-text">Park tidak menulis buku ini untuk membuktikan kepandaiannya. Ia menulis untuk menjawab pertanyaan yang menghantui setiap jiwa yang pernah menunggu Allah tanpa jawaban: <em>apakah Ia ingat?</em></p>
+
+  <div class="conc-quote">
+    "Allah mendengar rintihan mereka; dan Allah mengingat perjanjian-Nya dengan Abraham, dengan Ishak, dan dengan Yakub."
+    <cite>Keluaran 2:24 — Jantung seluruh buku ini</cite>
+  </div>
+
+  <p class="conc-text">Padang gurunmu belum berakhir. Janji Allah atas hidupmu belum semuanya digenapi. Tapi sejarah yang Park urai selama ratusan halaman ini adalah bukti yang tidak bisa disangkal: Ia tidak melupakanmu.</p>
+  <p class="conc-text" style="font-style:italic;color:var(--gold-light);">Kamu adalah bagian dari perjanjian yang sama.</p>
+
+  <div class="appendix-link-wrap no-print">
+    <span class="appendix-link-label">Setelah selesai membaca buku ini</span>
+    <a href="forgotten-encounter.html" class="appendix-link-btn">✦ The Forgotten Encounter — Pergumulanmu →</a>
+  </div>
+  <div class="appendix-link-wrap no-print" style="border-top:none;padding-top:0;">
+    <span class="appendix-link-label">Peta visual interaktif</span>
+    <a href="42-camps.html" class="appendix-link-btn">Jelajahi 42 Kemah →</a>
+    <a href="covenant-of-the-torch.html" class="appendix-link-btn">Perjanjian Obor — Kej 15 →</a>
+  </div>
+</div>
+
+<script>
+// ============ STORAGE ============
+var STORE_KEY = 'covenant-companion-v1';
+
+function loadData() {
+  try {
+    var raw = localStorage.getItem(STORE_KEY);
+    return raw ? JSON.parse(raw) : { read: {}, notes: {}, open: {} };
+  } catch(e) { return { read: {}, notes: {}, open: {} }; }
+}
+
+function saveData(data) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch(e) {}
+}
+
+var appData = loadData();
+
+// ============ PROGRESS BAR (scroll) ============
+window.addEventListener('scroll', function() {
+  var scrollTop = window.scrollY;
+  var docHeight = document.body.scrollHeight - window.innerHeight;
+  var progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  document.getElementById('prog').style.width = progress + '%';
+
+  // Back to top visibility
+  var btt = document.getElementById('back-to-top');
+  if (btt) {
+    if (scrollTop > 400) btt.classList.add('visible');
+    else btt.classList.remove('visible');
+  }
+});
+
+// ============ TOGGLE CHAPTER ============
+function toggleChapter(id) {
+  var card = document.getElementById(id);
+  card.classList.toggle('open');
+  var isOpen = card.classList.contains('open');
+  appData.open[id] = isOpen;
+  saveData(appData);
+  // aria-expanded on header
+  var header = card.querySelector('.ch-header');
+  if (header) header.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+}
+
+// ============ EXPAND ALL ============
+function expandPart(partId) {
+  var blocks = document.querySelectorAll('[data-part="' + partId + '"] .chapter-card');
+  var allOpen = Array.from(blocks).every(function(b) { return b.classList.contains('open'); });
+  blocks.forEach(function(b) {
+    if (allOpen) { b.classList.remove('open'); appData.open[b.id] = false; }
+    else { b.classList.add('open'); appData.open[b.id] = true; }
+  });
+  saveData(appData);
+}
+
+// ============ READ TOGGLE ============
+function toggleRead(chapterId, checkbox) {
+  appData.read[chapterId] = checkbox.checked;
+  saveData(appData);
+  var card = document.getElementById(chapterId);
+  if (checkbox.checked) card.classList.add('read-done');
+  else card.classList.remove('read-done');
+  updateReadingProgress();
+}
+
+// ============ NOTES TOGGLE ============
+function toggleNotes(chapterId, btn) {
+  var panel = document.getElementById('notes-panel-' + chapterId);
+  var isOpen = panel.classList.contains('open');
+  panel.classList.toggle('open');
+  btn.classList.toggle('active');
+  btn.textContent = panel.classList.contains('open') ? '✦ Tutup Catatan' : '✦ Catatan Saya';
+  if (!isOpen) {
+    setTimeout(function() {
+      var ta = panel.querySelector('.notes-textarea');
+      if (ta) ta.focus();
+    }, 300);
+  }
+}
+
+// ============ NOTES SAVE ============
+var saveTimers = {};
+function onNotesInput(chapterId, textarea) {
+  clearTimeout(saveTimers[chapterId]);
+  saveTimers[chapterId] = setTimeout(function() {
+    appData.notes[chapterId] = textarea.value;
+    saveData(appData);
+    var badge = document.getElementById('saved-badge-' + chapterId);
+    if (badge) {
+      badge.classList.add('show');
+      setTimeout(function() { badge.classList.remove('show'); }, 1800);
+    }
+  }, 600);
+}
+
+// ============ UPDATE PROGRESS ============
+function updateReadingProgress() {
+  var allCards = document.querySelectorAll('.chapter-card[id]');
+  var total = allCards.length;
+  var done = Math.min(Object.values(appData.read).filter(Boolean).length, total);
+  var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  var fill = document.getElementById('rp-fill');
+  var count = document.getElementById('rp-count');
+  if (fill) fill.style.width = pct + '%';
+  if (count) count.textContent = done + ' / ' + total + ' bab dibaca';
+}
+
+// ============ BUILD CHAPTER EXTRAS ============
+function buildChapterExtras() {
+  var cards = document.querySelectorAll('.chapter-card[id]');
+  cards.forEach(function(card) {
+    var id = card.id;
+    var isRead = !!appData.read[id];
+    var savedNote = appData.notes[id] || '';
+
+    var readRow = document.createElement('div');
+    readRow.className = 'ch-read-row no-print';
+    readRow.innerHTML =
+      '<label class="read-label">' +
+        '<input type="checkbox" class="read-checkbox" id="read-' + id + '"' + (isRead ? ' checked' : '') + ' onchange="toggleRead(\'' + id + '\', this)">' +
+        'Tandai sudah dibaca' +
+      '</label>' +
+      '<button class="notes-toggle-btn" id="notes-btn-' + id + '" onclick="toggleNotes(\'' + id + '\', this)">✦ Catatan Saya</button>';
+
+    var notesPanel = document.createElement('div');
+    notesPanel.className = 'notes-panel no-print';
+    notesPanel.id = 'notes-panel-' + id;
+    notesPanel.innerHTML =
+      '<div class="notes-inner">' +
+        '<span class="notes-label">Catatan Pribadi — Bab ini</span>' +
+        '<textarea class="notes-textarea" id="notes-ta-' + id + '" placeholder="Tulis refleksimu di sini — apa yang tergerak, apa yang menantang, apa pertanyaan yang tersisa…" oninput="onNotesInput(\'' + id + '\', this)">' + savedNote.replace(/</g,'&lt;') + '</textarea>' +
+        '<span class="notes-saved-badge" id="saved-badge-' + id + '">✦ Tersimpan</span>' +
+      '</div>';
+
+    card.appendChild(readRow);
+    card.appendChild(notesPanel);
+
+    if (isRead) card.classList.add('read-done');
+    if (appData.open[id]) {
+      card.classList.add('open');
+      var header = card.querySelector('.ch-header');
+      if (header) header.setAttribute('aria-expanded', 'true');
+    }
+  });
+}
+
+// ============ SLOW GATES ============
+var gateTimers = {};
+var gateIds = ['c7', 'c10', 'c13'];
+
+function onGateInput(chapterId, textarea) {
+  var btn = document.getElementById('gate-btn-' + chapterId);
+  var hasText = textarea.value.trim().length >= 10;
+  if (btn) {
+    if (hasText) btn.classList.add('ready');
+    else btn.classList.remove('ready');
+  }
+  clearTimeout(gateTimers[chapterId]);
+  gateTimers[chapterId] = setTimeout(function() {
+    appData.notes['gate-' + chapterId] = textarea.value;
+    saveData(appData);
+    var badge = document.getElementById('gate-saved-' + chapterId);
+    if (badge) { badge.classList.add('show'); setTimeout(function(){ badge.classList.remove('show'); }, 1800); }
+  }, 700);
+}
+
+function unlockGate(chapterId) {
+  var btn = document.getElementById('gate-btn-' + chapterId);
+  var msg = document.getElementById('gate-msg-' + chapterId);
+  if (!btn || !msg) return;
+  btn.classList.add('unlocked');
+  btn.textContent = '✦ Sudah direspons';
+  msg.classList.add('show');
+  appData.notes['gate-unlocked-' + chapterId] = true;
+  saveData(appData);
+  setTimeout(function() {
+    msg.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  }, 400);
+}
+
+function restoreGates() {
+  gateIds.forEach(function(chapterId) {
+    var savedText = appData.notes['gate-' + chapterId] || '';
+    var isUnlocked = appData.notes['gate-unlocked-' + chapterId];
+    var ta = document.getElementById('gate-ta-' + chapterId);
+    var btn = document.getElementById('gate-btn-' + chapterId);
+    var msg = document.getElementById('gate-msg-' + chapterId);
+    if (ta && savedText) {
+      ta.value = savedText;
+      if (savedText.trim().length >= 10 && btn) btn.classList.add('ready');
+    }
+    if (isUnlocked && btn && msg) {
+      btn.classList.add('unlocked');
+      btn.textContent = '✦ Sudah direspons';
+      msg.classList.add('show');
+    }
+  });
+}
+
+// ============ INIT ============
+document.addEventListener('DOMContentLoaded', function() {
+  buildChapterExtras();
+  restoreGates();
+  updateReadingProgress();
+
+  var rpanel = document.createElement('div');
+  rpanel.className = 'reading-progress-panel no-print';
+  rpanel.innerHTML =
+    '<span class="rp-label">Progress Membaca</span>' +
+    '<div class="rp-bar-bg"><div class="rp-bar-fill" id="rp-fill" style="width:0%"></div></div>' +
+    '<span class="rp-count" id="rp-count">0 / 17 bab dibaca</span>';
+  document.body.appendChild(rpanel);
+  updateReadingProgress();
+});
+</script>
+</body>
+</html>

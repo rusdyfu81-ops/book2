@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timeline 692 Tahun — Suluh sampai Kanaan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;500;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #f9f5ed;
+  --bg2:      #f2ece0;
+  --surface:  #fff;
+  --surface2: #fdf8ef;
+  --border:   rgba(180,140,60,0.18);
+  --border2:  rgba(180,140,60,0.1);
+  --accent:   #C45A08;
+  --accent2:  #e07030;
+  --amber:    #B8922A;
+  --amber2:   rgba(184,146,42,0.12);
+  --teal:     #127a74;
+  --teal2:    rgba(18,122,116,0.1);
+  --muted:    rgba(90,60,20,0.55);
+  --text:     #2a1e0a;
+  --text2:    #6a4c22;
+  --text3:    #a07840;
+  --text4:    #c8a060;
+  --track:    rgba(180,140,60,0.25);
+  --mono:     'JetBrains Mono', monospace;
+  --serif:    'Crimson Pro', Georgia, serif;
+  --sans:     'Nunito Sans', system-ui, sans-serif;
+
+  /* node colors per event */
+  --c-suluh:  #C45A08;
+  --c-yusuf:  #8a3a70;
+  --c-raja:   #3a5a8a;
+  --c-eksod:  #c47808;
+  --c-masuk:  #2a7a48;
+  --c-tulang: #c45a08;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;line-height:1.6;}
+
+/* ── HERO ── */
+.hero {
+  background: var(--text);
+  color: #e8dcc4;
+  padding: 70px 24px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 80px,
+    rgba(255,255,255,0.02) 80px,
+    rgba(255,255,255,0.02) 81px
+  );
+}
+
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent2);
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.hero-title em { font-style: italic; color: var(--accent2); }
+
+.hero-sub {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: rgba(232,220,196,0.55);
+  letter-spacing: 0.06em;
+  position: relative;
+}
+
+/* ── SCALE INTRO ── */
+.scale-intro {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 50px 24px 20px;
+}
+
+.si-label {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 8px;
+}
+
+.si-text {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  color: var(--text2);
+  line-height: 1.75;
+  margin-bottom: 24px;
+}
+
+/* Visual scale bar: 692 years as physical width */
+.scale-bar-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px 22px;
+  margin-bottom: 14px;
+}
+
+.scale-bar-label {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.scale-comparisons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sc-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sc-row-label {
+  font-size: 0.78rem;
+  color: var(--text3);
+  min-width: 130px;
+  flex-shrink: 0;
+}
+
+.sc-bar-wrap {
+  flex: 1;
+  height: 8px;
+  background: rgba(0,0,0,0.06);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.sc-bar {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 1s ease;
+}
+
+.sc-val {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--text3);
+  min-width: 55px;
+  text-align: right;
+}
+
+/* ── TIMELINE CONTAINER ── */
+.tl-section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px 24px 20px;
+}
+
+.tl-section-title {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.tl-section-sub {
+  font-size: 0.85rem;
+  color: var(--text3);
+  margin-bottom: 28px;
+}
+
+/* Zoom control */
+.zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.zoom-label {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text3);
+}
+
+.zoom-slider {
+  -webkit-appearance: none;
+  width: 180px;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  outline: none;
+}
+.zoom-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+}
+.zoom-slider::-moz-range-thumb {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  border: none;
+}
+
+.zoom-val {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--amber);
+  min-width: 36px;
+}
+
+.zoom-reset {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--text3);
+  background: none;
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  padding: 3px 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.zoom-reset:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Timeline scroll wrapper */
+.tl-scroll {
+  overflow-x: auto;
+  padding-bottom: 12px;
+  cursor: grab;
+}
+.tl-scroll:active { cursor: grabbing; }
+.tl-scroll::-webkit-scrollbar { height: 4px; }
+.tl-scroll::-webkit-scrollbar-track { background: transparent; }
+.tl-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* The SVG timeline */
+#tl-svg {
+  display: block;
+  transition: width 0.4s ease;
+}
+
+/* ── INTERVALS SECTION ── */
+.intervals-section {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px 24px 60px;
+}
+
+.intervals-title {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.intervals-sub {
+  font-size: 0.85rem;
+  color: var(--text3);
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.interval-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  align-items: center;
+}
+
+.ic-left {}
+.ic-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+.ic-refs {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--amber);
+  margin-bottom: 5px;
+}
+.ic-hint {
+  font-size: 0.8rem;
+  color: var(--text3);
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.ic-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.ic-input {
+  width: 72px;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  color: var(--text);
+  padding: 6px 8px;
+  text-align: center;
+  -moz-appearance: textfield;
+}
+.ic-input::-webkit-outer-spin-button,
+.ic-input::-webkit-inner-spin-button { -webkit-appearance: none; }
+.ic-input:focus { outline: none; border-color: var(--accent); }
+.ic-input.correct { border-color: var(--teal); color: var(--teal); }
+.ic-input.wrong   { border-color: #c04040; }
+
+.ic-unit {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.ic-reveal {
+  display: none;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal);
+}
+.ic-reveal.visible { display: block; }
+
+.ic-check-btn {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 3px 7px;
+  color: var(--text3);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.ic-check-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Special: 56-year block */
+.interval-card.highlight-56 {
+  border-color: rgba(196,90,8,0.3);
+  background: rgba(196,90,8,0.04);
+}
+
+/* ── DETAIL PANEL (tooltip/sidebar) ── */
+.detail-panel {
+  max-width: 760px;
+  margin: 0 auto 0;
+  padding: 0 24px;
+}
+
+.detail-box {
+  background: var(--surface);
+  border: 1.5px solid var(--accent);
+  border-radius: 12px;
+  padding: 22px 24px;
+  display: none;
+  animation: detail-in 0.25s ease;
+}
+.detail-box.visible { display: block; }
+
+@keyframes detail-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.detail-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.detail-year-badge {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: white;
+  background: var(--accent);
+  border-radius: 6px;
+  padding: 4px 10px;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+.detail-title {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.detail-refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.detail-ref-chip {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--amber);
+  background: var(--amber2);
+  border: 1px solid rgba(184,146,42,0.25);
+  border-radius: 4px;
+  padding: 3px 8px;
+}
+
+.detail-text {
+  font-size: 0.9rem;
+  color: var(--text2);
+  line-height: 1.75;
+  margin-bottom: 10px;
+}
+.detail-text strong { color: var(--text); }
+
+.detail-cat {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-top: 8px;
+  font-style: italic;
+}
+
+.detail-close {
+  float: right;
+  background: none;
+  border: none;
+  color: var(--text3);
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+  padding: 0 0 4px 8px;
+  transition: color 0.15s;
+}
+.detail-close:hover { color: var(--accent); }
+
+/* ── DISCLAIMER & NAV ── */
+.disc-section {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 24px 20px;
+}
+
+.disc-box {
+  background: var(--surface2);
+  border: 1px solid rgba(184,146,42,0.2);
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-size: 0.82rem;
+  color: var(--text3);
+  line-height: 1.65;
+}
+.disc-box strong { color: var(--amber); }
+
+.foot-nav {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px 24px 70px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.nav-btn {
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:8px;padding:10px 16px;color:var(--text2);
+  font-size:0.85rem;font-weight:600;text-decoration:none;transition:all 0.15s;
+}
+.nav-btn:hover{border-color:var(--accent);color:var(--text);}
+.nav-btn.primary{border-color:var(--accent);color:var(--accent);}
+.nav-btn.primary:hover{background:rgba(196,90,8,0.06);}
+
+@media(max-width:600px){
+  .interval-card { grid-template-columns: 1fr; }
+  .ic-right { flex-direction: row; align-items: center; }
+
+  .eco-footer-grid { gap: 6px; }
+  .footer-tool-link { font-size: 0.68rem; padding: 4px 10px; }
+  .foot-nav { flex-direction: column; }
+}
+
+/* ── ECOSYSTEM FOOTER ── */
+.eco-footer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 30px 24px 60px;
+  text-align: center;
+  border-top: 1px solid var(--border2);
+}
+.eco-footer-text {
+  font-size: 0.8rem;
+  color: var(--text2);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+.eco-hub-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+.eco-hub-link:hover { text-decoration: underline; }
+.eco-footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.footer-tool-link {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.73rem;
+  color: var(--text2);
+  background: var(--surface, rgba(255,255,255,0.7));
+  border: 1px solid var(--border2);
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.footer-tool-link:hover {
+  color: var(--accent);
+  border-color: rgba(196,90,8,0.35);
+  background: rgba(196,90,8,0.06);
+}
+
+/* ── TIMELINE NODE ANIMATION ── */
+.tl-node {
+  transition: r 0.2s ease, opacity 0.2s ease;
+  cursor: pointer;
+}
+.tl-node:hover {
+  opacity: 1 !important;
+}
+.tl-node-ring {
+  animation: pulse-ring 2.5s ease-in-out infinite;
+}
+@keyframes pulse-ring {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.6; }
+}
+
+/* ── PRINT ── */
+@media print {
+  .no-print, .eco-footer-grid, .foot-nav { display: none !important; }
+  body { background: white; color: #1a1a1a; }
+  .interval-card { box-shadow: none; border: 1px solid #ddd; }
+}
+
+.skip-to-content {
+  display:inline-block;
+  margin-top:18px;
+  padding:8px 18px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:20px;
+  color:rgba(255,255,255,0.45);
+  font-family:var(--mono, monospace);
+  font-size:0.72rem;
+  letter-spacing:0.08em;
+  text-decoration:none;
+  transition:all 0.2s;
+}
+.skip-to-content:hover {
+  background:rgba(255,255,255,0.1);
+  color:rgba(255,255,255,0.75);
+}
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Ekosistem · Pertemuan yang Terlupakan</div>
+  <h1 class="hero-title">692 Tahun —<br><em>Dilihat dari Atas</em></h1>
+  <div class="hero-sub">2082 SM · Kejadian 15 → 1390 SM · Yosua 24 · Sistem Kronologi Buku</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px;">
+    <span style="font-family:var(--mono,monospace);font-size:0.62rem;letter-spacing:0.1em;padding:4px 10px;border:1px solid rgba(212,87,10,0.3);border-radius:4px;color:var(--accent,#D4570A);background:rgba(212,87,10,0.06);">📖 Buku hal. 63–66 · Bab 4 — Kronologi Perjanjian Suluh</span>
+    <span style="font-family:var(--mono,monospace);font-size:0.62rem;letter-spacing:0.1em;padding:4px 10px;border:1px solid rgba(212,87,10,0.3);border-radius:4px;color:var(--accent,#D4570A);background:rgba(212,87,10,0.06);">📖 Buku hal. 390–411 · Bab 14–15 — Penaklukan &amp; Penggenapan</span>
+  </div>
+  <a href="#konten" class="skip-to-content">⤵ Langsung ke konten</a>
+</section>
+
+<!-- SCALE INTRO -->
+<section class="scale-intro" id="konten">
+  <div class="si-label">Seberapa panjang 692 tahun?</div>
+  <p class="si-text">
+    Sebelum membaca titik-titik di bawah, luangkan satu menit untuk merasakan skalanya.
+    692 tahun lebih panjang dari Amerika Serikat yang pernah ada. Lebih panjang dari
+    seluruh era modern Eropa. Perjanjian Suluh dimulai sebelum ada catatan sejarah Tiongkok yang tertulis.
+  </p>
+
+  <div class="scale-bar-wrap">
+    <div class="scale-bar-label">
+      <span>Perbandingan skala waktu</span>
+      <span>692 tahun = 100%</span>
+    </div>
+    <div class="scale-comparisons">
+      <div class="sc-row">
+        <span class="sc-row-label">692 tahun (perjanjian ini)</span>
+        <div class="sc-bar-wrap"><div class="sc-bar" style="width:100%;background:var(--accent);opacity:0.8;"></div></div>
+        <span class="sc-val">692 th</span>
+      </div>
+      <div class="sc-row">
+        <span class="sc-row-label">Amerika Serikat (~1776–kini)</span>
+        <div class="sc-bar-wrap"><div class="sc-bar" style="width:36%;background:var(--teal);opacity:0.7;"></div></div>
+        <span class="sc-val">~250 th</span>
+      </div>
+      <div class="sc-row">
+        <span class="sc-row-label">Reformasi Protestan (1517–kini)</span>
+        <div class="sc-bar-wrap"><div class="sc-bar" style="width:74%;background:var(--amber);opacity:0.7;"></div></div>
+        <span class="sc-val">~508 th</span>
+      </div>
+      <div class="sc-row">
+        <span class="sc-row-label">Dinasti Ming Tiongkok</span>
+        <div class="sc-bar-wrap"><div class="sc-bar" style="width:40%;background:#7a5a9a;opacity:0.7;"></div></div>
+        <span class="sc-val">~276 th</span>
+      </div>
+      <div class="sc-row">
+        <span class="sc-row-label">Kekaisaran Romawi Barat</span>
+        <div class="sc-bar-wrap"><div class="sc-bar" style="width:71%;background:#5a7a9a;opacity:0.7;"></div></div>
+        <span class="sc-val">~493 th</span>
+      </div>
+    </div>
+  </div>
+  <p style="font-size:0.78rem;color:var(--text3);font-style:italic;">
+    Buku ini berargumen bahwa selama 692 tahun itu, Allah tidak lupa pada satu perjanjian yang dibuat dalam satu malam.
+  </p>
+</section>
+
+<!-- TIMELINE SVG -->
+<section class="tl-section">
+  <h2 class="tl-section-title">Enam Titik Kunci</h2>
+  <p class="tl-section-sub">Klik titik untuk membuka detail. Geser slider untuk zoom. Drag untuk scroll.</p>
+
+  <div class="zoom-controls">
+    <span class="zoom-label">Zoom</span>
+    <input type="range" class="zoom-slider" id="zoom-slider" min="1" max="4" step="0.1" value="1" oninput="setZoom(this.value)">
+    <span class="zoom-val" id="zoom-val">1×</span>
+    <button class="zoom-reset" onclick="setZoom(1)">reset</button>
+  </div>
+
+  <div class="tl-scroll" id="tl-scroll">
+    <svg id="tl-svg" viewBox="0 0 900 180" height="180" xmlns="http://www.w3.org/2000/svg">
+
+      <!-- Track line -->
+      <line x1="60" y1="90" x2="840" y2="90" stroke="rgba(180,140,60,0.3)" stroke-width="2"/>
+
+      <!-- Year labels top -->
+      <text x="60"  y="22" text-anchor="middle" font-size="9" font-family="JetBrains Mono,monospace" fill="rgba(160,120,60,0.7)">2082 SM</text>
+      <text x="840" y="22" text-anchor="middle" font-size="9" font-family="JetBrains Mono,monospace" fill="rgba(160,120,60,0.7)">1390 SM</text>
+      <text x="450" y="22" text-anchor="middle" font-size="8.5" font-family="JetBrains Mono,monospace" fill="rgba(160,120,60,0.5)">← 692 tahun →</text>
+
+      <!-- Interval segments (colored spans between nodes) -->
+      <!-- Seg 1: Suluh→Yusuf wafat = 276 th (2082-1806) = 276/692 * 780 = 311px wide from x=60 -->
+      <rect x="60" y="86" width="311" height="8" rx="4" fill="rgba(196,90,8,0.15)"/>
+      <text x="215" y="77" text-anchor="middle" font-size="8" font-family="JetBrains Mono,monospace" fill="rgba(196,90,8,0.6)">276 th</text>
+
+      <!-- Seg 2: Yusuf→Raja baru = 1806-1730=76 th approx (Kel 1:8 — "raja baru") = 76/692*780 = 86px -->
+      <rect x="371" y="86" width="86" height="8" rx="4" fill="rgba(58,90,138,0.15)"/>
+      <text x="414" y="77" text-anchor="middle" font-size="8" font-family="JetBrains Mono,monospace" fill="rgba(58,90,138,0.6)">~76 th</text>
+
+      <!-- Seg 3: Raja→Eksodus = 1730-1446=284 th = 284/692*780 = 320px -->
+      <rect x="457" y="86" width="320" height="8" rx="4" fill="rgba(196,120,8,0.13)"/>
+      <text x="617" y="77" text-anchor="middle" font-size="8" font-family="JetBrains Mono,monospace" fill="rgba(196,120,8,0.6)">~284 th</text>
+
+      <!-- Seg 4: Eksodus→Masuk = 40 th = 40/692*780 = 45px -->
+      <rect x="777" y="82" width="45" height="16" rx="4" fill="rgba(42,122,72,0.15)"/>
+      <text x="799" y="77" text-anchor="middle" font-size="8" font-family="JetBrains Mono,monospace" fill="rgba(42,122,72,0.6)">40</text>
+
+      <!-- Seg 5: Masuk→Tulang = 16 th = 16/692*780 = 18px — show as tight band -->
+      <rect x="822" y="82" width="18" height="16" rx="3" fill="rgba(196,90,8,0.25)"/>
+      <text x="831" y="77" text-anchor="middle" font-size="8" font-family="JetBrains Mono,monospace" fill="rgba(196,90,8,0.7)">16</text>
+
+      <!-- "56 tahun memikul tulang" bracket -->
+      <line x1="777" y1="145" x2="840" y2="145" stroke="rgba(196,90,8,0.5)" stroke-width="1.2"/>
+      <line x1="777" y1="140" x2="777" y2="150" stroke="rgba(196,90,8,0.5)" stroke-width="1.2"/>
+      <line x1="840" y1="140" x2="840" y2="150" stroke="rgba(196,90,8,0.5)" stroke-width="1.2"/>
+      <text x="808" y="163" text-anchor="middle" font-size="8" font-family="JetBrains Mono,monospace" fill="rgba(196,90,8,0.75)">56 th memikul tulang</text>
+
+      <!-- NODE 1: Perjanjian Suluh (x=60) -->
+      <circle cx="60" cy="90" r="13" fill="#C45A08" opacity="0.9" class="tl-node" data-id="suluh" style="cursor:pointer;" onclick="showDetail('suluh')"/>
+      <circle cx="60" cy="90" r="17" fill="none" stroke="#C45A08" stroke-width="1.5" opacity="0.35" class="tl-node-ring"/>
+      <text x="60" y="94" text-anchor="middle" font-size="10" fill="white" font-family="Nunito Sans,sans-serif" font-weight="800" style="pointer-events:none;">🔥</text>
+      <text x="60" y="118" text-anchor="middle" font-size="9" font-family="Nunito Sans,sans-serif" font-weight="700" fill="#C45A08">Perjanjian Suluh</text>
+      <text x="60" y="130" text-anchor="middle" font-size="8" font-family="JetBrains Mono,monospace" fill="rgba(160,120,60,0.7)">2082 SM</text>
+
+      <!-- NODE 2: Kematian Yusuf (x=60+311=371) -->
+      <circle cx="371" cy="90" r="11" fill="#8a3a70" opacity="0.85" class="tl-node" data-id="yusuf" style="cursor:pointer;" onclick="showDetail('yusuf')"/>
+      <text x="371" y="94" text-anchor="middle" font-size="9" fill="white" font-family="Nunito Sans,sans-serif" font-weight="700" style="pointer-events:none;">†</text>
+      <text x="371" y="118" text-anchor="middle" font-size="9" font-family="Nunito Sans,sans-serif" font-weight="700" fill="#8a3a70">Yusuf wafat</text>
+      <text x="371" y="130" text-anchor="middle" font-size="8" font-family="JetBrains Mono,monospace" fill="rgba(160,120,60,0.7)">1806 SM</text>
+
+      <!-- NODE 3: Raja baru (x=371+86=457) -->
+      <circle cx="457" cy="90" r="11" fill="#3a5a8a" opacity="0.85" class="tl-node" data-id="raja" style="cursor:pointer;" onclick="showDetail('raja')"/>
+      <text x="457" y="94" text-anchor="middle" font-size="9" fill="white" font-family="Nunito Sans,sans-serif" font-weight="700" style="pointer-events:none;">👑</text>
+      <text x="457" y="118" text-anchor="middle" font-size="9" font-family="Nunito Sans,sans-serif" font-weight="700" fill="#3a5a8a">Raja baru</text>
+      <text x="457" y="130" text-anchor="middle" font-size="8" font-family="JetBrains Mono,monospace" fill="rgba(160,120,60,0.7)">~1730 SM</text>
+
+      <!-- NODE 4: Eksodus (x=457+320=777) -->
+      <circle cx="777" cy="90" r="13" fill="#c47808" opacity="0.9" class="tl-node" data-id="eksodus" style="cursor:pointer;" onclick="showDetail('eksodus')"/>
+      <circle cx="777" cy="90" r="17" fill="none" stroke="#c47808" stroke-width="1.5" opacity="0.35" class="tl-node-ring"/>
+      <text x="777" y="94" text-anchor="middle" font-size="10" fill="white" font-family="Nunito Sans,sans-serif" font-weight="800" style="pointer-events:none;">🌊</text>
+      <text x="777" y="118" text-anchor="middle" font-size="9" font-family="Nunito Sans,sans-serif" font-weight="700" fill="#c47808">Eksodus</text>
+      <text x="777" y="130" text-anchor="middle" font-size="8" font-family="JetBrains Mono,monospace" fill="rgba(160,120,60,0.7)">1446 SM</text>
+
+      <!-- NODE 5: Masuk Kanaan (x=777+45=822) -->
+      <circle cx="822" cy="90" r="9" fill="#2a7a48" opacity="0.85" class="tl-node" data-id="kanaan" style="cursor:pointer;" onclick="showDetail('kanaan')"/>
+      <text x="822" y="94" text-anchor="middle" font-size="8" fill="white" font-family="Nunito Sans,sans-serif" font-weight="700" style="pointer-events:none;">⛺</text>
+      <text x="822" y="118" text-anchor="middle" font-size="8.5" font-family="Nunito Sans,sans-serif" font-weight="700" fill="#2a7a48">Masuk Kanaan</text>
+      <text x="822" y="130" text-anchor="middle" font-size="8" font-family="JetBrains Mono,monospace" fill="rgba(160,120,60,0.7)">1406 SM</text>
+
+      <!-- NODE 6: Penguburan Tulang (x=840) -->
+      <circle cx="840" cy="90" r="11" fill="#C45A08" opacity="0.9" class="tl-node" data-id="tulang" style="cursor:pointer;" onclick="showDetail('tulang')"/>
+      <circle cx="840" cy="90" r="15" fill="none" stroke="#C45A08" stroke-width="1.5" opacity="0.5" class="tl-node-ring"/>
+      <text x="840" y="94" text-anchor="middle" font-size="9" fill="white" font-family="Nunito Sans,sans-serif" font-weight="700" style="pointer-events:none;">🦴</text>
+      <text x="840" y="118" text-anchor="middle" font-size="9" font-family="Nunito Sans,sans-serif" font-weight="700" fill="#C45A08">Tulang dikubur</text>
+      <text x="840" y="130" text-anchor="middle" font-size="8" font-family="JetBrains Mono,monospace" fill="rgba(160,120,60,0.7)">1390 SM</text>
+
+    </svg>
+  </div>
+</section>
+
+<!-- DETAIL PANEL -->
+<div class="detail-panel">
+  <div class="detail-box" id="detail-box">
+    <button class="detail-close" onclick="closeDetail()">✕</button>
+    <div class="detail-header">
+      <span class="detail-year-badge" id="detail-year">—</span>
+      <div class="detail-title" id="detail-title">—</div>
+    </div>
+    <div class="detail-refs" id="detail-refs"></div>
+    <div class="detail-text" id="detail-text"></div>
+    <div class="detail-cat" id="detail-cat"></div>
+  </div>
+</div>
+
+<!-- INTERVALS: berapa lama? -->
+<section class="intervals-section">
+  <h2 class="intervals-title">Berapa lama antar titik?</h2>
+  <p class="intervals-sub">
+    Isi dulu hitunganmu dari teks — sebelum klik "cek". Angka untuk langkah ini bisa kamu temukan
+    dengan mengurangkan dua tahun yang kamu lihat di timeline, atau dari teks secara langsung.
+  </p>
+
+  <!-- Interval 1 -->
+  <div class="interval-card">
+    <div class="ic-left">
+      <div class="ic-label">Perjanjian Suluh → Kematian Yusuf</div>
+      <div class="ic-refs">Kej 15 · Kej 50:26</div>
+      <div class="ic-hint">Berapa tahun antara malam suluh berapi dan saat Yusuf mengucapkan wasiat tentang tulangnya?</div>
+    </div>
+    <div class="ic-right">
+      <input type="number" class="ic-input" id="gap-1" placeholder="___" min="0" max="999">
+      <span class="ic-unit">tahun</span>
+      <button class="ic-check-btn" onclick="checkGap(1, 276)">cek</button>
+      <div class="ic-reveal" id="gap-reveal-1">276 th</div>
+    </div>
+  </div>
+
+  <!-- Interval 2 -->
+  <div class="interval-card">
+    <div class="ic-left">
+      <div class="ic-label">Kematian Yusuf → Eksodus</div>
+      <div class="ic-refs">Kej 50:26 · Kel 12:40–41 · Kel 1:8</div>
+      <div class="ic-hint">Berapa tahun dari wafatnya Yusuf sampai Israel keluar dari Mesir? Perhatikan Keluaran 1:8 — "raja baru yang tidak mengenal Yusuf."</div>
+    </div>
+    <div class="ic-right">
+      <input type="number" class="ic-input" id="gap-2" placeholder="___" min="0" max="999">
+      <span class="ic-unit">tahun</span>
+      <button class="ic-check-btn" onclick="checkGap(2, 360)">cek</button>
+      <div class="ic-reveal" id="gap-reveal-2">360 th</div>
+    </div>
+  </div>
+
+  <!-- Interval 3 -->
+  <div class="interval-card">
+    <div class="ic-left">
+      <div class="ic-label">Eksodus → Masuk Kanaan</div>
+      <div class="ic-refs">Bil 14:34 · Ul 1:3</div>
+      <div class="ic-hint">Berapa tahun Israel mengembara di padang gurun? Petunjuk ada di Bilangan 14:34 dan Ulangan 1:3.</div>
+    </div>
+    <div class="ic-right">
+      <input type="number" class="ic-input" id="gap-3" placeholder="___" min="0" max="99">
+      <span class="ic-unit">tahun</span>
+      <button class="ic-check-btn" onclick="checkGap(3, 40)">cek</button>
+      <div class="ic-reveal" id="gap-reveal-3">40 th</div>
+    </div>
+  </div>
+
+  <!-- Interval 4 — 56 tahun highlight -->
+  <div class="interval-card highlight-56">
+    <div class="ic-left">
+      <div class="ic-label">Eksodus → Penguburan Tulang (total: memikul tulang)</div>
+      <div class="ic-refs">Kel 13:19 · Bil 14:34 · Yos 14:7,10 · Yos 24:32</div>
+      <div class="ic-hint">
+        Ini adalah interval khusus. Tulang Yusuf dibawa dari Mesir (Kel 13:19) dan baru dikuburkan di Sikhem
+        setelah penaklukan Kanaan (Yos 24:32). Buka Yosua 14:7 dan 14:10 — Kaleb mengintai usia 40,
+        menerima tanah usia 85. Berapa tahun total tulang dipikulkan?
+      </div>
+    </div>
+    <div class="ic-right">
+      <input type="number" class="ic-input" id="gap-4" placeholder="___" min="0" max="99">
+      <span class="ic-unit">tahun</span>
+      <button class="ic-check-btn" onclick="checkGap(4, 56)">cek</button>
+      <div class="ic-reveal" id="gap-reveal-4">56 th</div>
+    </div>
+  </div>
+
+  <!-- Interval 5: total -->
+  <div class="interval-card" style="border-color:rgba(196,90,8,0.3);background:rgba(196,90,8,0.03);">
+    <div class="ic-left">
+      <div class="ic-label">Total — Perjanjian Suluh → Penguburan Tulang</div>
+      <div class="ic-refs">Kej 15 → Yos 24:32</div>
+      <div class="ic-hint">Jumlahkan semua interval di atas, atau hitung langsung dari dua tahun ujung (2082 SM dan 1390 SM).</div>
+    </div>
+    <div class="ic-right">
+      <input type="number" class="ic-input" id="gap-5" placeholder="___" min="0" max="999">
+      <span class="ic-unit">tahun</span>
+      <button class="ic-check-btn" onclick="checkGap(5, 692)">cek</button>
+      <div class="ic-reveal" id="gap-reveal-5">692 th ✓</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- DISCLAIMER -->
+<section class="disc-section">
+  <div class="disc-box">
+    <strong>Kategori B — sistem kronologi buku ini.</strong>
+    Semua tahun di halaman ini diambil dari sistem kronologi buku ini yang dibangun di atas pembacaan literal 1 Raja-raja 6:1 (480 tahun Eksodus → Bait Suci Salomo = 966 SM, maka Eksodus = 1446 SM).
+    Titik "raja baru" (~1730 SM) adalah perkiraan — tidak disebutkan secara eksplisit dalam teks.
+    Lama penaklukan Kanaan (16 tahun → total 56 tahun memikul tulang) menggunakan data usia Kaleb di Yosua 14.
+    Sistem lain mungkin menghasilkan angka berbeda, tapi urutan kejadiannya adalah Kategori A.
+  </div>
+</section>
+
+<!-- NAV -->
+<nav class="foot-nav">
+  <a href="reading-companion.html#c11" class="nav-btn">← RC Bab 11 · Mesir &amp; Perbudakan</a>
+  <a href="reading-companion.html#c14" class="nav-btn">← RC Bab 14 · Kanaan</a>
+  <a href="kalkulator-692-tahun.html" class="nav-btn primary">Kalkulator 692 Tahun →</a>
+  <a href="perjanjian-suluh-genesis15.html" class="nav-btn">Perjanjian Suluh Kej 15 →</a>
+  <a href="empat-generasi-iman.html" class="nav-btn">Empat Generasi →</a>
+  <a href="42-camps.html" class="nav-btn">42 Perkemahan →</a>
+  <a href="cermin-setelah-buku.html" class="nav-btn">Cermin Setelah Buku →</a>
+  <a href="index.html" class="nav-btn">Hub</a>
+</nav>
+
+<footer class="eco-footer">
+  <div class="eco-footer-text">
+    <em>Pertemuan yang Terlupakan</em> · Ekosistem Digital Buku 2<br>
+    <a href="index.html" class="eco-hub-link">← Hub Utama</a>
+  </div>
+  <div class="eco-footer-grid">
+    <a class="footer-tool-link" href="reading-companion.html">📖 Reading Companion</a>
+    <a class="footer-tool-link" href="perjanjian-suluh-genesis15.html">🔥 Perjanjian Suluh</a>
+    <a class="footer-tool-link" href="kalkulator-692-tahun.html">🔢 Kalkulator 692</a>
+    <a class="footer-tool-link" href="empat-generasi-iman.html">👤 Empat Generasi</a>
+    <a class="footer-tool-link" href="42-camps.html">⛺ 42 Perkemahan</a>
+    <a class="footer-tool-link" href="cermin-setelah-buku.html">🪞 Cermin</a>
+  </div>
+</footer>
+
+<script>
+/* ── DATA ── */
+const DETAILS = {
+  suluh: {
+    year: '2082 SM',
+    title: 'Perjanjian Suluh — Kejadian 15',
+    refs: ['Kej 15:1–21', 'Kej 12:4', 'Kej 16:3'],
+    text: `Malam yang mengubah segalanya. Abraham berusia 84 tahun. Allah menyuruhnya mengambil hewan-hewan, membelahinya, dan meletakkannya berhadapan. Saat matahari terbenam, <strong>tardemah</strong> (tidur lelap ilahi) menguasai Abraham. Ia tidak melintas. Hanya Allah — dalam wujud tungku berasap dan suluh berapi — yang melintas di antara daging yang terbelah. Perjanjian ini <strong>sepihak</strong>: jika dilanggar, Allah yang menanggung konsekuensinya, bukan Abraham.`,
+    cat: 'Kategori A (sepihak) + B (implikasi salib — tafsiran buku ini)'
+  },
+  yusuf: {
+    year: '1806 SM',
+    title: 'Kematian Yusuf — Kejadian 50:26',
+    refs: ['Kej 50:24–26', 'Ibr 11:22', 'Kel 13:19'],
+    text: `Yusuf, "keturunan keempat" dalam tafsiran buku ini (Abraham → Ishak → Yakub → Yusuf), meninggal pada usia 110 tahun. Kata-kata terakhirnya bukan tentang warisannya sebagai mangkubumi Mesir. Ia meminta sumpah: <strong>"Allah pasti akan memperhatikan kamu, dan kamu harus membawa tulang-tulangku dari sini."</strong> Ibrani 11:22 menyebut ini sebagai tindakan iman terbesarnya — karena ia percaya pada sesuatu yang tidak akan ia lihat sendiri. 276 tahun setelah Perjanjian Suluh, garis perjanjian aktif menutup babnya — dan membuka babak berikutnya.`,
+    cat: 'Kategori A (teks wasiat) + B (identifikasi Yusuf sebagai keturunan keempat — tafsiran buku ini)'
+  },
+  raja: {
+    year: '~1730 SM',
+    title: '"Raja baru yang tidak mengenal Yusuf" — Keluaran 1:8',
+    refs: ['Kel 1:8–14', 'Kel 1:22'],
+    text: `"Kemudian bangkitlah seorang raja baru memerintah Mesir, yang tidak mengenal Yusuf." (Kel 1:8). Titik balik ini tidak diberi tanggal dalam teks. Perkiraan buku ini sekitar 1730 SM — tapi ini hanya estimasi. Yang penting secara naratif: selama ~76 tahun setelah Yusuf wafat, status Israel berubah dari tamu kehormatan menjadi budak. Tanpa catatan Alkitab tentang apa yang terjadi di antara itu. Tuhan tidak menjelaskan jeda ini — dan perjanjian tampaknya "diam."`,
+    cat: 'Tahun adalah estimasi (tidak ada dalam teks) — Kategori B. Kejadian itu sendiri Kategori A.'
+  },
+  eksodus: {
+    year: '1446 SM',
+    title: 'Eksodus — Keluaran 14',
+    refs: ['Kel 12:40–41', '1 Raj 6:1', 'Kel 14:21–31'],
+    text: `636 tahun setelah Perjanjian Suluh, Allah menggenapi klausa ketiga: bangsa yang memperbudak dihukum (sepuluh tulah), dan Israel keluar "dengan harta benda yang banyak." Laut Merah terbelah. Klausa nubuat 1 dan 3 dari Kejadian 15:13–14 terpenuhi. Tulang Yusuf ikut dibawa — <strong>wasiat yang sudah 360 tahun menunggu mulai berjalan.</strong> Dalam sistem buku ini, Eksodus 1446 SM dihitung dari 1 Raja-raja 6:1: tahun keempat Salomo (966 SM) + 480 tahun = 1446 SM.`,
+    cat: 'Tahun 1446 SM: Kategori B (ada juga sarjana yang menempatkan Eksodus abad ke-13 SM). Kejadian: Kategori A.'
+  },
+  kanaan: {
+    year: '1406 SM',
+    title: 'Masuk Kanaan — Yosua 4–5',
+    refs: ['Yos 4:19', 'Yos 5:10–12', 'Kel 13:19'],
+    text: `Setelah 40 tahun mengembara, bangsa Israel menyeberangi Yordan dan berkemah di Gilgal. Di sini: sunat diperbaharui, Paskah dirayakan, manna berhenti. Dan tulang Yusuf masih dibawa. Penaklukan Kanaan baru dimulai — dan tulang itu belum bisa dikuburkan sampai ada tanah yang resmi menjadi milik Israel. Menurut buku ini, proses ini memakan waktu sekitar 16 tahun (dari data usia Kaleb di Yosua 14:7 dan 14:10).`,
+    cat: 'Kategori A (urutan kejadian) + B (lama penaklukan 16 tahun — dari data usia Kaleb, bukan pernyataan eksplisit)'
+  },
+  tulang: {
+    year: '1390 SM',
+    title: 'Penguburan Tulang Yusuf — Yosua 24:32',
+    refs: ['Yos 24:32', 'Kej 50:25', 'Kel 13:19'],
+    text: `"Tulang-tulang Yusuf yang telah dibawa orang Israel dari Mesir, dikuburkan mereka di Sikhem." (Yos 24:32). Tepat di tanah yang dibeli Yakub dari anak-anak Hamor (Kej 33:19). Wasiat Kejadian 50:25 — yang diucapkan 416 tahun sebelumnya — akhirnya digenapi. 56 tahun setelah Eksodus, tulang yang dipikulkan dari Mesir menemukan tanah peristirahatan. Dan dengan itu, <strong>692 tahun antara malam di Kejadian 15 dan penguburan ini menutup lingkarannya.</strong>`,
+    cat: 'Kategori A (teks Yosua 24:32 langsung). Tahun 1390 SM: Kategori B.'
+  }
+};
+
+/* ── ZOOM ── */
+let currentZoom = 1;
+function setZoom(z) {
+  currentZoom = parseFloat(z);
+  document.getElementById('zoom-val').textContent = parseFloat(z).toFixed(1) + '×';
+  document.getElementById('zoom-slider').value = z;
+  const svg = document.getElementById('tl-svg');
+  const baseW = 900;
+  const newW = Math.round(baseW * currentZoom);
+  svg.setAttribute('width', newW);
+}
+
+/* ── DRAG TO SCROLL ── */
+(function() {
+  const el = document.getElementById('tl-scroll');
+  let isDown = false, startX, scrollLeft;
+  el.addEventListener('mousedown', e => { isDown = true; startX = e.pageX - el.offsetLeft; scrollLeft = el.scrollLeft; });
+  el.addEventListener('mouseleave', () => isDown = false);
+  el.addEventListener('mouseup',    () => isDown = false);
+  el.addEventListener('mousemove',  e => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - el.offsetLeft;
+    el.scrollLeft = scrollLeft - (x - startX);
+  });
+})();
+
+/* ── DETAIL PANEL ── */
+function showDetail(id) {
+  const d = DETAILS[id];
+  if (!d) return;
+  document.getElementById('detail-year').textContent  = d.year;
+  document.getElementById('detail-title').textContent = d.title;
+  document.getElementById('detail-text').innerHTML    = d.text;
+  document.getElementById('detail-cat').textContent   = d.cat;
+
+  const refsEl = document.getElementById('detail-refs');
+  refsEl.innerHTML = d.refs.map(r => `<span class="detail-ref-chip">${r}</span>`).join('');
+
+  const box = document.getElementById('detail-box');
+  box.classList.add('visible');
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function closeDetail() {
+  document.getElementById('detail-box').classList.remove('visible');
+}
+
+/* ── INTERVAL CHECK ── */
+function checkGap(n, answer) {
+  const input = document.getElementById('gap-' + n);
+  const reveal = document.getElementById('gap-reveal-' + n);
+  const val = parseInt(input.value);
+
+  reveal.classList.add('visible');
+
+  if (!isNaN(val)) {
+    if (val === answer) {
+      input.classList.add('correct');
+      input.classList.remove('wrong');
+    } else {
+      input.classList.add('wrong');
+      input.classList.remove('correct');
+    }
+  }
+}
+</script>
+</body>
+</html>

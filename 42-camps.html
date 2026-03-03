@@ -740,6 +740,125 @@ body.journey-mode .year-badge{left:calc(240px + 50%);transform:translateX(-50%)}
   /* App height fix — address bar di iOS/Android */
   .app-body{height:calc(100dvh - 52px)}
 }
+
+/* ── PRINT ── */
+@media print {
+  .site-header, .mode-switcher, .hdr-btn, .panel-left, .jm-nav, .map-dots { display: none !important; }
+  html, body { overflow: visible; height: auto; }
+  .app-body { display: block; overflow: visible; }
+}
+
+/* ── FOCUS STATES ── */
+.hdr-btn:focus-visible, .ms-btn:focus-visible, button:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* ── MISSING COMPONENT STYLES ── */
+.dp-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+.dp-loc-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  color: var(--grey);
+  line-height: 1.5;
+}
+.jm-rfq {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-style: italic;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.7;
+  margin-bottom: 10px;
+  padding: 8px 0;
+}
+.notes-empty {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: var(--grey);
+  text-align: center;
+  padding: 30px 20px;
+  line-height: 1.7;
+  font-style: italic;
+}
+.nt-box {
+  padding: 14px 16px;
+  background: var(--teal-light);
+  border: 1px solid var(--teal-b);
+  border-radius: 8px;
+}
+.rf-saved {
+  display: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--green);
+  margin-bottom: 8px;
+}
+
+/* ── ECOSYSTEM LINKS (inside header overflow menu) ── */
+.eco-drawer {
+  display: none;
+  position: fixed;
+  top: 0; right: 0;
+  width: 280px;
+  height: 100%;
+  z-index: 300;
+  background: var(--white);
+  border-left: 1px solid rgba(0,0,0,0.08);
+  box-shadow: -4px 0 24px rgba(0,0,0,0.1);
+  padding: 20px;
+  overflow-y: auto;
+  animation: slideIn 0.2s ease;
+}
+.eco-drawer.open { display: block; }
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.eco-drawer-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 14px;
+}
+.eco-drawer-close {
+  position: absolute;
+  top: 14px; right: 14px;
+  background: none; border: none;
+  font-size: 18px; color: var(--grey);
+  cursor: pointer;
+}
+.eco-drawer-link {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink2);
+  text-decoration: none;
+  transition: background 0.15s;
+  margin-bottom: 4px;
+}
+.eco-drawer-link:hover {
+  background: var(--teal-dim);
+  color: var(--teal-dark);
+}
+.eco-drawer-link span {
+  margin-right: 8px;
+}
 </style>
 </head>
 <body>
@@ -767,6 +886,12 @@ body.journey-mode .year-badge{left:calc(240px + 50%);transform:translateX(-50%)}
       Bangsa Israel berjalan 40 tahun melalui padang gurun<br>
       sebelum memasuki Tanah Perjanjian.<br>
       Ini adalah perjalananmu juga.
+    </div>
+
+    <div class="wc-sub" style="font-size:0.82rem;opacity:0.6;margin-top:-10px;font-style:italic;">
+      Dalam setiap langkah ini, satu peti kayu ikut berjalan —<br>
+      tulang Yusuf yang dinantikan sejak Kejadian 15.<br>
+      Yosua 24:32 adalah tujuan dari setiap kemah di sini.
     </div>
 
     <div class="wc-verse">
@@ -819,7 +944,7 @@ body.journey-mode .year-badge{left:calc(240px + 50%);transform:translateX(-50%)}
     <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.9);letter-spacing:1px;text-transform:uppercase;white-space:nowrap">The Covenant<br>of the Torch</div>
     <div class="header-text">
       <h1>Perjalanan Padang Gurun</h1>
-      <p>42 Perkemahan · Bilangan 33 · Sejarah Penebusan</p>
+      <p>42 Perkemahan · Bilangan 33 · Sejarah Penebusan <p>42 Perkemahan · Bilangan 33 · Sejarah Penebusan</p>nbsp;·<p>42 Perkemahan · Bilangan 33 · Sejarah Penebusan</p>nbsp; <span style="font-family:monospace;font-size:0.6rem;color:rgba(212,87,10,0.9);">📖 Buku hal. 285–389 · Bab 13</span></p>
     </div>
     <div class="header-spacer"></div>
     <!-- Mode Switcher -->
@@ -827,7 +952,12 @@ body.journey-mode .year-badge{left:calc(240px + 50%);transform:translateX(-50%)}
       <button class="ms-btn active" id="ms-journey" onclick="setMode('journey')">🏕 Perjalanan</button>
       <button class="ms-btn" id="ms-study" onclick="setMode('study')">📚 Semua Kamp</button>
     </div>
-    <a href="index.html" class="hdr-btn" style="text-decoration:none;font-size:11px">← Beranda</a>
+    <a href="reading-companion.html#c12" class="hdr-btn" style="text-decoration:none;font-size:11px">← RC Bab 12</a>
+    <a href="reading-companion.html#c13" class="hdr-btn" style="text-decoration:none;font-size:11px">RC Bab 13</a>
+    <a href="timeline-suluh-kanaan.html" class="hdr-btn" style="text-decoration:none;font-size:11px">📜 Timeline</a>
+    <a href="empat-generasi-iman.html" class="hdr-btn" style="text-decoration:none;font-size:11px">👤 4 Generasi</a>
+    <a href="index.html" class="hdr-btn" style="text-decoration:none;font-size:11px">Hub</a>
+    <button class="hdr-btn" onclick="document.getElementById('ecoDrawer').classList.toggle('open')">🔗 Ekosistem</button>
     <button class="hdr-btn" onclick="openNotes()">📝 Catatan</button>
     <div class="header-ref">Kel 13:17–19:3 · Bil 10:11–12:16<br>Bil 33 · Ul 1:1–3:29 · Yos 4:19</div>
   </div>
@@ -1040,6 +1170,21 @@ body.journey-mode .year-badge{left:calc(240px + 50%);transform:translateX(-50%)}
     </div>
     <div class="notes-bd" id="notes-bd"></div>
   </div>
+</div>
+
+<!-- Ecosystem Drawer -->
+<div class="eco-drawer" id="ecoDrawer">
+  <button class="eco-drawer-close" onclick="document.getElementById('ecoDrawer').classList.remove('open')">&times;</button>
+  <div class="eco-drawer-title">Ekosistem Buku 2</div>
+  <a class="eco-drawer-link" href="reading-companion.html"><span>📖</span>Reading Companion</a>
+  <a class="eco-drawer-link" href="reading-companion.html#c12"><span>📖</span>RC Bab 12 · Eksodus</a>
+  <a class="eco-drawer-link" href="reading-companion.html#c13"><span>📖</span>RC Bab 13 · Padang Gurun</a>
+  <a class="eco-drawer-link" href="perjanjian-suluh-genesis15.html"><span>🔥</span>Perjanjian Suluh Kej 15</a>
+  <a class="eco-drawer-link" href="kalkulator-692-tahun.html"><span>🔢</span>Kalkulator 692 Tahun</a>
+  <a class="eco-drawer-link" href="empat-generasi-iman.html"><span>👤</span>Empat Generasi Iman</a>
+  <a class="eco-drawer-link" href="timeline-suluh-kanaan.html"><span>📜</span>Timeline Suluh → Kanaan</a>
+  <a class="eco-drawer-link" href="cermin-setelah-buku.html"><span>🪞</span>Cermin Setelah Buku</a>
+  <a class="eco-drawer-link" href="index.html"><span>🏠</span>Hub Utama</a>
 </div>
 
 <script>

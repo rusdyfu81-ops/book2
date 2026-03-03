@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perjanjian Suluh — Kejadian 15</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;500;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #08070a;
+  --bg2:      #0d0b10;
+  --surface:  #12101a;
+  --surface2: #18162200;
+  --border:   rgba(180,120,255,0.15);
+  --accent:   #D4570A;
+  --accent2:  #f07030;
+  --flame:    #ff8c30;
+  --amber:    #C9A84C;
+  --purple:   #7c60b8;
+  --purple2:  rgba(124,96,184,0.12);
+  --teal:     #17a79d;
+  --teal2:    rgba(23,167,157,0.1);
+  --text:     #e8dff8;
+  --text2:    #9988bb;
+  --text3:    #5a4a75;
+  --gold:     #d4b860;
+  --gold2:    rgba(212,184,96,0.12);
+  --mono:     'JetBrains Mono', monospace;
+  --serif:    'Crimson Pro', Georgia, serif;
+  --sans:     'Nunito Sans', system-ui, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;line-height:1.6;}
+
+/* ── SCENE PANEL ── */
+.scene {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding-bottom: 80px;
+}
+
+/* Sky gradient — changes with scroll via JS class */
+.sky {
+  position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(
+    180deg,
+    #06040f 0%,
+    #0d0820 20%,
+    #1a0e30 45%,
+    #2a0d08 70%,
+    #3d1206 85%,
+    #1a0800 100%
+  );
+  transition: background 2s ease;
+}
+
+/* Stars */
+.stars {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+}
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  animation: twinkle var(--dur,3s) ease-in-out infinite;
+  animation-delay: var(--del,0s);
+  opacity: var(--op,0.6);
+}
+@keyframes twinkle {
+  0%,100%{opacity:var(--op);} 50%{opacity:calc(var(--op)*0.3);}
+}
+
+/* Halved animals on ground */
+.ground-scene {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 220px;
+  z-index: 2;
+}
+
+/* Flame / torch path */
+.flame-path {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Torch SVG container */
+.torch-container {
+  position: absolute;
+  z-index: 6;
+  pointer-events: none;
+  bottom: 105px;
+  left: -80px;
+  animation: torch-move 4s ease-in-out 1.5s forwards;
+  opacity: 0;
+}
+@keyframes torch-move {
+  0%   { left: -80px;  opacity: 0; }
+  8%   { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { left: calc(100% + 80px); opacity: 0; }
+}
+
+.torch-svg { width: 60px; filter: drop-shadow(0 0 16px #ff6010) drop-shadow(0 0 32px #ff3000); }
+
+/* Abraham sleeping figure */
+.abraham-fig {
+  position: absolute;
+  bottom: 88px;
+  right: 18%;
+  z-index: 3;
+  opacity: 0.7;
+}
+
+/* Scene caption overlay */
+.scene-captions {
+  position: absolute;
+  inset: 0; z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 60px;
+  pointer-events: none;
+}
+
+.scene-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0;
+  animation: cap-in 0.6s ease 0.3s forwards;
+  margin-bottom: 14px;
+}
+
+.scene-title {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 300;
+  color: var(--text);
+  text-align: center;
+  line-height: 1.1;
+  max-width: 600px;
+  padding: 0 20px;
+  opacity: 0;
+  animation: cap-in 0.8s ease 0.5s forwards;
+  margin-bottom: 12px;
+}
+
+.scene-ref {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--amber);
+  opacity: 0;
+  animation: cap-in 0.6s ease 0.9s forwards;
+}
+
+@keyframes cap-in {
+  from{opacity:0;transform:translateY(6px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* Bottom scroll cue */
+.scene-scroll {
+  position: relative; z-index: 8;
+  text-align: center;
+  pointer-events: none;
+}
+.scroll-cue {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: bounce 2s ease-in-out infinite 2s;
+}
+@keyframes bounce {
+  0%,100%{transform:translateY(0);}50%{transform:translateY(5px);}
+}
+
+/* ── NARRATIVE SECTION ── */
+.narrative-section {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 90px 24px 60px;
+}
+
+.narr-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+.narr-title {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.15;
+  margin-bottom: 24px;
+}
+
+.narr-body {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  color: var(--text2);
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+.narr-body strong { color: var(--text); font-weight: 600; }
+.narr-body em { color: var(--gold); font-style: italic; }
+
+/* Sequence steps */
+.seq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 28px 0;
+}
+
+.seq-item {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.seq-num {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--purple);
+  background: rgba(124,96,184,0.12);
+  border: 1px solid rgba(124,96,184,0.25);
+  border-radius: 20px;
+  padding: 3px 9px;
+  white-space: nowrap;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.seq-num.flame-step { color: var(--flame); background: rgba(255,140,48,0.1); border-color: rgba(255,140,48,0.3); }
+
+.seq-text {
+  font-size: 0.92rem;
+  color: var(--text2);
+  line-height: 1.65;
+}
+.seq-text .ref {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--amber);
+  margin-left: 6px;
+}
+
+/* Key theological note */
+.theo-note {
+  background: linear-gradient(135deg, rgba(212,184,96,0.06), rgba(212,87,10,0.04));
+  border: 1px solid rgba(212,184,96,0.2);
+  border-radius: 10px;
+  padding: 20px 22px;
+  margin: 28px 0;
+}
+
+.theo-note-label {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.theo-note-text {
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: var(--text);
+  line-height: 1.75;
+  font-style: italic;
+}
+
+/* ── CLAUSES SECTION ── */
+.clauses-section {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+.clauses-intro {
+  margin-bottom: 32px;
+}
+
+.clauses-intro p {
+  font-size: 0.93rem;
+  color: var(--text2);
+  line-height: 1.75;
+  margin-top: 12px;
+}
+
+.clause-card {
+  background: var(--surface);
+  border: 1px solid rgba(180,120,255,0.12);
+  border-radius: 12px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  transition: border-color 0.25s;
+  cursor: pointer;
+}
+
+.clause-card:hover { border-color: rgba(180,120,255,0.3); }
+.clause-card.open  { border-color: rgba(180,120,255,0.35); }
+.clause-card.cat-b { border-color: rgba(212,87,10,0.15); }
+.clause-card.cat-b:hover { border-color: rgba(212,87,10,0.35); }
+.clause-card.cat-b.open  { border-color: rgba(212,87,10,0.4); }
+
+.clause-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+}
+
+.clause-num {
+  font-family: var(--mono);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--purple);
+  min-width: 28px;
+  margin-top: 1px;
+}
+.clause-card.cat-b .clause-num { color: var(--accent); }
+
+.clause-header-text { flex: 1; }
+
+.clause-cat {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--purple);
+  background: rgba(124,96,184,0.1);
+  border: 1px solid rgba(124,96,184,0.2);
+  border-radius: 4px;
+  padding: 2px 7px;
+  margin-bottom: 6px;
+  display: inline-block;
+}
+.clause-cat.b { color: var(--accent); background: rgba(212,87,10,0.08); border-color: rgba(212,87,10,0.2); }
+
+.clause-promise {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.clause-ref-badge {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--amber);
+  margin-top: 5px;
+  display: block;
+}
+
+.clause-chev {
+  color: var(--text3);
+  font-size: 0.9rem;
+  margin-top: 4px;
+  transition: transform 0.25s;
+}
+.clause-card.open .clause-chev { transform: rotate(180deg); }
+
+.clause-body {
+  display: none;
+  padding: 0 20px 20px;
+  border-top: 1px solid rgba(180,120,255,0.1);
+  margin-top: -1px;
+}
+.clause-card.open .clause-body { display: block; }
+.clause-card.cat-b .clause-body { border-top-color: rgba(212,87,10,0.1); }
+
+.clause-source-text {
+  font-family: var(--serif);
+  font-size: 0.98rem;
+  font-style: italic;
+  color: var(--text2);
+  line-height: 1.7;
+  padding: 14px 0 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  margin-bottom: 14px;
+}
+
+.clause-source-ref {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--amber);
+  margin-top: 4px;
+  display: block;
+  font-style: normal;
+}
+
+.fulfillment-label {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.fulfillment-label.cat-a { color: var(--teal); }
+.fulfillment-label.cat-b { color: var(--accent); }
+
+.fulfillment-text {
+  font-size: 0.88rem;
+  color: var(--text2);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+.fulfillment-text strong { color: var(--text); }
+.fulfillment-text .fref {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--amber);
+}
+
+.cat-note {
+  font-size: 0.8rem;
+  color: var(--text3);
+  font-style: italic;
+  border-left: 2px solid rgba(212,87,10,0.25);
+  padding-left: 10px;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+/* ── POSITION PANEL ── */
+.position-section {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+.pos-title {
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.pos-sub {
+  font-size: 0.9rem;
+  color: var(--text2);
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+.timeline-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 20px;
+}
+
+.tl-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.tl-box {
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 10px 14px;
+  text-align: center;
+  min-width: 110px;
+  max-width: 130px;
+}
+
+.tl-box.highlight {
+  border-color: var(--accent);
+  background: rgba(212,87,10,0.08);
+}
+
+.tl-box-year {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--amber);
+  margin-bottom: 4px;
+}
+
+.tl-box-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.tl-box-sub {
+  font-size: 0.7rem;
+  color: var(--text3);
+  margin-top: 3px;
+  line-height: 1.3;
+}
+
+.tl-conn {
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  padding-top: 18px; /* align with box top */
+}
+
+.tl-line {
+  width: 30px;
+  height: 1.5px;
+  background: rgba(212,87,10,0.3);
+  position: relative;
+}
+.tl-line::after {
+  content: '→';
+  position: absolute;
+  right: -6px;
+  top: -8px;
+  color: rgba(212,87,10,0.4);
+  font-size: 0.75rem;
+}
+
+.pos-note {
+  font-size: 0.85rem;
+  color: var(--text3);
+  line-height: 1.65;
+  font-style: italic;
+  border-left: 2px solid rgba(212,87,10,0.2);
+  padding-left: 14px;
+}
+
+/* ── FOOTER NAV ── */
+.foot-nav {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.nav-btn {
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--surface);border:1px solid rgba(180,120,255,0.15);
+  border-radius:8px;padding:10px 16px;color:var(--text2);
+  font-size:0.85rem;font-weight:600;text-decoration:none;transition:all 0.15s;
+}
+.nav-btn:hover{border-color:var(--purple);color:var(--text);}
+.nav-btn.primary{border-color:var(--accent);color:var(--accent);}
+.nav-btn.primary:hover{background:rgba(212,87,10,0.08);}
+
+@media(max-width:600px){
+  .timeline-row{flex-wrap:wrap;gap:12px;}
+  .tl-conn{display:none;}
+
+  .eco-footer-grid { gap: 6px; }
+  .footer-tool-link { font-size: 0.68rem; padding: 4px 10px; }
+  .foot-nav { flex-direction: column; }
+}
+
+/* ── ECOSYSTEM FOOTER ── */
+.eco-footer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 30px 24px 60px;
+  text-align: center;
+  border-top: 1px solid var(--border2);
+}
+.eco-footer-text {
+  font-size: 0.8rem;
+  color: var(--text2);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+.eco-hub-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+.eco-hub-link:hover { text-decoration: underline; }
+.eco-footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.footer-tool-link {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.73rem;
+  color: var(--text2);
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.footer-tool-link:hover {
+  color: var(--accent);
+  border-color: rgba(212,87,10,0.35);
+  background: rgba(212,87,10,0.06);
+}
+
+/* ── FOCUS & ACCESSIBILITY ── */
+.nav-btn:focus-visible,
+.clause-tab:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ── PRINT ── */
+@media print {
+  .no-print, .eco-footer-grid, .foot-nav, .star { display: none !important; }
+  body { background: white; color: #1a1a1a; }
+  section { page-break-inside: avoid; }
+}
+
+.skip-to-content {
+  display:inline-block;
+  margin-top:18px;
+  padding:8px 18px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:20px;
+  color:rgba(255,255,255,0.45);
+  font-family:var(--mono, monospace);
+  font-size:0.72rem;
+  letter-spacing:0.08em;
+  text-decoration:none;
+  transition:all 0.2s;
+}
+.skip-to-content:hover {
+  background:rgba(255,255,255,0.1);
+  color:rgba(255,255,255,0.75);
+}
+
+</style>
+</head>
+<body>
+
+<!-- ═══ SCENE: MALAM DI KEJADIAN 15 ═══ -->
+<section class="scene">
+  <div class="sky"></div>
+
+  <!-- Stars -->
+  <div class="stars" id="stars-container"></div>
+
+  <!-- Ground scene: SVG halved animals -->
+  <div class="ground-scene">
+    <svg viewBox="0 0 800 220" width="100%" height="100%" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+      <!-- Ground -->
+      <rect x="0" y="180" width="800" height="40" fill="#1a0e06" opacity="0.9"/>
+
+      <!-- Daging terbelah kiri — sapi/lembu -->
+      <g opacity="0.55">
+        <ellipse cx="180" cy="175" rx="55" ry="22" fill="#2a1a08"/>
+        <ellipse cx="180" cy="168" rx="42" ry="14" fill="#3a2010"/>
+        <line x1="180" y1="154" x2="180" y2="183" stroke="rgba(200,80,20,0.4)" stroke-width="1.5"/>
+        <text x="180" y="198" text-anchor="middle" font-size="10" fill="rgba(180,120,60,0.5)" font-family="sans-serif">lembu betina</text>
+      </g>
+
+      <!-- Daging terbelah kanan -->
+      <g opacity="0.55">
+        <ellipse cx="280" cy="175" rx="55" ry="22" fill="#2a1a08"/>
+        <ellipse cx="280" cy="168" rx="42" ry="14" fill="#3a2010"/>
+        <line x1="280" y1="154" x2="280" y2="183" stroke="rgba(200,80,20,0.4)" stroke-width="1.5"/>
+        <text x="280" y="198" text-anchor="middle" font-size="10" fill="rgba(180,120,60,0.5)" font-family="sans-serif">kambing betina</text>
+      </g>
+
+      <!-- Domba jantan (tidak terbelah — lihat Kej 15:10 catatan) -->
+      <g opacity="0.55">
+        <ellipse cx="380" cy="175" rx="40" ry="18" fill="#2a1a08"/>
+        <ellipse cx="380" cy="168" rx="32" ry="12" fill="#3a2010"/>
+        <line x1="380" y1="156" x2="380" y2="183" stroke="rgba(200,80,20,0.4)" stroke-width="1.5"/>
+        <text x="380" y="198" text-anchor="middle" font-size="10" fill="rgba(180,120,60,0.5)" font-family="sans-serif">domba jantan</text>
+      </g>
+
+      <!-- Burung merpati + tekukur (utuh, di sisi) -->
+      <g opacity="0.4">
+        <ellipse cx="490" cy="178" rx="18" ry="8" fill="#2a1a08"/>
+        <text x="490" y="198" text-anchor="middle" font-size="10" fill="rgba(180,120,60,0.5)" font-family="sans-serif">merpati</text>
+        <ellipse cx="540" cy="178" rx="16" ry="7" fill="#2a1a08"/>
+        <text x="540" y="198" text-anchor="middle" font-size="10" fill="rgba(180,120,60,0.5)" font-family="sans-serif">tekukur</text>
+      </g>
+
+      <!-- Space between halves — gap for fire path -->
+      <text x="400" y="148" text-anchor="middle" font-size="9" fill="rgba(255,140,60,0.35)" font-family="sans-serif">← lintasan suluh →</text>
+
+      <!-- Abraham tidur — kanan -->
+      <g opacity="0.6">
+        <!-- Tubuh berbaring -->
+        <ellipse cx="660" cy="176" rx="50" ry="12" fill="#1e1408"/>
+        <ellipse cx="680" cy="174" rx="35" ry="9" fill="#2a1c10"/>
+        <!-- Kepala -->
+        <circle cx="610" cy="172" r="12" fill="#2a1c10"/>
+        <!-- Tangan terlipat -->
+        <ellipse cx="645" cy="171" rx="15" ry="5" fill="#2a1c10"/>
+        <!-- ZZZ -->
+        <text x="630" y="155" font-size="11" fill="rgba(200,180,140,0.3)" font-family="serif">zzz</text>
+        <text x="672" y="195" text-anchor="middle" font-size="9.5" fill="rgba(180,140,80,0.5)" font-family="sans-serif">Abraham · tertidur lelap</text>
+        <text x="672" y="207" text-anchor="middle" font-size="8.5" fill="rgba(140,100,50,0.4)" font-family="sans-serif">Kej 15:12 — tardemah</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Moving torch -->
+  <div class="torch-container" id="torch">
+    <svg class="torch-svg" viewBox="0 0 40 80" xmlns="http://www.w3.org/2000/svg">
+      <!-- Flame -->
+      <ellipse cx="20" cy="18" rx="10" ry="16" fill="#ff6010" opacity="0.9"/>
+      <ellipse cx="20" cy="12" rx="7" ry="10" fill="#ffb040" opacity="0.85"/>
+      <ellipse cx="20" cy="8"  rx="4" ry="6"  fill="#ffff80" opacity="0.7"/>
+      <!-- Torch body -->
+      <rect x="17" y="30" width="6" height="35" rx="3" fill="#5a3010"/>
+      <rect x="15" y="28" width="10" height="8"  rx="2" fill="#3a1c08"/>
+      <!-- Glow -->
+      <ellipse cx="20" cy="18" rx="18" ry="22" fill="rgba(255,100,20,0.15)"/>
+    </svg>
+  </div>
+
+  <!-- Caption overlay -->
+  <div class="scene-captions">
+    <div class="scene-eyebrow">Kejadian 15 · Malam Perjanjian Suluh</div>
+    <h1 class="scene-title">Hanya Allah<br>yang melintas</h1>
+    <div class="scene-ref">Kej 15:17 — "Ia melintas di antara potongan-potongan daging itu"</div>
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;"><span style="font-family:monospace;font-size:0.6rem;letter-spacing:0.1em;padding:3px 9px;border:1px solid rgba(212,87,10,0.35);border-radius:4px;color:rgba(212,87,10,0.9);background:rgba(0,0,0,0.3);">📖 Buku hal. 55–62 · Bab 3 — Isi Perjanjian Suluh</span><span style="font-family:monospace;font-size:0.6rem;letter-spacing:0.1em;padding:3px 9px;border:1px solid rgba(212,87,10,0.35);border-radius:4px;color:rgba(212,87,10,0.9);background:rgba(0,0,0,0.3);">📖 Buku hal. 406–445 · Bab 15–16 — Penggenapan</span></div>
+  </div>
+
+  <!-- Scroll cue -->
+  <div class="scene-scroll">
+    <div class="scroll-cue">
+      <span>Baca apa yang terjadi malam itu</span>
+      <span style="font-size:1.1rem;">↓</span>
+    </div>
+    <a href="#narrative" style="display:block;margin-top:16px;font-family:var(--mono);font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.25);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='rgba(255,255,255,0.55)'" onmouseout="this.style.color='rgba(255,255,255,0.25)'">Lewati animasi ↓</a>
+  </div>
+  <a href="#konten" class="skip-to-content no-print">⤵ Langsung ke konten</a>
+</section>
+
+<!-- ═══ NARRATIVE: APA YANG TERJADI ═══ -->\n<section class="narrative-section" id="konten">
+  <div class="narr-eyebrow">Urutan kejadian · Kejadian 15</div>
+  <h2 class="narr-title">Buka Alkitabmu dulu, baru baca ini</h2>
+  <p class="narr-body">
+    Baca Kejadian 15 dari awal sampai akhir. Perhatikan urutan kejadian — apa yang Allah minta Abraham lakukan,
+    apa yang Abraham lakukan, dan apa yang terjadi saat malam tiba. Baru kembali ke sini.
+  </p>
+
+  <div class="seq-list">
+    <div class="seq-item">
+      <span class="seq-num">Ay. 1–6</span>
+      <div class="seq-text">
+        Allah meneguhkan janji kepada Abraham: keturunan yang tak terhitung. Abraham percaya —
+        dan itu diperhitungkan sebagai kebenaran.
+        <span class="ref">Kej 15:1–6</span>
+      </div>
+    </div>
+    <div class="seq-item">
+      <span class="seq-num">Ay. 7–10</span>
+      <div class="seq-text">
+        Allah memerintahkan Abraham untuk mengambil hewan-hewan dan meletakkannya berhadapan.
+        Abraham mengikuti — <em>tetapi ia tidak dikonfirmasi sebagai pihak yang akan melintas</em>.
+        <span class="ref">Kej 15:9–10</span>
+      </div>
+    </div>
+    <div class="seq-item">
+      <span class="seq-num">Ay. 11</span>
+      <div class="seq-text">
+        Burung-burung pemangsa turun ke bangkai. Abraham mengusirnya. Ini bukan detail kecil —
+        ini persiapan untuk yang akan datang.
+        <span class="ref">Kej 15:11</span>
+      </div>
+    </div>
+    <div class="seq-item">
+      <span class="seq-num flame-step">Ay. 12</span>
+      <div class="seq-text">
+        Matahari terbenam — dan <em>tardemah</em> (tidur lelap yang dalam) menguasai Abraham.
+        Ia <strong>tidak melintas</strong>. Ia tidur.
+        <span class="ref">Kej 15:12</span>
+      </div>
+    </div>
+    <div class="seq-item">
+      <span class="seq-num">Ay. 13–16</span>
+      <div class="seq-text">
+        Dalam tidurnya, Allah berfirman: nubuat tentang perbudakan, keluaran, dan kembalinya
+        keturunan keempat. Empat klausa perjanjian.
+        <span class="ref">Kej 15:13–16</span>
+      </div>
+    </div>
+    <div class="seq-item">
+      <span class="seq-num flame-step">Ay. 17</span>
+      <div class="seq-text">
+        Matahari tenggelam — kegelapan penuh. <em>Tungku berasap dan suluh berapi melintas
+        di antara potongan-potongan daging itu.</em> <strong>Hanya Allah yang melintas.</strong>
+        Abraham masih tidur.
+        <span class="ref">Kej 15:17</span>
+      </div>
+    </div>
+    <div class="seq-item">
+      <span class="seq-num">Ay. 18–21</span>
+      <div class="seq-text">
+        Perjanjian dikukuhkan: batas tanah yang akan diberikan. Sepuluh bangsa disebutkan.
+        Tapi Abraham tidak menandatangani apa-apa — perjanjian ini <strong>sepihak</strong>.
+        <span class="ref">Kej 15:18–21</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="theo-note">
+    <div class="theo-note-label">Argumen Teologis Pdt. Park — Kategori A / B</div>
+    <p class="theo-note-text">
+      Dalam perjanjian kuno (suzerain-vassal covenant), kedua pihak biasanya melintas di antara daging
+      yang terbelah — dengan makna: "Jadilah aku seperti hewan ini jika aku melanggar perjanjian."
+      Di sini, <strong>hanya Allah yang melintas</strong>. Abraham tertidur. Implikasinya:
+      jika perjanjian ini dilanggar, <em>Allah sendiri yang menanggung hukumannya</em>.
+      Park melihat ini sebagai nubuatan tersembunyi tentang inkarnasi dan salib.
+      <br><br>
+      Bahwa perjanjian ini bersifat sepihak adalah <strong>Kategori A</strong> — bisa diverifikasi dari teks.
+      Interpretasi bahwa ini mengarah ke salib adalah <strong>Kategori B / C</strong> — tafsiran teologis.
+    </p>
+  </div>
+</section>
+
+<!-- ═══ EMPAT KLAUSA ═══ -->
+<section class="clauses-section">
+  <div class="clauses-intro">
+    <div class="narr-eyebrow">Empat Klausa Perjanjian</div>
+    <h2 class="narr-title" style="font-size:1.7rem;">Kej 15:13–16 — buka per klausa</h2>
+    <p>Setiap klausa punya teks sumber, penggenapan historis, dan label kategori.
+      Klik untuk membuka. Buka Alkitabmu saat membaca penggenapan masing-masing.</p>
+  </div>
+
+  <!-- Klausa 1 -->
+  <div class="clause-card" onclick="toggleClause(this)">
+    <div class="clause-header">
+      <span class="clause-num">①</span>
+      <div class="clause-header-text">
+        <span class="clause-cat">Kategori A — bisa dicek</span>
+        <div class="clause-promise">"Keturunanmu akan menjadi orang asing di negeri yang bukan milik mereka"</div>
+        <span class="clause-ref-badge">Kej 15:13a</span>
+      </div>
+      <span class="clause-chev">▾</span>
+    </div>
+    <div class="clause-body">
+      <div class="clause-source-text">
+        "Ketahuilah dengan sesungguhnya bahwa keturunanmu akan menjadi orang asing di negeri yang bukan milik mereka."
+        <span class="clause-source-ref">Kejadian 15:13a</span>
+      </div>
+      <div class="fulfillment-label cat-a">Penggenapan · Kategori A</div>
+      <div class="fulfillment-text">
+        Keluarga Yakub turun ke Mesir saat kelaparan (Kej 46:6). Mereka tidak mendapat tanah —
+        mereka tinggal di <strong>Gosyen</strong>, wilayah yang dipinjamkan Firaun.
+        Setelah beberapa generasi, status mereka berubah dari tamu menjadi budak.
+        <br><br>
+        Cek: <span class="fref">Kej 46:33–34</span> · <span class="fref">Kel 1:8–14</span>
+        — perhatikan perubahan status dari ayat ke ayat.
+      </div>
+    </div>
+  </div>
+
+  <!-- Klausa 2 -->
+  <div class="clause-card" onclick="toggleClause(this)">
+    <div class="clause-header">
+      <span class="clause-num">②</span>
+      <div class="clause-header-text">
+        <span class="clause-cat">Kategori A — bisa dicek</span>
+        <div class="clause-promise">"Mereka akan diperbudak dan dianiaya empat ratus tahun"</div>
+        <span class="clause-ref-badge">Kej 15:13b</span>
+      </div>
+      <span class="clause-chev">▾</span>
+    </div>
+    <div class="clause-body">
+      <div class="clause-source-text">
+        "...dan mereka akan diperbudak dan dianiaya empat ratus tahun lamanya."
+        <span class="clause-source-ref">Kejadian 15:13b</span>
+      </div>
+      <div class="fulfillment-label cat-a">Penggenapan · Kategori A</div>
+      <div class="fulfillment-text">
+        Keluaran 12:40–41 mencatat 430 tahun Israel tinggal di Mesir.
+        Galatia 3:17 (Paulus) menyebut 430 tahun dari perjanjian sampai Hukum Taurat.
+        Perbedaan 400 vs 430 ini direkonsiliasi dengan titik awal yang berbeda —
+        400 tahun dari saat perbudakan mulai, 430 tahun dari turunnya keluarga Yakub ke Mesir.
+        <br><br>
+        Cek: <span class="fref">Kel 12:40–41</span> · <span class="fref">Gal 3:17</span> · <span class="fref">Kej 15:13</span>
+        — apakah ketiganya bisa konsisten?
+      </div>
+    </div>
+  </div>
+
+  <!-- Klausa 3 -->
+  <div class="clause-card" onclick="toggleClause(this)">
+    <div class="clause-header">
+      <span class="clause-num">③</span>
+      <div class="clause-header-text">
+        <span class="clause-cat">Kategori A — bisa dicek</span>
+        <div class="clause-promise">"Bangsa yang akan mereka perbudak itu akan Ku-hukum, dan sesudah itu mereka akan keluar"</div>
+        <span class="clause-ref-badge">Kej 15:14</span>
+      </div>
+      <span class="clause-chev">▾</span>
+    </div>
+    <div class="clause-body">
+      <div class="clause-source-text">
+        "Tetapi bangsa yang akan memperbudak mereka, Aku akan menghukum bangsa itu, dan sesudah itu mereka akan keluar dengan membawa harta benda yang banyak."
+        <span class="clause-source-ref">Kejadian 15:14</span>
+      </div>
+      <div class="fulfillment-label cat-a">Penggenapan · Kategori A</div>
+      <div class="fulfillment-text">
+        Sepuluh tulah — hukuman atas Mesir — adalah penggenapan langsung dari klausa ini.
+        Tulah terakhir (kematian anak sulung) adalah titik balik. Israel keluar dengan "harta benda yang banyak"
+        (emas, perak, pakaian — diminta dari orang Mesir).
+        <br><br>
+        Cek: <span class="fref">Kel 7–12</span> (sepuluh tulah) · <span class="fref">Kel 12:35–36</span>
+        (harta yang mereka bawa keluar). Bandingkan dengan bunyi nubuat di Kej 15:14.
+      </div>
+    </div>
+  </div>
+
+  <!-- Klausa 4 — Kategori B -->
+  <div class="clause-card cat-b" onclick="toggleClause(this)">
+    <div class="clause-header">
+      <span class="clause-num">④</span>
+      <div class="clause-header-text">
+        <span class="clause-cat b">Kategori B — tafsiran Park</span>
+        <div class="clause-promise">"Keturunan yang keempat akan kembali ke sini"</div>
+        <span class="clause-ref-badge">Kej 15:16</span>
+      </div>
+      <span class="clause-chev">▾</span>
+    </div>
+    <div class="clause-body">
+      <div class="clause-source-text">
+        "Tetapi keturunan yang keempat akan kembali ke sini, sebab sebelum itu kesalahan orang Amori belum genap."
+        <span class="clause-source-ref">Kejadian 15:16</span>
+      </div>
+      <div class="fulfillment-label cat-b">Penafsiran Park · Kategori B</div>
+      <div class="fulfillment-text">
+        Kebanyakan penafsir menyamakan "keturunan keempat" dengan klausa sebelumnya (4 × 100 tahun = 400 tahun).
+        <strong>Pdt. Park tidak setuju.</strong> Ia berargumen:
+        <br><br>
+        1. Kata <em>dōr</em> (generasi) tidak pernah berarti 100 tahun di bagian lain Alkitab.
+        Dari silsilah Kej 11, satu <em>dōr</em> ≈ 30 tahun.<br>
+        2. "Keturunan keempat" dan "400 tahun" adalah dua nubuat berbeda — dua satuan berbeda.<br>
+        3. Subjek percakapan adalah Abraham — jadi "keturunan keempat" dimulai dari Abraham,
+        bukan dari Lewi yang turun ke Mesir.<br><br>
+        <strong>Konsekuensi tafsiran ini:</strong> "tokoh keempat" bukan Musa
+        (Lewi → Kehat → Amram → Musa), melainkan seseorang dalam garis Abraham → Ishak → Yakub → ?
+        <span class="fref">Kej 11:12–24</span> · <span class="fref">Ayb 42:16</span>
+      </div>
+      <div class="cat-note">
+        Ini adalah Kategori B — argumen Park yang tidak konvensional. Banyak komentator tidak mendukung
+        penafsiran ini. Bab 5–6 di reading companion membahas bukti matematisnya secara lebih rinci.
+        Kamu bisa cek sendiri di teks dan memutuskan sendiri.
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══ POSISI KEJ 15 ═══ -->
+<section class="position-section">
+  <div class="narr-eyebrow">Posisi dalam Sejarah Penebusan</div>
+  <h2 class="pos-title">Di mana Kejadian 15 berdiri</h2>
+  <p class="pos-sub">Buku Park membaca Kejadian 15 sebagai titik pusat — sebelumnya ada panggilan, sesudahnya ada 692 tahun penggenapan. Ini bagan posisinya.</p>
+
+  <div class="timeline-row">
+    <div class="tl-node">
+      <div class="tl-box">
+        <div class="tl-box-year">Kej 12</div>
+        <div class="tl-box-label">Panggilan Abraham</div>
+        <div class="tl-box-sub">Berangkat dari Haran · 2091 SM</div>
+      </div>
+    </div>
+    <div class="tl-conn"><div class="tl-line"></div></div>
+    <div class="tl-node">
+      <div class="tl-box highlight">
+        <div class="tl-box-year">Kej 15</div>
+        <div class="tl-box-label">Perjanjian Suluh 🔥</div>
+        <div class="tl-box-sub">Hanya Allah melintas · 2082 SM</div>
+      </div>
+    </div>
+    <div class="tl-conn"><div class="tl-line"></div></div>
+    <div class="tl-node">
+      <div class="tl-box">
+        <div class="tl-box-year">Kej 50</div>
+        <div class="tl-box-label">Wasiat Yusuf</div>
+        <div class="tl-box-sub">Tulang dibawa · 1806 SM</div>
+      </div>
+    </div>
+    <div class="tl-conn"><div class="tl-line"></div></div>
+    <div class="tl-node">
+      <div class="tl-box">
+        <div class="tl-box-year">Kel 14</div>
+        <div class="tl-box-label">Eksodus</div>
+        <div class="tl-box-sub">Laut terbelah · 1446 SM</div>
+      </div>
+    </div>
+    <div class="tl-conn"><div class="tl-line"></div></div>
+    <div class="tl-node">
+      <div class="tl-box">
+        <div class="tl-box-year">Yos 24</div>
+        <div class="tl-box-label">Penguburan Tulang</div>
+        <div class="tl-box-sub">Penggenapan final · 1390 SM</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="pos-note">
+    Semua tahun menggunakan sistem kronologi Pdt. Park (Kategori B). Titik yang bisa diverifikasi langsung dari teks
+    adalah urutan kejadian dan referensi ayatnya — bukan tahun SM yang spesifik.
+    Untuk menghitung sendiri jarak antara titik-titik ini, buka
+    <a href="kalkulator-692-tahun.html" style="color:var(--amber);text-decoration:none;">Kalkulator 692 Tahun →</a>
+  </p>
+</section>
+
+<!-- ═══ NAV ═══ -->
+<nav class="foot-nav">
+  <a href="reading-companion.html#c3" class="nav-btn">← RC Bab 3 · Perjanjian Suluh</a>
+  <a href="reading-companion.html#c5" class="nav-btn">← RC Bab 5 · Keturunan Keempat</a>
+  <a href="kalkulator-692-tahun.html" class="nav-btn primary">Kalkulator 692 Tahun →</a>
+  <a href="empat-generasi-iman.html" class="nav-btn">Empat Generasi →</a>
+  <a href="timeline-suluh-kanaan.html" class="nav-btn">Timeline →</a>
+  <a href="index.html" class="nav-btn">Hub</a>
+</nav>
+
+<footer class="eco-footer">
+  <div class="eco-footer-text">
+    <em>Pertemuan yang Terlupakan</em> · Ekosistem Digital Buku 2<br>
+    <a href="index.html" class="eco-hub-link">← Hub Utama</a>
+  </div>
+  <div class="eco-footer-grid">
+    <a class="footer-tool-link" href="reading-companion.html">📖 Reading Companion</a>
+    <a class="footer-tool-link" href="kalkulator-692-tahun.html">🔢 Kalkulator 692</a>
+    <a class="footer-tool-link" href="empat-generasi-iman.html">👤 Empat Generasi</a>
+    <a class="footer-tool-link" href="timeline-suluh-kanaan.html">📜 Timeline</a>
+    <a class="footer-tool-link" href="42-camps.html">⛺ 42 Perkemahan</a>
+    <a class="footer-tool-link" href="cermin-setelah-buku.html">🪞 Cermin</a>
+  </div>
+</footer>
+
+<script>
+/* ── STARS ── */
+(function() {
+  const c = document.getElementById('stars-container');
+  const count = 140;
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const x = Math.random() * 100;
+    const y = Math.random() * 70; // upper 70%
+    const size = Math.random() * 2 + 0.5;
+    s.style.cssText = `
+      left:${x}%;top:${y}%;
+      width:${size}px;height:${size}px;
+      --op:${(0.3 + Math.random() * 0.7).toFixed(2)};
+      --dur:${(2 + Math.random() * 4).toFixed(1)}s;
+      --del:${(Math.random() * 4).toFixed(1)}s;
+    `;
+    c.appendChild(s);
+  }
+})();
+
+/* ── CLAUSE TOGGLE ── */
+function toggleClause(card) {
+  card.classList.toggle('open');
+}
+</script>
+</body>
+</html>

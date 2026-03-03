@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pusat Sejarah Penebusan — Pertemuan yang Terlupakan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;500&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #0a0907;
+  --bg2:     #0e0c09;
+  --surface: #1a1710;
+  --sur2:    #1e1b13;
+  --sur3:    #252016;
+  --border:  rgba(212,87,10,0.18);
+  --border2: rgba(212,87,10,0.10);
+  --accent:  #D4570A;
+  --accent2: #f07030;
+  --amber:   #C9A84C;
+  --gold:    #e8c96e;
+  --text:    #e8e0cc;
+  --text2:   #b8a888;
+  --text3:   #7a6a50;
+  --text4:   #3d3020;
+  --mono:    'JetBrains Mono', monospace;
+  --serif:   'Crimson Pro', Georgia, serif;
+  --sans:    'Nunito Sans', system-ui, sans-serif;
+}
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  min-height:100vh;
+  line-height:1.65;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height:100vh;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  text-align:center;
+  padding:80px 28px 60px;
+  position:relative; overflow:hidden;
+}
+.hero-bg {
+  position:absolute; inset:0; z-index:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(212,87,10,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 50% 50%, rgba(201,168,76,0.04) 0%, transparent 60%);
+}
+.hero-content { position:relative; z-index:2; max-width:640px; }
+.hero-eyebrow {
+  font-family:var(--mono); font-size:0.62rem; letter-spacing:0.2em;
+  text-transform:uppercase; color:var(--accent); margin-bottom:28px;
+  opacity:0; animation:fade-up 0.5s ease 0.2s forwards;
+}
+.hero-kicker {
+  font-family:var(--serif); font-size:clamp(0.85rem,2vw,0.95rem);
+  color:var(--text3); font-style:italic; margin-bottom:16px;
+  opacity:0; animation:fade-up 0.5s ease 0.4s forwards;
+}
+.hero-title {
+  font-family:var(--serif);
+  font-size:clamp(2.2rem,6vw,3.8rem);
+  font-weight:300; line-height:1.1; color:var(--text);
+  margin-bottom:20px;
+  opacity:0; animation:fade-up 0.6s ease 0.55s forwards;
+}
+.hero-title em { font-style:italic; color:var(--accent2); }
+.hero-verse {
+  font-family:var(--serif); font-size:clamp(0.9rem,2.2vw,1.05rem);
+  color:var(--amber); font-style:italic; margin-bottom:28px; line-height:1.7;
+  opacity:0; animation:fade-up 0.6s ease 0.75s forwards;
+}
+.hero-desc {
+  font-family:var(--serif); font-size:clamp(0.88rem,2vw,1rem);
+  color:var(--text2); line-height:1.9; max-width:520px; margin:0 auto 36px;
+  opacity:0; animation:fade-up 0.6s ease 0.9s forwards;
+}
+.book-ref-hero {
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--mono); font-size:0.62rem; letter-spacing:0.1em;
+  padding:5px 14px; border:1px solid rgba(212,87,10,0.3); border-radius:5px;
+  color:var(--accent); background:rgba(212,87,10,0.06); margin-bottom:32px;
+  opacity:0; animation:fade-up 0.5s ease 1.05s forwards;
+}
+.hero-scroll {
+  display:inline-flex; align-items:center; gap:10px;
+  border:1px solid var(--border); border-radius:8px;
+  padding:11px 26px; color:var(--text2);
+  font-size:0.84rem; font-weight:600;
+  background:none; cursor:pointer; font-family:var(--sans);
+  text-decoration:none; transition:all 0.2s;
+  opacity:0; animation:fade-up 0.5s ease 1.15s forwards;
+}
+.hero-scroll:hover { border-color:var(--accent); color:var(--accent); }
+@keyframes fade-up {
+  from { opacity:0; transform:translateY(10px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ── MAIN ── */
+.main { max-width:720px; margin:0 auto; padding:0 24px 100px; }
+.section-eyebrow {
+  font-family:var(--mono); font-size:0.62rem; letter-spacing:0.2em;
+  text-transform:uppercase; color:var(--accent); margin-bottom:8px;
+}
+.section-title {
+  font-family:var(--serif); font-size:clamp(1.4rem,3.5vw,1.9rem);
+  font-weight:300; color:var(--text); margin-bottom:10px; line-height:1.2;
+}
+.section-title em { font-style:italic; color:var(--accent2); }
+.section-body {
+  font-family:var(--serif); font-size:clamp(0.92rem,2.2vw,1.02rem);
+  color:var(--text2); line-height:1.9; margin-bottom:16px;
+}
+.section-body strong { color:var(--text); }
+.section-divider { border:none; border-top:1px solid rgba(212,87,10,0.12); margin:60px 0; }
+
+/* ── PREMISE CARD ── */
+.premise-wrap { padding:60px 0 0; }
+.premise-card {
+  background:var(--sur2); border:1px solid var(--border);
+  border-radius:12px; padding:32px 28px; margin-bottom:16px;
+  position:relative; overflow:hidden;
+}
+.premise-card::before {
+  content:''; position:absolute; left:0; top:0; bottom:0;
+  width:3px; background:var(--accent); border-radius:3px 0 0 3px;
+}
+.premise-num {
+  font-family:var(--mono); font-size:0.62rem; letter-spacing:0.18em;
+  color:var(--accent); text-transform:uppercase; margin-bottom:10px;
+}
+.premise-title {
+  font-family:var(--serif); font-size:clamp(1.1rem,2.5vw,1.3rem);
+  font-weight:600; color:var(--text); margin-bottom:10px; line-height:1.3;
+}
+.premise-body {
+  font-family:var(--serif); font-size:0.97rem; color:var(--text2);
+  line-height:1.85;
+}
+.premise-body strong { color:var(--text); }
+.premise-body em { font-style:italic; color:var(--amber); }
+.premise-refs {
+  display:flex; flex-wrap:wrap; gap:6px; margin-top:14px;
+}
+.ref-chip {
+  font-family:var(--mono); font-size:0.6rem; letter-spacing:0.08em;
+  padding:3px 9px; border:1px solid rgba(201,168,76,0.25);
+  border-radius:4px; color:var(--amber); background:rgba(201,168,76,0.06);
+}
+
+/* ── LENSA SECTION ── */
+.lensa-wrap { padding-top:0; }
+.lensa-intro {
+  font-family:var(--serif); font-size:clamp(0.9rem,2vw,1rem);
+  color:var(--text3); font-style:italic; margin-bottom:28px; line-height:1.8;
+}
+.lensa-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:12px;
+  margin-bottom:20px;
+}
+@media(max-width:560px){ .lensa-grid { grid-template-columns:1fr; } }
+.lensa-card {
+  background:var(--sur2); border:1px solid var(--border2);
+  border-radius:10px; padding:22px 20px;
+  transition:border-color 0.2s, background 0.2s;
+  cursor:pointer;
+}
+.lensa-card:hover { border-color:var(--border); background:var(--sur3); }
+.lensa-card.active { border-color:rgba(212,87,10,0.5); background:var(--sur3); }
+.lensa-icon { font-size:1.4rem; margin-bottom:10px; }
+.lensa-title { font-family:var(--serif); font-size:1rem; font-weight:600; color:var(--text); margin-bottom:6px; }
+.lensa-desc { font-family:var(--serif); font-size:0.88rem; color:var(--text3); line-height:1.7; }
+.lensa-detail {
+  background:var(--sur3); border:1px solid var(--border);
+  border-radius:10px; padding:28px 24px; display:none;
+}
+.lensa-detail.visible { display:block; animation:fade-up 0.3s ease; }
+.lensa-detail-title {
+  font-family:var(--serif); font-size:1.1rem; font-weight:600;
+  color:var(--accent2); margin-bottom:12px;
+}
+.lensa-detail-body {
+  font-family:var(--serif); font-size:0.97rem; color:var(--text2);
+  line-height:1.9;
+}
+.lensa-detail-body strong { color:var(--text); }
+.lensa-detail-body em { font-style:italic; color:var(--amber); }
+.lensa-detail-refs { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+.lensa-detail-verse {
+  background:rgba(212,87,10,0.06); border-left:3px solid var(--accent);
+  padding:12px 16px; margin:14px 0; border-radius:0 6px 6px 0;
+  font-family:var(--serif); font-size:0.95rem; color:var(--text2);
+  font-style:italic; line-height:1.7;
+}
+
+/* ── WHY THIS MATTERS ── */
+.why-wrap { padding-top:0; }
+.why-card {
+  background:rgba(201,168,76,0.06); border:1px solid rgba(201,168,76,0.2);
+  border-radius:12px; padding:28px 24px; margin-bottom:16px;
+}
+.why-q { font-family:var(--serif); font-size:1rem; font-weight:600; color:var(--gold); margin-bottom:10px; }
+.why-a { font-family:var(--serif); font-size:0.97rem; color:var(--text2); line-height:1.9; }
+.why-a strong { color:var(--text); }
+
+/* ── REFLECTION ── */
+.refl-wrap {
+  background:var(--sur2); border:1px solid var(--border);
+  border-radius:12px; padding:32px 28px; margin-top:60px;
+}
+.refl-eyebrow {
+  font-family:var(--mono); font-size:0.6rem; letter-spacing:0.18em;
+  text-transform:uppercase; color:var(--accent); margin-bottom:12px;
+}
+.refl-question {
+  font-family:var(--serif); font-size:clamp(1rem,2.5vw,1.15rem);
+  color:var(--text); line-height:1.6; margin-bottom:8px;
+}
+.refl-question em { font-style:italic; color:var(--text2); }
+.refl-sub { font-family:var(--serif); font-size:0.88rem; color:var(--text3); font-style:italic; margin-bottom:20px; }
+textarea {
+  width:100%; background:var(--bg2); border:1px solid rgba(212,87,10,0.2);
+  border-radius:8px; padding:14px 16px; color:var(--text); font-family:var(--serif);
+  font-size:0.95rem; line-height:1.7; resize:vertical; min-height:120px;
+  outline:none; transition:border-color 0.2s;
+}
+textarea:focus { border-color:rgba(212,87,10,0.5); }
+textarea::placeholder { color:var(--text4); }
+
+/* ── NAV ── */
+.tool-nav {
+  display:flex; flex-wrap:wrap; gap:8px;
+  padding:40px 24px 0; max-width:720px; margin:0 auto;
+}
+.nav-btn {
+  font-family:var(--mono); font-size:0.65rem; letter-spacing:0.1em;
+  padding:8px 14px; border:1px solid rgba(212,87,10,0.25);
+  border-radius:6px; color:var(--text2); text-decoration:none;
+  transition:all 0.2s;
+}
+.nav-btn:hover { border-color:var(--accent); color:var(--accent); }
+.nav-btn.primary { background:rgba(212,87,10,0.12); border-color:rgba(212,87,10,0.4); color:var(--accent2); }
+.nav-btn.primary:hover { background:rgba(212,87,10,0.22); }
+
+/* ── FOOTER ── */
+.eco-footer {
+  text-align:center; padding:40px 24px 60px;
+  border-top:1px solid rgba(212,87,10,0.1); margin-top:60px;
+}
+.eco-footer-text {
+  font-family:var(--serif); font-size:0.88rem; color:var(--text3);
+  font-style:italic; margin-bottom:16px; line-height:1.7;
+}
+.eco-hub-link { color:var(--accent); text-decoration:none; }
+.eco-footer-grid {
+  display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:16px;
+}
+.footer-tool-link {
+  font-family:var(--mono); font-size:0.63rem; letter-spacing:0.08em;
+  padding:5px 12px; border:1px solid rgba(212,87,10,0.18);
+  border-radius:5px; color:var(--text3); text-decoration:none;
+  transition:all 0.2s;
+}
+.footer-tool-link:hover { color:var(--accent); border-color:rgba(212,87,10,0.4); }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Ekosistem · Pertemuan yang Terlupakan · Bab 1–2</p>
+    <p class="hero-kicker">Sebelum angka-angka, sebelum kronologi, sebelum 692 tahun —</p>
+    <h1 class="hero-title">Yesus Kristus,<br><em>Pusat Segalanya</em></h1>
+    <p class="hero-verse">
+      "Kristus ada di tengah-tengah kamu,<br>Kristus yang adalah pengharapan akan kemuliaan."<br>
+      <span style="font-size:0.85em;font-style:normal;color:var(--text3);">— Kolose 1:27</span>
+    </p>
+    <p class="hero-desc">
+      Buku ini tidak dimulai dengan Abraham. Buku ini dimulai dengan Yesus Kristus —
+      dan berargumen bahwa tanpa lensa ini, semua kronologi dan angka-angka
+      sejarah penebusan akan terasa seperti latihan akademis yang dingin.
+      Halaman ini membuka fondasi Bab 1–2 sebelum kamu masuk ke Perjanjian Suluh.
+    </p>
+    <div class="book-ref-hero">📖 Buku hal. 25–52 · Bab 1–2 · Bagian Satu</div><br>
+    <a href="#konten" class="hero-scroll">
+      Buka fondasi teologis
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path d="M7 2v10M2 7l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<!-- ── MAIN ── -->
+<main class="main" id="konten">
+
+  <!-- PREMISE -->
+  <section class="premise-wrap">
+    <p class="section-eyebrow">Premis Dasar Buku Ini</p>
+    <h2 class="section-title">Tiga hal yang buku ini<br><em>asumsikan sebagai fondasi</em></h2>
+    <p class="section-body">
+      Sebelum Park membahas satu pun angka kronologis, ia meletakkan tiga premis yang menjadi lensa bagi seluruh argumen berikutnya. Tanpa memahami ketiganya, Perjanjian Suluh akan terasa seperti studi sejarah — bukan sejarah penebusan.
+    </p>
+
+    <div class="premise-card">
+      <div class="premise-num">Premis 1</div>
+      <div class="premise-title">Sejarah bukan siklik — ia bergerak menuju satu tujuan</div>
+      <div class="premise-body">
+        Park berargumen bahwa setelah kejatuhan manusia, sejarah tidak berputar tanpa arah. Sejarah bergerak menuju <strong>satu tujuan akhir yang sudah ditetapkan sebelum dunia dijadikan</strong>: penyelamatan orang-orang pilihan di dalam Yesus Kristus (Ef 1:4). Ini bukan hanya klaim teologis — ini adalah kacamata yang Park pakai untuk membaca setiap peristiwa dalam Perjanjian Lama, termasuk Perjanjian Suluh.
+        <div class="premise-refs">
+          <span class="ref-chip">Ef 1:4</span><span class="ref-chip">Mat 1:21</span><span class="ref-chip">Yoh 4:42</span><span class="ref-chip">Kis 4:12</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="premise-card">
+      <div class="premise-num">Premis 2</div>
+      <div class="premise-title">Yesus Kristus adalah pusat — bukan hanya ujung — sejarah penebusan</div>
+      <div class="premise-body">
+        Buku ini tidak hanya berkata bahwa Yesus adalah penggenap akhir. Park berargumen bahwa <strong>Yesus adalah pusat aktif</strong> dari setiap era sejarah penebusan — termasuk era Perjanjian Lama. Kolose 1:26-27 membuka empat dimensi "rahasia" yang sudah tersembunyi dari abad ke abad, dan baru dinyatakan di dalam Kristus.
+        Ini berarti: ketika Abraham menerima Perjanjian Suluh, ia secara tidak sadar sedang berinteraksi dengan sejarah yang berpusat pada Yesus Kristus.
+        <div class="premise-refs">
+          <span class="ref-chip">Kol 1:26–27</span><span class="ref-chip">Kol 2:2</span><span class="ref-chip">Rm 16:25–26</span><span class="ref-chip">1Kor 2:7</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="premise-card">
+      <div class="premise-num">Premis 3</div>
+      <div class="premise-title">Pekerjaan penebusan adalah puncak tertinggi dari seluruh sejarah</div>
+      <div class="premise-body">
+        Bab 2 buku ini mendedikasikan ruang yang signifikan untuk penderitaan Yesus di kayu salib — bukan sebagai narasi emosional, melainkan sebagai <em>argumen teologis</em>: bahwa keharusan penebusan (kata Yunani <em>δεῖ, dei</em> — "harus") menentukan seluruh arah sejarah. <strong>Semua yang terjadi sebelum salib — termasuk 692 tahun penggenapan Perjanjian Suluh — mengarah ke sana.</strong>
+        Kambing Azazel (Im 16), persembahan tanpa cacat, dan tulang-tulang Yusuf yang dipikulkan — semuanya adalah bayangan dari satu pekerjaan yang akan digenapi di Golgota.
+        <div class="premise-refs">
+          <span class="ref-chip">Mat 16:21</span><span class="ref-chip">Mrk 8:31</span><span class="ref-chip">Im 16:6–22</span><span class="ref-chip">Ibr 13:12</span><span class="ref-chip">1Ptr 1:19</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- TIPOLOGI / LENSA -->
+  <section class="lensa-wrap">
+    <p class="section-eyebrow">Bayangan &amp; Penggenapan</p>
+    <h2 class="section-title">Tipologi yang buku ini<br><em>gunakan sebagai kunci tafsir</em></h2>
+    <p class="lensa-intro">
+      Buku ini membaca Perjanjian Lama secara tipologis — setiap ritual, tokoh, dan peristiwa adalah bayangan dari realitas yang lebih besar di dalam Kristus. Klik setiap kartu untuk membuka penjelasan Park.
+    </p>
+
+    <div class="lensa-grid">
+      <div class="lensa-card" onclick="toggleLensa('azazel')">
+        <div class="lensa-icon">🐐</div>
+        <div class="lensa-title">Kambing Azazel</div>
+        <div class="lensa-desc">Imamat 16 — bayangan paling sempurna dari penebusan</div>
+      </div>
+      <div class="lensa-card" onclick="toggleLensa('salib')">
+        <div class="lensa-icon">✝</div>
+        <div class="lensa-title">Keharusan Salib (dei)</div>
+        <div class="lensa-desc">Kata Yunani δεῖ yang mendefinisikan seluruh arah sejarah</div>
+      </div>
+      <div class="lensa-card" onclick="toggleLensa('bangsa')">
+        <div class="lensa-icon">🌍</div>
+        <div class="lensa-title">Perluasan ke Bangsa-bangsa</div>
+        <div class="lensa-desc">Dari garis darah Yahudi ke seluruh umat pilihan</div>
+      </div>
+      <div class="lensa-card" onclick="toggleLensa('perjanjian')">
+        <div class="lensa-icon">📜</div>
+        <div class="lensa-title">Perjanjian sebagai Wahyu Progresif</div>
+        <div class="lensa-desc">Setiap perjanjian adalah perluasan wahyu yang sebelumnya</div>
+      </div>
+    </div>
+
+    <div class="lensa-detail" id="detail-azazel">
+      <div class="lensa-detail-title">🐐 Kambing Azazel — Imamat 16</div>
+      <div class="lensa-detail-body">
+        Park menyebut kambing Azazel sebagai "bayangan yang paling sempurna dari pekerjaan penebusan" dalam seluruh sistem korban Perjanjian Lama. Imam Besar Harun meletakkan kedua tangannya ke atas kepala kambing itu — memindahkan seluruh dosa Israel — lalu kambing itu dilepaskan ke padang gurun.
+        <div class="lensa-detail-verse">
+          "Harun harus meletakkan kedua tangannya ke atas kepala kambing jantan yang hidup itu dan mengakui di atasnya segala kesalahan orang Israel..." — Imamat 16:21
+        </div>
+        Penggenapannya: Yesus diusir keluar gerbang kota (Ibr 13:12) dan mati di kayu salib dengan memikul semua dosa orang pilihan. <strong>Polanya identik — tapi realitasnya jauh melampaui bayangan.</strong>
+        <div class="lensa-detail-refs">
+          <span class="ref-chip">Im 16:6–22</span><span class="ref-chip">Ibr 13:12</span><span class="ref-chip">1Ptr 1:19</span><span class="ref-chip">Yes 53:6</span>
+        </div>
+        <p style="font-size:0.82rem;color:var(--text3);margin-top:12px;font-family:var(--mono);">📖 Buku hal. 30–32</p>
+      </div>
+    </div>
+
+    <div class="lensa-detail" id="detail-salib">
+      <div class="lensa-detail-title">✝ Keharusan Salib — δεῖ (dei)</div>
+      <div class="lensa-detail-body">
+        Park mencatat bahwa sepanjang pelayanan umum-Nya, Yesus empat kali memperingatkan tentang kematian-Nya di kayu salib (Mat 16:21–28, 17:22–23, 20:17–19, 26:1–2). Setiap kali, Ia menggunakan kata Yunani <em>δεῖ (dei)</em> — yang berarti "harus", "tak terelakkan", "sudah diputuskan."
+        <div class="lensa-detail-verse">
+          "Sejak waktu itu Yesus mulai menyatakan kepada murid-murid-Nya bahwa Ia harus pergi ke Yerusalem..." — Matius 16:21
+        </div>
+        <strong>Implikasi bagi seluruh buku ini:</strong> jika salib adalah "keharusan" yang sudah ditetapkan, maka setiap peristiwa dalam Perjanjian Suluh — Abraham, Ishak, Yakub, Yusuf, Musa, Yosua — adalah bagian dari satu pemeliharaan yang bergerak menuju keharusan itu. Angka 692 tahun bukan tentang matematika. Ini tentang Allah yang setia pada keharusan-Nya sendiri.
+        <div class="lensa-detail-refs">
+          <span class="ref-chip">Mat 16:21</span><span class="ref-chip">Mrk 8:31</span><span class="ref-chip">Luk 9:22</span><span class="ref-chip">Yoh 10:17–18</span>
+        </div>
+        <p style="font-size:0.82rem;color:var(--text3);margin-top:12px;font-family:var(--mono);">📖 Buku hal. 28–30</p>
+      </div>
+    </div>
+
+    <div class="lensa-detail" id="detail-bangsa">
+      <div class="lensa-detail-title">🌍 Perluasan ke Bangsa-bangsa</div>
+      <div class="lensa-detail-body">
+        Sebelum Kristus, pekerjaan penebusan Allah berpusatkan pada garis darah Abraham — bangsa Yahudi sebagai kendaraan wahyu. Tapi Park berargumen bahwa ini <em>bukan eksklusivisme etnis</em> — ini adalah strategi wahyu yang selalu menuju kepada keluasan yang lebih besar.
+        <div class="lensa-detail-verse">
+          "Tidak ada orang Yahudi atau orang Yunani, tidak ada hamba atau orang merdeka, tidak ada laki-laki atau perempuan, karena kamu semua adalah satu di dalam Kristus Yesus." — Galatia 3:28
+        </div>
+        Setelah salib, "orang Yahudi sejati" bukan lagi mereka yang lahiriah Yahudi — melainkan mereka yang percaya kepada Yesus Kristus (Rm 2:28–29). <strong>Ini mengubah cara membaca Perjanjian Suluh:</strong> janji kepada Abraham adalah janji kepada semua keturunan imannya — termasuk kita.
+        <div class="lensa-detail-refs">
+          <span class="ref-chip">Gal 3:7–9</span><span class="ref-chip">Gal 3:28</span><span class="ref-chip">Rm 2:28–29</span><span class="ref-chip">Ef 2:11–14</span>
+        </div>
+        <p style="font-size:0.82rem;color:var(--text3);margin-top:12px;font-family:var(--mono);">📖 Buku hal. 27–28</p>
+      </div>
+    </div>
+
+    <div class="lensa-detail" id="detail-perjanjian">
+      <div class="lensa-detail-title">📜 Perjanjian sebagai Wahyu Progresif</div>
+      <div class="lensa-detail-body">
+        Bab 2 buku ini menjelaskan bahwa setiap perjanjian Allah dalam Alkitab bukan berdiri sendiri — melainkan merupakan <em>perluasan progresif</em> dari wahyu sebelumnya. Perjanjian Nuh → Perjanjian Abraham → Perjanjian Musa → Perjanjian Daud → Perjanjian Baru di dalam Kristus.
+        <div class="lensa-detail-verse">
+          "Rahasia yang tersembunyi dari abad ke abad dan dari turunan ke turunan, tetapi yang sekarang dinyatakan kepada orang-orang kudus-Nya." — Kolose 1:26
+        </div>
+        <strong>Implikasi langsung:</strong> Perjanjian Suluh di Kejadian 15 bukan perjanjian yang berdiri sendiri. Ia adalah mata rantai dalam satu rantai wahyu yang panjang. Park berargumen bahwa memahami posisi perjanjian ini dalam rantai tersebut adalah kunci untuk memahami mengapa penggenapannya 692 tahun kemudian adalah sesuatu yang — dari sudut pandang Allah — tidak bisa gagal.
+        <div class="lensa-detail-refs">
+          <span class="ref-chip">Kol 1:26</span><span class="ref-chip">Ibr 1:1–2</span><span class="ref-chip">Ef 3:3–6</span><span class="ref-chip">Rm 16:25–26</span>
+        </div>
+        <p style="font-size:0.82rem;color:var(--text3);margin-top:12px;font-family:var(--mono);">📖 Buku hal. 41–52</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- WHY THIS MATTERS -->
+  <section class="why-wrap">
+    <p class="section-eyebrow">Mengapa ini penting sebelum membaca buku</p>
+    <h2 class="section-title">Tiga pertanyaan yang<br><em>akan berubah jawabannya</em></h2>
+
+    <div class="why-card">
+      <div class="why-q">Mengapa buku ini dimulai dengan Kristologi, bukan dengan Abraham?</div>
+      <div class="why-a">
+        Karena Park berargumen bahwa <strong>tanpa lensa Kristologis, Perjanjian Suluh akan terbaca sebagai sejarah Israel — bukan sejarah penebusan</strong>. Perbedaannya bukan terminologi. Perbedaannya adalah: apakah 692 tahun itu hanya fakta kronologis yang menarik, atau bukti dari pemeliharaan Allah yang bergerak menuju salib? Bab 1–2 membangun kacamata. Bab 3–17 memakai kacamata itu untuk melihat.
+      </div>
+    </div>
+
+    <div class="why-card">
+      <div class="why-q">Apa hubungan antara Azazel dan tulang Yusuf?</div>
+      <div class="why-a">
+        Keduanya adalah bayangan dari satu realitas yang sama. Kambing Azazel dipikul keluar gerbang — Yesus dipikul keluar gerbang Yerusalem (Ibr 13:12). Tulang Yusuf dipikulkan selama 40 tahun di padang gurun — <strong>sebagai tanda bahwa perjanjian itu tidak dilupakan</strong>, dan Yusuf percaya kepada penggenapan yang tidak akan ia lihat sendiri. Kedua gambaran ini terhubung karena keduanya menunjuk pada Kristus yang menjadi jaminan perjanjian yang tidak bisa gagal.
+      </div>
+    </div>
+
+    <div class="why-card">
+      <div class="why-q">Jika saya bukan orang Yahudi, apakah Perjanjian Suluh relevan untuk saya?</div>
+      <div class="why-a">
+        Ini pertanyaan yang Park jawab langsung. Setelah salib, <strong>semua yang percaya kepada Yesus Kristus adalah "keturunan Abraham" dalam arti yang lebih dalam</strong> dari sekadar garis darah (Gal 3:7, 29). Perjanjian Suluh bukan hanya tentang Israel kembali ke Kanaan — Park berargumen bahwa Kanaan itu sendiri adalah bayangan dari Kerajaan Allah yang kekal. Penggenapan terakhirnya adalah sesuatu yang masih sedang bergerak.
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- REFLECTION -->
+  <div class="refl-wrap">
+    <div class="refl-eyebrow">Sebelum lanjut</div>
+    <div class="refl-question">
+      Park berkata bahwa "tanpa Kristus sebagai pusat, semua angka kronologis hanya latihan akademis."<br>
+      <em>Sebelum kamu membuka angka-angkanya — apa yang membuat kamu ingin mempelajari sejarah penebusan ini?</em>
+    </div>
+    <div class="refl-sub">Tidak ada jawaban yang benar. Tulis sebentar — lalu buka Perjanjian Suluh.</div>
+    <textarea placeholder="Tulis di sini..."></textarea>
+  </div>
+
+</main>
+
+<!-- NAV -->
+<nav class="tool-nav">
+  <a href="index.html" class="nav-btn">← Hub Utama</a>
+  <a href="perjanjian-suluh-genesis15.html" class="nav-btn primary">🔥 Lanjut ke Perjanjian Suluh →</a>
+  <a href="reading-companion.html#c1" class="nav-btn">RC Bab 1–2</a>
+  <a href="empat-generasi-iman.html" class="nav-btn">👤 Empat Generasi</a>
+  <a href="kalkulator-692-tahun.html" class="nav-btn">🔢 Kalkulator 692</a>
+</nav>
+
+<footer class="eco-footer">
+  <div class="eco-footer-text">
+    <em>Pertemuan yang Terlupakan</em> · Bab 1–2 · Ekosistem Digital Buku 2<br>
+    <a href="index.html" class="eco-hub-link">← Hub Utama</a>
+  </div>
+  <div class="eco-footer-grid">
+    <a class="footer-tool-link" href="reading-companion.html">📖 Reading Companion</a>
+    <a class="footer-tool-link" href="perjanjian-suluh-genesis15.html">🔥 Perjanjian Suluh</a>
+    <a class="footer-tool-link" href="kalkulator-692-tahun.html">🔢 Kalkulator 692</a>
+    <a class="footer-tool-link" href="timeline-suluh-kanaan.html">📜 Timeline</a>
+    <a class="footer-tool-link" href="empat-generasi-iman.html">👤 Empat Generasi</a>
+    <a class="footer-tool-link" href="42-camps.html">⛺ 42 Perkemahan</a>
+    <a class="footer-tool-link" href="cermin-setelah-buku.html">🪞 Cermin</a>
+  </div>
+</footer>
+
+<script>
+function toggleLensa(id) {
+  const detail = document.getElementById('detail-' + id);
+  const allDetails = document.querySelectorAll('.lensa-detail');
+  const allCards = document.querySelectorAll('.lensa-card');
+
+  const isVisible = detail.classList.contains('visible');
+
+  allDetails.forEach(d => d.classList.remove('visible'));
+  allCards.forEach(c => c.classList.remove('active'));
+
+  if (!isVisible) {
+    detail.classList.add('visible');
+    // find matching card
+    const cards = {
+      'azazel': 0, 'salib': 1, 'bangsa': 2, 'perjanjian': 3
+    };
+    allCards[cards[id]].classList.add('active');
+    setTimeout(() => {
+      detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 50);
+  }
+}
+</script>
+</body>
+</html>

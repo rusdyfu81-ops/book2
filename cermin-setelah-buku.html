@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cermin Setelah Buku — Pertemuan yang Terlupakan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;500;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #0a0907;
+  --bg2:     #100e0a;
+  --surface: #161210;
+  --sur2:    #1c1916;
+  --border:  rgba(200,160,80,0.14);
+  --border2: rgba(200,160,80,0.08);
+  --accent:  #C9A84C;
+  --accent2: #e0c070;
+  --dim:     #D4570A;
+  --teal:    #17a79d;
+  --text:    #ede0c4;
+  --text2:   #a8906a;
+  --text3:   #6a5030;
+  --text4:   #3a2c18;
+  --mono:    'JetBrains Mono', monospace;
+  --serif:   'Crimson Pro', Georgia, serif;
+  --sans:    'Nunito Sans', system-ui, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;line-height:1.6;}
+
+/* ── COVER ── */
+.cover {
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:80px 28px 60px;
+  position:relative;
+  overflow:hidden;
+}
+
+.cover-bg {
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 50% 40% at 50% 55%, rgba(201,168,76,0.06), transparent 70%),
+    radial-gradient(ellipse 20% 15% at 50% 70%, rgba(201,168,76,0.04), transparent);
+}
+
+/* Slow horizontal scan line */
+.scan-line {
+  position:absolute;top:0;left:-100%;
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(201,168,76,0.3),transparent);
+  animation:scan 8s linear infinite;
+  z-index:1;
+}
+@keyframes scan {
+  0%{top:0;left:-100%;}
+  100%{top:100vh;left:200%;}
+}
+
+.cover-content { position:relative;z-index:2;max-width:580px; }
+
+.cover-eyebrow {
+  font-family:var(--mono);font-size:0.63rem;letter-spacing:0.22em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:28px;
+  opacity:0;animation:fade-up 0.6s ease 0.3s forwards;
+}
+
+.cover-title {
+  font-family:var(--serif);font-size:clamp(2rem,5.5vw,3.6rem);
+  font-weight:300;line-height:1.1;color:var(--text);
+  margin-bottom:18px;
+  opacity:0;animation:fade-up 0.7s ease 0.5s forwards;
+}
+.cover-title em { font-style:italic;color:var(--accent2); }
+
+.cover-subtitle {
+  font-family:var(--serif);font-size:1.1rem;color:var(--text2);
+  font-style:italic;margin-bottom:36px;
+  opacity:0;animation:fade-up 0.7s ease 0.7s forwards;
+}
+
+.cover-instruction {
+  font-size:0.88rem;color:var(--text3);line-height:1.8;
+  max-width:420px;margin:0 auto 44px;
+  opacity:0;animation:fade-up 0.6s ease 0.9s forwards;
+}
+
+.cover-cta {
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid rgba(201,168,76,0.4);border-radius:8px;
+  padding:13px 26px;color:var(--accent);font-size:0.88rem;font-weight:700;
+  text-decoration:none;transition:all 0.2s;cursor:pointer;background:none;
+  font-family:var(--sans);
+  opacity:0;animation:fade-up 0.6s ease 1.1s forwards;
+}
+.cover-cta:hover{border-color:var(--accent);background:rgba(201,168,76,0.06);}
+
+@keyframes fade-up {
+  from{opacity:0;transform:translateY(10px);}
+  to  {opacity:1;transform:translateY(0);}
+}
+
+/* ── MAIN SECTIONS ── */
+.main-wrap {
+  max-width:660px;margin:0 auto;padding:0 24px 100px;
+}
+
+.section-spacer { height:80px; }
+
+.sec-eyebrow {
+  font-family:var(--mono);font-size:0.62rem;letter-spacing:0.18em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:10px;
+}
+.sec-title {
+  font-family:var(--serif);font-size:1.6rem;font-weight:400;
+  color:var(--text);margin-bottom:6px;line-height:1.2;
+}
+.sec-desc {
+  font-size:0.88rem;color:var(--text2);line-height:1.75;margin-bottom:28px;
+}
+
+
+
+/* ── SCALE BUTTONS ── */
+.slider-stack { display:flex;flex-direction:column;gap:24px;margin-bottom:10px; }
+
+.slider-block {
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:12px;padding:22px 22px 18px;
+  transition:border-color 0.2s;
+}
+.slider-block.active { border-color:rgba(201,168,76,0.3); }
+
+.sl-label { font-size:0.95rem;color:var(--text);line-height:1.6;margin-bottom:16px; }
+
+.sl-track-wrap { display:flex;gap:8px;align-items:center;margin-bottom:8px; }
+
+.scale-btn {
+  flex:1;height:42px;
+  border:1.5px solid var(--border2);border-radius:8px;
+  background:var(--bg2);
+  font-family:var(--mono);font-size:0.95rem;font-weight:700;
+  color:var(--text2);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.15s;
+}
+.scale-btn:hover { border-color:rgba(201,168,76,0.4);color:var(--accent);background:rgba(201,168,76,0.06); }
+.scale-btn.selected {
+  background:var(--accent);border-color:var(--accent);
+  color:var(--bg);box-shadow:0 2px 10px rgba(201,168,76,0.3);
+}
+
+.sl-poles {
+  display:flex;justify-content:space-between;
+  font-family:var(--mono);font-size:0.63rem;color:var(--text3);letter-spacing:0.04em;
+}
+
+/* ── TEXTAREA ── */
+.mirror-textarea {
+  width:100%;min-height:80px;
+  background:var(--bg2);border:1.5px solid var(--border2);border-radius:8px;
+  color:var(--text);font-size:0.9rem;line-height:1.7;
+  padding:12px 14px;resize:vertical;outline:none;
+  transition:border-color 0.2s;margin-top:4px;font-family:var(--sans);
+}
+.mirror-textarea::placeholder { color:var(--text3);font-style:italic; }
+.mirror-textarea:focus { border-color:rgba(201,168,76,0.35); }
+
+.ta-note {
+  font-family:var(--mono);font-size:0.6rem;color:var(--text3);
+  letter-spacing:0.08em;margin-top:7px;text-transform:uppercase;
+}
+
+/* ── STEPS ── */
+.steps-grid { display:flex;flex-direction:column;gap:24px;margin-top:4px; }
+
+.steps-category {
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:14px;overflow:hidden;
+}
+.steps-cat-header {
+  padding:16px 20px 14px;border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;gap:10px;
+}
+.steps-cat-icon { font-size:1.1rem;line-height:1; }
+.steps-cat-title { font-size:0.9rem;font-weight:700;color:var(--text); }
+.steps-cat-desc { font-size:0.75rem;color:var(--text3);margin-left:auto;font-family:var(--mono); }
+.steps-list { padding:12px 16px 14px;display:flex;flex-direction:column;gap:8px; }
+
+.step-card {
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:12px 14px;border-radius:8px;border:1px solid var(--border2);
+  background:var(--bg2);text-decoration:none;transition:all 0.15s;cursor:pointer;
+}
+.step-card:hover { border-color:rgba(201,168,76,0.3);background:rgba(201,168,76,0.05);transform:translateX(3px); }
+.step-card.gold:hover { border-color:rgba(201,168,76,0.5);background:rgba(201,168,76,0.08); }
+.step-card-left { display:flex;align-items:center;gap:12px;flex:1;min-width:0; }
+.step-icon { font-size:1.1rem;line-height:1;flex-shrink:0; }
+.step-text { flex:1;min-width:0; }
+.step-name { font-size:0.86rem;font-weight:700;color:var(--text);line-height:1.3;display:block; }
+.step-sub { font-size:0.75rem;color:var(--text2);line-height:1.4;display:block;margin-top:2px; }
+.step-arrow { font-size:0.85rem;color:var(--text3);flex-shrink:0;font-weight:700;transition:color 0.15s; }
+.step-card:hover .step-arrow { color:var(--accent); }
+
+/* ── CLOSING ── */
+.closing {
+  margin-top:60px;text-align:center;padding:56px 36px;
+  background:linear-gradient(150deg, #1a1408 0%, #0e0c07 100%);
+  border-radius:18px;position:relative;overflow:hidden;
+  border:1px solid rgba(201,168,76,0.12);
+}
+.closing::before {
+  content:'';position:absolute;top:-60px;right:-60px;width:280px;height:280px;
+  border-radius:50%;background:radial-gradient(circle, rgba(201,168,76,0.1), transparent 70%);pointer-events:none;
+}
+.closing::after {
+  content:'';position:absolute;bottom:-40px;left:-40px;width:180px;height:180px;
+  border-radius:50%;background:radial-gradient(circle, rgba(212,87,10,0.07), transparent 70%);pointer-events:none;
+}
+.closing-ornament {
+  font-size:0.68rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--accent);display:block;margin-bottom:18px;position:relative;z-index:1;
+}
+.closing-title {
+  font-family:var(--serif);font-size:clamp(1.4rem,3.5vw,2rem);font-weight:600;
+  color:var(--text);margin-bottom:14px;line-height:1.2;position:relative;z-index:1;
+}
+.closing-body {
+  font-family:var(--serif);font-size:0.95rem;font-style:italic;
+  color:var(--text2);line-height:1.8;max-width:400px;margin:0 auto 28px;position:relative;z-index:1;
+}
+.closing-verse {
+  font-family:var(--serif);font-size:0.9rem;font-style:italic;color:var(--text3);
+  line-height:1.7;max-width:340px;margin:0 auto;padding-top:22px;
+  border-top:1px solid rgba(255,255,255,0.07);position:relative;z-index:1;
+}
+.closing-verse cite {
+  display:block;font-style:normal;font-family:var(--mono);font-size:0.62rem;
+  font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-top:8px;
+}
+
+/* ── DIVIDER ── */
+.sec-divider {
+  border:none;
+  border-top:1px solid var(--border2);
+  margin:60px 0;
+}
+
+/* ── FOOTER ── */
+.site-footer {
+  max-width:660px;margin:0 auto;
+  padding:0 24px 60px;
+  display:flex;gap:12px;flex-wrap:wrap;
+}
+.nav-btn {
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:8px;padding:10px 16px;color:var(--text2);
+  font-size:0.85rem;font-weight:600;text-decoration:none;transition:all 0.15s;
+}
+.nav-btn:hover{border-color:var(--accent);color:var(--text);}
+.nav-btn.primary{border-color:var(--accent);color:var(--accent);}
+.nav-btn.primary:hover{background:rgba(201,168,76,0.07);}
+
+/* ── EXPANDED NAV ── */
+.foot-nav {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 0 24px 24px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ── ECOSYSTEM FOOTER ── */
+.eco-footer {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 24px 24px 60px;
+  text-align: center;
+  border-top: 1px solid var(--border2);
+}
+.eco-footer-text {
+  font-size: 0.8rem;
+  color: var(--text2);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+.eco-hub-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+.eco-hub-link:hover { text-decoration: underline; }
+.eco-footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.footer-tool-link {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.73rem;
+  color: var(--text2);
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.footer-tool-link:hover {
+  color: var(--accent);
+  border-color: rgba(201,168,76,0.35);
+  background: rgba(201,168,76,0.06);
+}
+
+/* ── FOCUS STATES ── */
+.nav-btn:focus-visible,
+.step-card:focus-visible,
+.footer-tool-link:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input[type="range"]:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ── PRINT ── */
+@media print {
+  .foot-nav, .eco-footer-grid { display: none !important; }
+  body { background: white; color: #1a1a1a; }
+  .cover { min-height: auto; }
+  .step-card { box-shadow: none; border: 1px solid #ddd; }
+  input[type="range"] { display: none; }
+}
+
+/* ── MOBILE ── */
+@media (max-width: 600px) {
+  .cover-title { font-size: 1.6rem; }
+  .section-inner { padding: 0 16px; }
+  .scale-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .step-grid { grid-template-columns: 1fr; }
+  .foot-nav { flex-direction: column; }
+  .nav-btn { width: 100%; justify-content: center; }
+  .eco-footer-grid { gap: 6px; }
+  .footer-tool-link { font-size: 0.68rem; padding: 4px 10px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── COVER ── -->
+<section class="cover" id="cover">
+  <div class="cover-bg"></div>
+  <div class="scan-line"></div>
+  <div class="cover-content">
+    <div class="cover-eyebrow">Pertemuan yang Terlupakan · Selesai Dibaca</div>
+    <h1 class="cover-title">Kamu sudah<br><em>sampai di sini.</em></h1>
+    <p class="cover-subtitle">Luangkan satu menit — apa yang terjadi dalam dirimu selama membaca?</p>
+    <p class="cover-instruction">
+      Tidak semua orang mau duduk cukup lama dengan teks ini.
+      Kamu sudah melakukannya. Tidak ada jawaban yang benar di sini — hanya ruang untuk jujur.
+    </p>
+    <button class="cover-cta" onclick="document.getElementById('mirror-main').scrollIntoView({behavior:'smooth'})">
+      Lanjutkan ke bawah &nbsp;↓
+    </button>
+  </div>
+</section>
+
+<!-- ── MAIN ── -->
+<div class="main-wrap" id="mirror-main">
+
+  <!-- BAGIAN 1: REFLEKSI -->
+  <div class="section-spacer"></div>
+  <div class="sec-eyebrow">01 · Refleksi</div>
+  <h2 class="sec-title">Apa yang kamu alami?</h2>
+  <p class="sec-desc">Tiga pertanyaan singkat — tidak ada jawaban yang benar atau salah.</p>
+
+  <div class="slider-stack">
+
+    <!-- Skala 1 -->
+    <div class="slider-block" id="si1">
+      <div class="sl-label">Seberapa meyakinkan argumen tentang 692 tahun penggenapan perjanjian ini secara intelektual?</div>
+      <div class="sl-track-wrap">
+        <button class="scale-btn" onclick="selectScale('sk1',1,this)">1</button>
+        <button class="scale-btn" onclick="selectScale('sk1',2,this)">2</button>
+        <button class="scale-btn" onclick="selectScale('sk1',3,this)">3</button>
+        <button class="scale-btn" onclick="selectScale('sk1',4,this)">4</button>
+        <button class="scale-btn" onclick="selectScale('sk1',5,this)">5</button>
+      </div>
+      <div class="sl-poles">
+        <span>Tidak meyakinkan</span>
+        <span>Sangat meyakinkan</span>
+      </div>
+    </div>
+
+    <!-- Skala 2 -->
+    <div class="slider-block" id="si2">
+      <div class="sl-label">Apakah ada momen dalam buku ini yang membuat kamu berhenti — sesuatu yang tidak bisa dilanjutkan begitu saja?</div>
+      <div class="sl-track-wrap">
+        <button class="scale-btn" onclick="selectScale('sk2',1,this)">1</button>
+        <button class="scale-btn" onclick="selectScale('sk2',2,this)">2</button>
+        <button class="scale-btn" onclick="selectScale('sk2',3,this)">3</button>
+        <button class="scale-btn" onclick="selectScale('sk2',4,this)">4</button>
+        <button class="scale-btn" onclick="selectScale('sk2',5,this)">5</button>
+      </div>
+      <div class="sl-poles">
+        <span>Tidak ada</span>
+        <span>Banyak sekali</span>
+      </div>
+    </div>
+
+    <!-- Skala 3 -->
+    <div class="slider-block" id="si3">
+      <div class="sl-label">Seberapa mungkin kamu merekomendasikan buku ini kepada seseorang yang kamu sayangi?</div>
+      <div class="sl-track-wrap">
+        <button class="scale-btn" onclick="selectScale('sk3',1,this)">1</button>
+        <button class="scale-btn" onclick="selectScale('sk3',2,this)">2</button>
+        <button class="scale-btn" onclick="selectScale('sk3',3,this)">3</button>
+        <button class="scale-btn" onclick="selectScale('sk3',4,this)">4</button>
+        <button class="scale-btn" onclick="selectScale('sk3',5,this)">5</button>
+      </div>
+      <div class="sl-poles">
+        <span>Tidak mungkin</span>
+        <span>Pasti akan</span>
+      </div>
+    </div>
+
+    <!-- Textarea bebas -->
+    <div class="slider-block" id="si4">
+      <div class="sl-label">Kalau ada satu hal baru yang kamu temukan — sesuatu yang tidak kamu ketahui sebelum membaca — apa itu?</div>
+      <textarea class="mirror-textarea" id="free-text"
+        placeholder="Tuliskan dengan kata-katamu sendiri. Tidak harus panjang."
+        oninput="onFreeInput()"
+        rows="3"></textarea>
+      <div class="ta-note">Tidak dikirim ke mana-mana · Tersimpan di perangkatmu saja</div>
+    </div>
+
+  </div>
+
+  <hr class="sec-divider">
+
+  <!-- BAGIAN 2: LANGKAH SELANJUTNYA -->
+  <div>
+    <div class="sec-eyebrow">02 · Langkah Selanjutnya</div>
+    <h2 class="sec-title">Ke mana kamu ingin pergi?</h2>
+    <p class="sec-desc">Pilih satu atau lebih — atau semuanya. Tidak ada urutan yang harus diikuti.</p>
+
+    <div class="steps-grid">
+
+      <!-- UNTUK SAYA SENDIRI -->
+      <div class="steps-category">
+        <div class="steps-cat-header">
+          <span class="steps-cat-icon">🌿</span>
+          <span class="steps-cat-title">Untuk saya sendiri</span>
+          <span class="steps-cat-desc">Menggali lebih dalam</span>
+        </div>
+        <div class="steps-list">
+
+          <a class="step-card" href="reading-companion.html">
+            <div class="step-card-left">
+              <span class="step-icon">📖</span>
+              <div class="step-text">
+                <span class="step-name">Baca ulang teks — tanpa penafsiran</span>
+                <span class="step-sub">Kembali ke Kej 12–50 dan Yos 24 dengan matamu sendiri</span>
+              </div>
+            </div>
+            <span class="step-arrow">→</span>
+          </a>
+
+          <a class="step-card" href="kalkulator-692-tahun.html">
+            <div class="step-card-left">
+              <span class="step-icon">🔢</span>
+              <div class="step-text">
+                <span class="step-name">Verifikasi sendiri — kalkulator 692 tahun</span>
+                <span class="step-sub">Hitung dari teks — angka yang kamu tiba adalah milikmu sendiri</span>
+              </div>
+            </div>
+            <span class="step-arrow">→</span>
+          </a>
+
+          <a class="step-card" href="empat-generasi-iman.html">
+            <div class="step-card-left">
+              <span class="step-icon">🤼</span>
+              <div class="step-text">
+                <span class="step-name">Empat Generasi Iman — bandingkan patriark</span>
+                <span class="step-sub">Abraham, Ishak, Yakub, Yusuf — empat dimensi satu iman</span>
+              </div>
+            </div>
+            <span class="step-arrow">→</span>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- UNTUK ORANG LAIN -->
+      <div class="steps-category">
+        <div class="steps-cat-header">
+          <span class="steps-cat-icon">🕊️</span>
+          <span class="steps-cat-title">Untuk orang lain</span>
+          <span class="steps-cat-desc">Berbagi apa yang kamu temukan</span>
+        </div>
+        <div class="steps-list">
+
+          <a class="step-card" href="perjanjian-suluh-genesis15.html">
+            <div class="step-card-left">
+              <span class="step-icon">🔥</span>
+              <div class="step-text">
+                <span class="step-name">Bagikan visualisasi Perjanjian Suluh</span>
+                <span class="step-sub">Pintu masuk yang lebih mudah bagi yang belum membaca buku</span>
+              </div>
+            </div>
+            <span class="step-arrow">→</span>
+          </a>
+
+          <a class="step-card" href="timeline-suluh-kanaan.html">
+            <div class="step-card-left">
+              <span class="step-icon">📅</span>
+              <div class="step-text">
+                <span class="step-name">Tunjukkan timeline 692 tahun</span>
+                <span class="step-sub">Seringkali lebih berbicara dari penjelasan mana pun</span>
+              </div>
+            </div>
+            <span class="step-arrow">→</span>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- UNTUK KOMUNITAS -->
+      <div class="steps-category">
+        <div class="steps-cat-header">
+          <span class="steps-cat-icon">🌱</span>
+          <span class="steps-cat-title">Untuk komunitas</span>
+          <span class="steps-cat-desc">Membawa ini ke konteks bersama</span>
+        </div>
+        <div class="steps-list">
+
+          <a class="step-card" href="https://sejarahpenebusan.com/komunitas" target="_blank">
+            <div class="step-card-left">
+              <span class="step-icon">📚</span>
+              <div class="step-text">
+                <span class="step-name">Ikut Pendalaman Alkitab</span>
+                <span class="step-sub">Belajar lebih dalam bersama panduan dan sesama pembaca</span>
+              </div>
+            </div>
+            <span class="step-arrow">→</span>
+          </a>
+
+          <a class="step-card" href="https://sejarahpenebusan.com/komunitas" target="_blank">
+            <div class="step-card-left">
+              <span class="step-icon">🎓</span>
+              <div class="step-text">
+                <span class="step-name">Menjadi pengajar</span>
+                <span class="step-sub">Bagi yang ingin membantu orang lain melihat apa yang ada di buku ini</span>
+              </div>
+            </div>
+            <span class="step-arrow">→</span>
+          </a>
+
+          <a class="step-card gold" href="https://sejarahpenebusan.com/donasi" target="_blank">
+            <div class="step-card-left">
+              <span class="step-icon">💛</span>
+              <div class="step-text">
+                <span class="step-name">Mendukung pekerjaan ini</span>
+                <span class="step-sub">Donasi untuk membantu lebih banyak orang bisa membaca dan menemukan sendiri</span>
+              </div>
+            </div>
+            <span class="step-arrow" style="color:var(--accent)">→</span>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- MASIH BERGUMUL -->
+      <div class="steps-category">
+        <div class="steps-cat-header">
+          <span class="steps-cat-icon">🤔</span>
+          <span class="steps-cat-title">Saya masih bergumul</span>
+          <span class="steps-cat-desc">Belum sampai pada kesimpulan — dan itu sah</span>
+        </div>
+        <div class="steps-list">
+
+          <a class="step-card" href="perjanjian-suluh-genesis15.html">
+            <div class="step-card-left">
+              <span class="step-icon">🔥</span>
+              <div class="step-text">
+                <span class="step-name">Kembali ke Kategori A — yang bisa diverifikasi</span>
+                <span class="step-sub">Baca kembali Perjanjian Suluh dan pisahkan klaim yang bisa dicek langsung dari teks</span>
+              </div>
+            </div>
+            <span class="step-arrow">→</span>
+          </a>
+
+          <a class="step-card" href="kalkulator-692-tahun.html">
+            <div class="step-card-left">
+              <span class="step-icon">🔢</span>
+              <div class="step-text">
+                <span class="step-name">Hitung sendiri titik-titik yang bisa diverifikasi</span>
+                <span class="step-sub">Angka dari teks Alkitab — bukan dari buku ini. Lihat sendiri apa yang muncul</span>
+              </div>
+            </div>
+            <span class="step-arrow">→</span>
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PENUTUP -->
+  <div class="closing">
+    <span class="closing-ornament">✦ Selesai ✦</span>
+    <h2 class="closing-title">Ini baru permulaan.</h2>
+    <p class="closing-body">Penulisnya menggeluti teks yang sama selama puluhan tahun sebelum menyusun buku ini. Kamu baru saja mengambil langkah pertama. Apa yang terjadi selanjutnya terserah kamu.</p>
+    <div class="closing-verse">
+      "Allah pasti akan memperhatikan kamu, dan kamu harus membawa tulang-tulangku dari sini."
+      <cite>Kejadian 50:25 — kata-kata terakhir Yusuf</cite>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER NAV -->
+<nav class="foot-nav">
+  <a href="reading-companion.html#cConc" class="nav-btn">← RC Kesimpulan</a>
+  <a href="empat-generasi-iman.html" class="nav-btn">Empat Generasi →</a>
+  <a href="kalkulator-692-tahun.html" class="nav-btn">Kalkulator 692 →</a>
+  <a href="index.html" class="nav-btn primary">Hub</a>
+</nav>
+
+<footer class="eco-footer">
+  <div class="eco-footer-text">
+    <em>Pertemuan yang Terlupakan</em> · Ekosistem Digital Buku 2<br>
+    <a href="index.html" class="eco-hub-link">← Hub Utama</a>
+  </div>
+  <div class="eco-footer-grid">
+    <a class="footer-tool-link" href="reading-companion.html">📖 Reading Companion</a>
+    <a class="footer-tool-link" href="perjanjian-suluh-genesis15.html">🔥 Perjanjian Suluh</a>
+    <a class="footer-tool-link" href="kalkulator-692-tahun.html">🔢 Kalkulator 692</a>
+    <a class="footer-tool-link" href="empat-generasi-iman.html">👤 Empat Generasi</a>
+    <a class="footer-tool-link" href="timeline-suluh-kanaan.html">📜 Timeline</a>
+    <a class="footer-tool-link" href="42-camps.html">⛺ 42 Perkemahan</a>
+  </div>
+</footer>
+
+<script>
+var scales = {};
+var freeTimer = null;
+
+function selectScale(key, val, btn) {
+  scales[key] = val;
+  var track = btn.parentElement;
+  track.querySelectorAll('.scale-btn').forEach(function(b) {
+    b.classList.remove('selected');
+  });
+  btn.classList.add('selected');
+  var item = track.closest('.slider-block');
+  if (item) item.classList.add('active');
+  saveData();
+}
+
+function onFreeInput() {
+  clearTimeout(freeTimer);
+  var item = document.getElementById('si4');
+  if (item) item.classList.add('active');
+  freeTimer = setTimeout(saveData, 600);
+}
+
+function saveData() {
+  try {
+    var d = {
+      sk1: scales['sk1'] || null,
+      sk2: scales['sk2'] || null,
+      sk3: scales['sk3'] || null,
+      free: (document.getElementById('free-text') || {}).value || ''
+    };
+    localStorage.setItem('sp-buku2-cermin-v1', JSON.stringify(d));
+  } catch(e) {}
+}
+
+function loadData() {
+  try {
+    var raw = localStorage.getItem('sp-buku2-cermin-v1');
+    if (!raw) return;
+    var d = JSON.parse(raw);
+    ['sk1','sk2','sk3'].forEach(function(key, i) {
+      if (d[key]) {
+        var si = document.getElementById('si' + (i+1));
+        if (!si) return;
+        var btns = si.querySelectorAll('.scale-btn');
+        if (btns[d[key]-1]) {
+          btns[d[key]-1].classList.add('selected');
+          si.classList.add('active');
+          scales[key] = d[key];
+        }
+      }
+    });
+    if (d.free) {
+      var ta = document.getElementById('free-text');
+      if (ta) {
+        ta.value = d.free;
+        var si4 = document.getElementById('si4');
+        if (si4) si4.classList.add('active');
+      }
+    }
+  } catch(e) {}
+}
+
+function initObserver() {
+  if (!window.IntersectionObserver) return;
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.section-block').forEach(function(el) { obs.observe(el); });
+}
+
+window.addEventListener('DOMContentLoaded', function() {
+  loadData();
+  initObserver();
+});
+</script>
+
+</body>
+</html>

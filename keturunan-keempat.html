@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pembuktian Keturunan Keempat</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Cinzel:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C9A84C;--gold-light:#E8C97A;--dark:#1A1208;--dark-mid:#2C1F0A;--parchment:#FBF5E6;--parchment-mid:#F0E6C8;--stone:#8B7355;--stone-light:#BFA880;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--dark);color:var(--parchment);min-height:100vh;}
+.container{max-width:860px;margin:0 auto;padding:0 20px 80px;}
+.hero{text-align:center;padding:52px 0 32px;}
+.hero-eyebrow{font-family:'Cinzel',serif;font-size:9px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:16px;opacity:.8;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(24px,5vw,44px);font-weight:300;line-height:1.2;margin-bottom:10px;}
+.hero h1 em{font-style:italic;color:var(--gold-light);}
+.hero-verse{font-family:'Cormorant Garamond',serif;font-size:14px;font-style:italic;color:var(--stone-light);max-width:480px;margin:14px auto 0;line-height:1.7;}
+.divider{display:flex;align-items:center;gap:10px;margin:20px 0;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);opacity:.35;}
+.divider-gem{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);flex-shrink:0;}
+.chain-bar{display:flex;align-items:center;justify-content:center;gap:0;margin:28px 0 32px;overflow-x:auto;padding:16px 0;}
+.chain-node{display:flex;flex-direction:column;align-items:center;cursor:pointer;flex-shrink:0;}
+.chain-circle{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:9px;color:var(--gold);transition:all .2s;background:rgba(201,168,76,.07);text-align:center;padding:2px;}
+.chain-node.active .chain-circle{background:var(--gold);color:var(--dark);box-shadow:0 0 18px rgba(201,168,76,.4);}
+.chain-label{font-size:9px;color:var(--stone-light);margin-top:5px;text-align:center;max-width:56px;}
+.chain-node.active .chain-label{color:var(--gold-light);}
+.chain-arrow{color:var(--gold);font-size:16px;opacity:.35;padding:0 3px;margin-bottom:20px;flex-shrink:0;}
+.arg-map{background:rgba(255,255,255,.02);border:1px solid rgba(201,168,76,.14);border-radius:3px;padding:18px 20px;margin-bottom:28px;}
+.arg-map-title{font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:12px;opacity:.65;}
+.arg-steps-row{display:flex;gap:7px;flex-wrap:wrap;}
+.arg-step-pill{padding:5px 12px;border-radius:2px;font-size:11px;font-weight:600;cursor:pointer;transition:all .18s;border:1px solid transparent;}
+.state-todo{background:rgba(255,255,255,.03);color:var(--stone);border-color:rgba(255,255,255,.05);}
+.state-active{background:rgba(201,168,76,.14);color:var(--gold-light);border-color:var(--gold);}
+.state-done{background:rgba(90,107,42,.18);color:#9AB05A;border-color:rgba(90,107,42,.35);}
+.content-card{background:var(--dark-mid);border:1px solid rgba(201,168,76,.2);border-radius:3px;overflow:hidden;margin-bottom:20px;animation:fadeUp .3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.card-header{padding:18px 24px 14px;border-bottom:1px solid rgba(201,168,76,.1);display:flex;align-items:flex-start;gap:14px;}
+.card-num{font-family:'Cinzel',serif;font-size:26px;font-weight:700;color:var(--gold);opacity:.22;line-height:1;flex-shrink:0;min-width:32px;}
+.card-header-text h2{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--parchment);line-height:1.3;margin-bottom:3px;}
+.card-sub{font-size:11px;color:var(--stone);}
+.card-body{padding:20px 24px;}
+.card-section{margin-bottom:18px;}
+.card-section:last-child{margin-bottom:0;}
+.section-label{font-family:'Cinzel',serif;font-size:8px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:8px;opacity:.6;}
+.card-body p{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:300;line-height:1.75;color:var(--parchment);margin-bottom:8px;}
+.card-body p:last-child{margin-bottom:0;}
+.scripture{background:rgba(201,168,76,.055);border-left:2px solid var(--gold);padding:12px 16px;margin:12px 0;border-radius:0 2px 2px 0;}
+.scripture .ref{font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;color:var(--gold);display:block;margin-bottom:7px;opacity:.8;}
+.scripture p{font-style:italic;color:var(--parchment-mid)!important;margin-bottom:0!important;}
+.highlight-box{background:rgba(255,255,255,.025);border:1px solid rgba(201,168,76,.18);border-radius:2px;padding:14px 18px;margin:14px 0;}
+.highlight-box .label{font-family:'Cinzel',serif;font-size:8px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:7px;opacity:.7;}
+.highlight-box p{font-size:14px!important;color:var(--parchment-mid)!important;line-height:1.65!important;}
+.tag{display:inline-block;padding:3px 10px;border-radius:2px;font-size:11px;font-weight:600;margin:2px;}
+.tag-key{background:rgba(201,168,76,.14);color:var(--gold-light);}
+.tag-warning{background:rgba(122,32,32,.18);color:#D46B6B;}
+.evidence-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0;}
+.evidence-item{background:rgba(255,255,255,.025);border:1px solid rgba(201,168,76,.1);border-radius:2px;padding:12px;cursor:pointer;transition:border-color .2s;}
+.evidence-item:hover{border-color:rgba(201,168,76,.3);}
+.evidence-item.active-proof{border-color:var(--gold);background:rgba(201,168,76,.07);}
+.evidence-num{font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;color:var(--gold);opacity:.7;margin-bottom:3px;display:block;}
+.evidence-title{font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:600;color:var(--parchment);line-height:1.3;}
+.evidence-ref{font-size:10px;color:var(--stone);margin-top:3px;}
+.proof-detail{display:none;}
+.proof-detail.visible{display:block;animation:fadeUp .25s ease;}
+.nav-row{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-top:1px solid rgba(201,168,76,.1);background:rgba(0,0,0,.18);}
+.nav-btn{font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:9px 20px;border:1px solid rgba(201,168,76,.38);background:transparent;color:var(--gold);cursor:pointer;transition:all .18s;border-radius:2px;}
+.nav-btn:hover{background:rgba(201,168,76,.09);border-color:var(--gold);}
+.nav-btn:disabled{opacity:.2;cursor:not-allowed;}
+.nav-btn.primary{background:var(--gold);color:var(--dark);border-color:var(--gold);font-weight:700;}
+.nav-btn.primary:hover{background:var(--gold-light);}
+.nav-progress{font-size:10px;color:var(--stone);letter-spacing:1px;}
+.conclusion-card{background:linear-gradient(135deg,rgba(201,168,76,.11),rgba(201,168,76,.03));border:1px solid rgba(201,168,76,.32);border-radius:3px;padding:30px;text-align:center;animation:fadeUp .35s ease;}
+.conclusion-card h2{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:var(--gold-light);margin-bottom:14px;}
+.conclusion-card p{font-family:'Cormorant Garamond',serif;font-size:16px;line-height:1.8;color:var(--parchment);max-width:580px;margin:0 auto 14px;}
+.chain-final{display:flex;justify-content:center;align-items:center;gap:10px;margin:22px 0;flex-wrap:wrap;}
+.chain-final-node{background:rgba(201,168,76,.1);border:1px solid var(--gold);border-radius:2px;padding:7px 16px;font-family:'Cinzel',serif;font-size:11px;color:var(--gold);letter-spacing:1px;}
+.chain-final-arrow{color:var(--gold);font-size:14px;opacity:.45;}
+.reset-btn{font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:9px 26px;border:1px solid rgba(201,168,76,.38);background:transparent;color:var(--gold);cursor:pointer;transition:all .18s;border-radius:2px;margin-top:14px;}
+.reset-btn:hover{background:rgba(201,168,76,.09);}
+.hebrew-word{display:inline-block;font-size:18px;color:var(--gold-light);direction:rtl;margin:0 3px;}
+@media(max-width:580px){.evidence-grid{grid-template-columns:1fr;}.chain-bar{justify-content:flex-start;}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="hero">
+<div class="hero-eyebrow">Bab 16 · Sejarah Penebusan · Park Yoon-sik</div>
+<h1>Mengapa <em>Yusuf</em><br>adalah Keturunan yang Keempat?</h1>
+<div class="hero-verse">"Tetapi pada keturunan yang keempat mereka akan kembali ke sini..."<br>— Kejadian 15:16</div>
+</div>
+<div class="divider"><div class="divider-gem"></div></div>
+<div class="chain-bar" id="chainBar">
+<div class="chain-node active" onclick="goToStep(0)"><div class="chain-circle">Pertanyaan</div><div class="chain-label">Masalahnya</div></div>
+<div class="chain-arrow">→</div>
+<div class="chain-node" onclick="goToStep(1)"><div class="chain-circle">1</div><div class="chain-label">Anak sulung?</div></div>
+<div class="chain-arrow">→</div>
+<div class="chain-node" onclick="goToStep(2)"><div class="chain-circle">2</div><div class="chain-label">Ruben gugur</div></div>
+<div class="chain-arrow">→</div>
+<div class="chain-node" onclick="goToStep(3)"><div class="chain-circle">3</div><div class="chain-label">Simeon & Lewi</div></div>
+<div class="chain-arrow">→</div>
+<div class="chain-node" onclick="goToStep(4)"><div class="chain-circle">4</div><div class="chain-label">5 Bukti Yusuf</div></div>
+<div class="chain-arrow">→</div>
+<div class="chain-node" onclick="goToStep(5)"><div class="chain-circle">5</div><div class="chain-label">Penggenapan</div></div>
+<div class="chain-arrow">→</div>
+<div class="chain-node" onclick="goToStep(6)"><div class="chain-circle">✓</div><div class="chain-label">Kesimpulan</div></div>
+</div>
+<div class="arg-map">
+<div class="arg-map-title">Peta Argumen</div>
+<div class="arg-steps-row">
+<div class="arg-step-pill state-active" id="pill-0" onclick="goToStep(0)">Pertanyaan</div>
+<div class="arg-step-pill state-todo" id="pill-1" onclick="goToStep(1)">Definisi anak sulung</div>
+<div class="arg-step-pill state-todo" id="pill-2" onclick="goToStep(2)">Eliminasi Ruben</div>
+<div class="arg-step-pill state-todo" id="pill-3" onclick="goToStep(3)">Eliminasi Simeon & Lewi</div>
+<div class="arg-step-pill state-todo" id="pill-4" onclick="goToStep(4)">5 Bukti Yusuf = keturunan ke-4</div>
+<div class="arg-step-pill state-todo" id="pill-5" onclick="goToStep(5)">Penggenapan konkret</div>
+<div class="arg-step-pill state-todo" id="pill-6" onclick="goToStep(6)">Kesimpulan</div>
+</div>
+</div>
+<div id="contentArea"></div>
+</div>
+<script>
+const steps=[
+{num:"00",title:"Masalah yang Harus Dipecahkan",sub:"Kejadian 15:16 — Pertanyaan pembuka",sections:[
+{label:"Nubuat",html:'<div class="scripture"><span class="ref">Kejadian 15:16</span><p>"Tetapi pada keturunan yang keempat mereka akan kembali ke sini, sebab sebelum itu dosa orang Amori belum sepenuh."</p></div><p>Ketika Allah membuat Perjanjian Suluh bersama Abraham, Dia mengatakan bahwa bangsa Israel akan kembali ke Kanaan pada <em>keturunan yang keempat</em>.</p>'},
+{label:"Pertanyaan kunci",html:'<div class="highlight-box"><span class="label">Masalah yang harus dipecahkan</span><p>Siapakah <strong>keturunan yang keempat</strong> itu? Jika dihitung dari Abraham: Abraham → Ishak → Yakub → siapa? Yakub memiliki 12 anak. Secara biologis, <strong>Ruben</strong> adalah anak sulung. Tapi apakah "keturunan" berarti anak biologis pertama — atau pewaris <em>iman</em>?</p></div><p>Inilah pertanyaan yang dijawab Park langkah demi langkah di Bab 16.</p><span class="tag tag-key">Kunci: "keturunan" bukan generasi biologis, tapi pewaris iman</span>'}
+]},
+{num:"01",title:"Apa Artinya Menjadi Anak Sulung?",sub:"Definisi yang menentukan segalanya",sections:[
+{label:"Tiga hak kesulungan",html:'<div class="highlight-box"><span class="label">Tiga hak kesulungan</span><p>① Warisan ganda — 2× bagian dari saudara-saudaranya (Ul 21:15-17)<br>② Otoritas kepemimpinan atas saudara-saudara<br>③ Pewaris <em>iman perjanjian</em> — melanjutkan garis Abraham</p></div><p>Anak sulung bukan sekadar anak biologis pertama. Dia adalah pewaris fungsi dan tanggung jawab yang paling berat.</p>'},
+{label:"Implikasi kritis",html:'<p>Dosa bisa <strong>mencabut</strong> hak sulung. Ini terjadi konkret dalam sejarah Israel.</p><div class="scripture"><span class="ref">1 Tawarikh 5:1</span><p>"Dialah anak sulung, tetapi karena ia telah melanggar kesucian petiduran ayahnya, maka hak kesulungannya diberikan kepada keturunan dari Yusuf, anak Israel juga."</p></div><p>Pertanyaannya: mengapa <em>Yusuf</em> — bukan Simeon, Lewi, atau Yehuda?</p><span class="tag tag-key">→ Langkah berikutnya: eliminasi satu per satu</span>'}
+]},
+{num:"02",title:"Mengapa Ruben Gugur?",sub:"Eliminasi anak sulung biologis",sections:[
+{label:"Ruben: karakter yang kuat...",html:'<p>Ruben memiliki karakter anak sulung yang nyata. Dia memprotes saat saudara-saudaranya hendak membunuh Yusuf (Kej 37:22). Dia bersedia mengorbankan anaknya demi menjamin keselamatan Benyamin (Kej 42:37). Ada rasa tanggung jawab dan bakti kepada Yakub yang tulus.</p>'},
+{label:"...tapi satu dosa menggugurkan segalanya",html:'<div class="scripture"><span class="ref">Kejadian 49:4 — Nubuat Yakub atas Ruben</span><p>"...engkau bergolak seperti air, terutama sebab engkau telah menaiki tempat tidur ayahmu; waktu itu engkau melanggar kesucian."</p></div><p>Ruben menyetubuhi Bilha, gundik ayahnya (Kej 35:22). Kata Ibrani: <span class="hebrew-word">פָּחַז</span> (<em>pāhaz</em>) — "tidak dapat mengendalikan diri, bergolak".</p><div class="highlight-box"><span class="label">Akhir suku Ruben</span><p>Menurut Taurat, tindakan ini dihukum mati (Im 20:11). Musa pun hanya mendoakan agar suku Ruben jangan punah (Ul 33:6) — bukan berkat kemakmuran. Sensus kedua menunjukkan suku Ruben berkurang 2.770 orang dari sensus pertama.</p></div><span class="tag tag-warning">Ruben: gugur karena dosa perzinahan</span>'}
+]},
+{num:"03",title:"Mengapa Simeon & Lewi Gugur?",sub:"Eliminasi anak kedua dan ketiga",sections:[
+{label:"Peristiwa Sikhem yang fatal",html:'<p>Simeon dan Lewi adalah anak kedua dan ketiga Yakub dari Lea — kandidat berikutnya setelah Ruben.</p><div class="scripture"><span class="ref">Kejadian 34:25-26 — Pembantaian di Sikhem</span><p>"Simeon dan Lewi, dua saudara Dina, masing-masing mengambil pedangnya dan dengan tidak curiga menyerang kota itu, lalu membunuh semua laki-laki."</p></div><p>Setelah Dina diperkosa Sikhem bin Hamor, mereka membalas dengan membantai seluruh penduduk kota — tindakan yang melampaui batas bahkan menurut standar budaya saat itu.</p>'},
+{label:"Nubuat Yakub yang menentukan",html:'<div class="scripture"><span class="ref">Kejadian 49:5-7</span><p>"Simeon dan Lewi adalah bersaudara; senjata mereka adalah alat kekerasan... Terkutuklah kemarahan mereka yang keras dan amarah mereka yang bengis."</p></div><div class="highlight-box"><span class="label">Hukuman: dipencar di Israel</span><p>Yakub menghukum mereka dengan "dipencar dan dibedarkan di antara orang Israel" — tidak lagi hidup sebagai suku berdaulat dengan warisan tanah. Pencabutan efektif dari hak pewaris perjanjian.</p></div><span class="tag tag-warning">Simeon & Lewi: gugur karena kekerasan tanpa batas</span><br><br><p>Ruben, Simeon, Lewi sudah gugur. 1 Tawarikh 5:1-2 secara eksplisit menyatakan: hak sulung ada pada Yusuf, bukan Yehuda (meski dari Yehuda datang raja dan Mesias).</p><span class="tag tag-key">→ Argumen kini: mengapa Yusuf secara positif?</span>'}
+]},
+{num:"04",title:"5 Bukti: Yusuf adalah Keturunan Keempat",sub:"Argumen bertingkat Park Yoon-sik — inti Bab 16",sections:[
+{label:"Pilih bukti untuk ditelusuri",html:'<div class="evidence-grid"><div class="evidence-item" id="ev-0" onclick="showProof(0)"><span class="evidence-num">BUKTI ①</span><div class="evidence-title">Yusuf adalah orang abdi — pelayan sejati</div><div class="evidence-ref">Mat 20:26-28 · Kej 45:11 · 50:19-23</div></div><div class="evidence-item" id="ev-1" onclick="showProof(1)"><span class="evidence-num">BUKTI ②</span><div class="evidence-title">Tidak tercatat sebagai anak sulung dalam silsilah</div><div class="evidence-ref">1 Tawarikh 5:1-2</div></div><div class="evidence-item" id="ev-2" onclick="showProof(2)"><span class="evidence-num">BUKTI ③</span><div class="evidence-title">Satu-satunya anak Yakub di Ibrani 11</div><div class="evidence-ref">Ibrani 11:22</div></div><div class="evidence-item" id="ev-3" onclick="showProof(3)"><span class="evidence-num">BUKTI ④</span><div class="evidence-title">Berkat Yakub & Musa yang tertinggi</div><div class="evidence-ref">Kej 49:26 · Ul 33:16 · נָזִיר</div></div><div class="evidence-item" id="ev-4" onclick="showProof(4)"><span class="evidence-num">BUKTI ⑤</span><div class="evidence-title">Jubah, nama Mesir & berkat dua kali lipat</div><div class="evidence-ref">Kej 37:3 · 41:45 · 48:5-6</div></div></div>'},
+{label:"Detail bukti",html:'<div id="proofDetail" class="proof-detail"><p style="color:var(--stone);font-style:italic;font-family:Cormorant Garamond,serif;font-size:14px;">← Klik salah satu bukti di atas untuk melihat penjelasannya</p></div>'}
+]},
+{num:"05",title:"Penggenapan yang Konkret",sub:"Bagaimana nubuat Kej 15:16 benar-benar terjadi",sections:[
+{label:"Masalah: Yusuf mati di Mesir",html:'<p>Setelah membuktikan Yusuf sebagai keturunan keempat yang seharusnya <em>kembali ke Kanaan</em> — muncul masalah besar:</p><div class="highlight-box"><span class="label">Masalah</span><p>Yusuf mati di Mesir pada usia 110 tahun (Kej 50:26). Tidak pernah kembali ke Kanaan semasa hidupnya. Apakah nubuat itu gagal?</p></div>'},
+{label:"Dua jalur penggenapan",html:'<div class="scripture"><span class="ref">Jalur 1 — Pesan terakhir Yusuf (Kej 50:24-25 · Ibr 11:22)</span><p>"Apabila Allah mengindahkan kamu, maka kamu harus membawa tulang-tulangku dari sini."</p></div><p>Dari semua prestasi iman Yusuf, penulis Ibrani 11 memilih <em>hanya satu hal</em>: pesan tentang tulang-tulangnya. Sinyal kuat bahwa imannya berbicara melampaui kematian.</p><div class="scripture"><span class="ref">Jalur 2 — Tulang-tulang dikuburkan di Sikhem (Yos 24:32)</span><p>"Dan tulang-tulang Yusuf yang dibawa orang Israel dari Mesir dikuburkan di Sikhem."</p></div><div class="highlight-box"><span class="label">692 tahun penggenapan</span><p>Perjanjian Suluh dibuat 2082 SM. Tulang Yusuf dikuburkan di Sikhem 1390 SM. Rentang: <strong>692 tahun</strong>. Firman Allah bekerja dalam dimensi waktu yang jauh melampaui satu generasi manusia.</p></div><p>Tulang-tulang Yusuf menjadi <em>suluh yang tak terpadamkan</em> — harapan konkret bagi Israel yang menderita 400 tahun kerja paksa di Mesir.</p>'}
+]},
+{num:"✓",title:"Kesimpulan",sub:"",conclusion:true,sections:[]}
+];
+const proofDetails=[
+{title:"Bukti ① — Yusuf adalah Orang Abdi, Pelayan Sejati",html:'<p>Yesus mengajarkan: "Siapa yang ingin menjadi yang terbesar, hendaklah ia menjadi pelayan dari semuanya" (Mrk 9:35). Anak sulung sejati adalah <em>orang yang melayani</em>.</p><div class="scripture"><span class="ref">Kehidupan Yusuf sebagai bukti</span><p>Di usia remaja, rela menempuh 100 km dari Hebron ke Sikhem saat ayahnya mengutusnya (Kej 37:13). Ketika menjadi mangkubumi Mesir, memelihara Yakub (Kej 45:11), mengampuni saudara-saudaranya yang menjualnya, dan menyediakan harta bagi seluruh keluarga (Kej 50:19-23).</p></div><p>Dari 12 anak Yakub, hanya Yusuf yang menjalani pola hidup pelayanan ini secara konsisten dari muda hingga tua — pola yang sama dengan Yesus Kristus (Mat 20:28).</p>'},
+{title:"Bukti ② — Tidak Tercatat sebagai Anak Sulung, tapi Hak Sulung Ada Padanya",html:'<div class="scripture"><span class="ref">1 Tawarikh 5:1-2</span><p>"Hak kesulungannya diberikan kepada keturunan dari Yusuf... sekalipun <em>tidak tercatat dalam silsilah sebagai anak sulung</em>. Memang Yehudalah yang melebihi saudara-saudaranya... tetapi <em>hak sulung itu ada pada Yusuf</em>."</p></div><p>Pengakuan eksplisit: hak sulung = Yusuf, pencatatan silsilah menuju Yesus = Yehuda. Dua jalur berbeda untuk dua fungsi berbeda.</p><div class="highlight-box"><span class="label">Mengapa tidak tercatat?</span><p>Yakub mengangkat Efraim dan Manasye (anak Yusuf) sebagai anak-anaknya langsung (Kej 48:5-6). Yusuf "menghilang" dari silsilah sebagai satu suku, tapi hadir melalui <em>dua suku</em> — persis berkat ganda anak sulung (Ul 21:17).</p></div>'},
+{title:"Bukti ③ — Satu-satunya Anak Yakub di Ibrani 11",html:'<p>Ibrani 11 adalah "aula ketenaran iman" — daftar nenek moyang yang hidupnya menjadi teladan iman sepanjang sejarah penebusan.</p><div class="scripture"><span class="ref">Ibrani 11:22</span><p>"Karena iman maka Yusuf menjelang matinya memberitakan tentang keluarnya orang-orang Israel dan memberi pesan tentang tulang-tulangnya."</p></div><p>Urutan dalam Ibrani 11: Abraham (ay.8-19) → Ishak (ay.20) → Yakub (ay.21) → <strong>Yusuf (ay.22)</strong>.</p><div class="highlight-box"><span class="label">Signifikansi struktural ganda</span><p>Dari 12 anak Yakub, tidak ada satu pun selain Yusuf yang masuk daftar ini. Dan struktur kitab Kejadian juga mendukung: pasal 12-50 merekam tepat 4 bapa leluhur — Abraham, Ishak, Yakub, Yusuf. Bukan 15 orang, bukan 12. Tepat 4.</p></div>'},
+{title:"Bukti ④ — Berkat Tertinggi dari Yakub dan Musa",html:'<div class="scripture"><span class="ref">Kejadian 49:26 (berkat Yakub)</span><p>"Semuanya itu akan turun ke atas kepala Yusuf, ke atas batu kepala orang yang <em>teristimewa</em> di antara saudara-saudaranya."</p></div><div class="scripture"><span class="ref">Ulangan 33:16 (berkat Musa — identik)</span><p>"Ke atas batu kepala orang yang <em>teristimewa</em> di antara saudara-saudaranya."</p></div><div class="highlight-box"><span class="label">Kata kunci: <span class="hebrew-word">נָזִיר</span> (nāzir)</span><p>"Teristimewa" dalam bahasa Ibrani adalah nāzir — "yang dikhususkan/dikuduskan". Kata yang sama untuk "orang nazir" (Bil 6). Dalam LXX: ἡγούμενος (pemimpin). Musa memberikan berkat yang <em>paralel persis</em> dengan Yakub — tidak terjadi pada saudara lain.</p></div>'},
+{title:"Bukti ⑤ — Jubah, Nama Mesir & Berkat Dua Kali Lipat",html:'<p>Tiga tanda konkret pengakuan status anak sulung sejati:</p><div class="scripture"><span class="ref">Tanda 1: Jubah maha indah (Kej 37:3)</span><p>Menurut kebudayaan zaman itu, hanya ayah dan <em>anak sulungnya</em> yang memakai jubah maha indah sebagai simbol garis keturunan. Yakub membuat jubah ini untuk Yusuf.</p></div><div class="scripture"><span class="ref">Tanda 2: Nama Zafnat-Paaneah (Kej 41:45)</span><p>Nama Mesir dari Firaun berarti "ia berfirman dan seseorang yang memiliki nama ini akan memelihara kehidupan." Firaun melihat Yusuf sebagai tokoh yang dikirim Allah untuk menyelamatkan dunia.</p></div><div class="scripture"><span class="ref">Tanda 3: Berkat dua kali lipat lewat Efraim & Manasye (Kej 48:5-6)</span><p>Yakub mengangkat dua cucu dari Yusuf sebagai anaknya langsung → dua suku = dua bagian warisan. Persis berkat anak sulung menurut Ulangan 21:17.</p></div>'}
+];
+let currentStep=0;
+function updateChain(){
+  document.querySelectorAll('.chain-node').forEach((n,i)=>n.classList.toggle('active',i===currentStep));
+  for(let i=0;i<7;i++){const el=document.getElementById('pill-'+i);if(!el)return;el.className='arg-step-pill '+(i<currentStep?'state-done':i===currentStep?'state-active':'state-todo');}
+}
+function showProof(idx){
+  document.querySelectorAll('.evidence-item').forEach((el,i)=>el.classList.toggle('active-proof',i===idx));
+  const d=proofDetails[idx];const c=document.getElementById('proofDetail');
+  c.innerHTML='<div style="border-top:1px solid rgba(201,168,76,.14);padding-top:14px;margin-top:8px;"><div class="section-label">'+d.title+'</div>'+d.html+'</div>';
+  c.classList.add('visible');
+}
+function renderStep(n){
+  const s=steps[n];
+  if(s.conclusion){
+    document.getElementById('contentArea').innerHTML='<div class="conclusion-card"><h2>Rantai Iman yang Menggenapi Perjanjian</h2><p>Setelah mengeliminasi Ruben (dosa), Simeon &amp; Lewi (kekerasan), dan menunjukkan 5 bukti positif, satu kesimpulan tak terelakkan:</p><div class="chain-final"><div class="chain-final-node">Abraham</div><div class="chain-final-arrow">→</div><div class="chain-final-node">Ishak</div><div class="chain-final-arrow">→</div><div class="chain-final-node">Yakub</div><div class="chain-final-arrow">→</div><div class="chain-final-node" style="background:rgba(201,168,76,.22);box-shadow:0 0 14px rgba(201,168,76,.2);">Yusuf ✦</div></div><p>Yusuf adalah keturunan keempat bukan sekadar secara biologis, tetapi sebagai <em>pewaris iman perjanjian</em>. Nubuat Kejadian 15:16 digenapi — bukan melalui tubuhnya yang hidup, tapi melalui tulang-tulangnya yang dikuburkan di Sikhem, 692 tahun setelah Perjanjian Suluh dibuat.</p><p style="font-size:13px;color:var(--stone);">Firman Allah tidak gagal. Ia bekerja melalui dimensi waktu dan iman yang melampaui perhitungan manusia.</p><button class="reset-btn" onclick="goToStep(0)">↩ Mulai dari awal</button></div>';
+    return;
+  }
+  let body='';s.sections.forEach(sec=>{body+='<div class="card-section"><div class="section-label">'+sec.label+'</div>'+sec.html+'</div>';});
+  document.getElementById('contentArea').innerHTML='<div class="content-card"><div class="card-header"><div class="card-num">'+s.num+'</div><div class="card-header-text"><h2>'+s.title+'</h2><div class="card-sub">'+s.sub+'</div></div></div><div class="card-body">'+body+'</div><div class="nav-row"><button class="nav-btn" onclick="prevStep()" '+(n===0?'disabled':'')+'>← Kembali</button><div class="nav-progress">Langkah '+(n+1)+' dari '+steps.length+'</div><button class="nav-btn primary" onclick="nextStep()">'+(n===steps.length-2?'Lihat Kesimpulan →':'Lanjut →')+'</button></div></div>';
+}
+function goToStep(n){currentStep=n;updateChain();renderStep(n);window.scrollTo({top:0,behavior:'smooth'});}
+function nextStep(){if(currentStep<steps.length-1)goToStep(currentStep+1);}
+function prevStep(){if(currentStep>0)goToStep(currentStep-1);}
+renderStep(0);updateChain();
+</script>
+</body>
+</html>

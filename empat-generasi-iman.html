@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empat Generasi Iman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0c0e;--bg2:#111215;--surface:#161820;--surf2:#1c1f28;
+  --border:rgba(255,255,255,0.08);
+  --text:#e4e8f0;--text2:#8a90a8;--text3:#50566a;
+  --mono:'JetBrains Mono',monospace;--serif:'Crimson Pro',Georgia,serif;
+  --cinzel:'Cinzel',serif;--sans:'Nunito Sans',system-ui,sans-serif;
+  --g1:#c4622d;--g1b:rgba(196,98,45,.12);--g1t:rgba(196,98,45,.35);
+  --g2:#7a9e6a;--g2b:rgba(122,158,106,.12);--g2t:rgba(122,158,106,.35);
+  --g3:#5a7ea8;--g3b:rgba(90,126,168,.12);--g3t:rgba(90,126,168,.35);
+  --g4:#c9a84c;--g4b:rgba(201,168,76,.12);--g4t:rgba(201,168,76,.35);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;line-height:1.6;overflow-x:hidden;}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 24px 60px;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 50% 40% at 25% 50%,rgba(196,98,45,.06) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 75% 50%,rgba(201,168,76,.06) 0%,transparent 60%);}
+.hero-content{position:relative;z-index:1;max-width:680px;}
+.hero-eyebrow{font-family:var(--mono);font-size:.63rem;letter-spacing:.2em;text-transform:uppercase;color:var(--g4);margin-bottom:20px;}
+.hero-title{font-family:var(--cinzel);font-size:clamp(2rem,5vw,3.2rem);font-weight:400;line-height:1.15;margin-bottom:14px;letter-spacing:.02em;}
+.hero-verse{font-family:var(--serif);font-size:1.1rem;font-style:italic;color:var(--text2);margin-bottom:8px;}
+.hero-ref{font-family:var(--mono);font-size:.72rem;color:var(--g4);margin-bottom:32px;}
+.hero-desc{font-size:.9rem;color:var(--text2);line-height:1.8;max-width:540px;margin:0 auto 36px;}
+.gen-preview{display:flex;justify-content:center;gap:16px;}
+.gp-dot{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;cursor:pointer;transition:transform .2s;border:1.5px solid transparent;}
+.gp-dot:hover{transform:scale(1.12);}
+.gp-dot[data-g="1"]{background:var(--g1b);border-color:var(--g1t);}
+.gp-dot[data-g="2"]{background:var(--g2b);border-color:var(--g2t);}
+.gp-dot[data-g="3"]{background:var(--g3b);border-color:var(--g3t);}
+.gp-dot[data-g="4"]{background:var(--g4b);border-color:var(--g4t);}
+
+.tl-strip{max-width:900px;margin:0 auto;padding:0 24px 10px;}
+.tl-strip-inner{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 24px;overflow-x:auto;}
+.tl-ruler{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.68rem;color:var(--text3);margin-bottom:16px;}
+.tl-rows{display:flex;flex-direction:column;gap:10px;position:relative;min-width:480px;}
+.tl-row{display:flex;align-items:center;height:32px;cursor:pointer;}
+.tl-row-label{width:80px;flex-shrink:0;font-size:.78rem;font-weight:700;text-align:right;padding-right:12px;}
+.tl-bar-area{flex:1;position:relative;height:100%;}
+.tl-bar{position:absolute;top:50%;transform:translateY(-50%);height:22px;border-radius:11px;display:flex;align-items:center;padding:0 10px;font-family:var(--mono);font-size:.68rem;white-space:nowrap;transition:filter .2s;}
+.tl-row:hover .tl-bar{filter:brightness(1.18);}
+.tl-row.active .tl-bar{filter:brightness(1.3);}
+.cov-line{position:absolute;top:0;bottom:0;width:1.5px;background:linear-gradient(to bottom,rgba(201,168,76,.7),rgba(201,168,76,.1));left:21%;pointer-events:none;z-index:2;}
+.cov-label{position:absolute;top:-28px;left:21%;transform:translateX(-50%);font-family:var(--mono);font-size:.6rem;color:var(--g4);white-space:nowrap;background:var(--surface);padding:2px 6px;border:1px solid var(--g4t);border-radius:3px;}
+
+.tab-nav{max-width:900px;margin:32px auto 0;padding:0 24px;display:flex;gap:8px;flex-wrap:wrap;}
+.tab-btn{display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:10px 18px;color:var(--text3);font-size:.85rem;font-weight:700;cursor:pointer;transition:all .18s;font-family:var(--sans);}
+.tab-btn:hover{border-color:rgba(255,255,255,.18);color:var(--text2);}
+.tab-btn[data-g="1"].active{border-color:var(--g1);background:var(--g1b);color:#e8a060;}
+.tab-btn[data-g="2"].active{border-color:var(--g2);background:var(--g2b);color:#a0c890;}
+.tab-btn[data-g="3"].active{border-color:var(--g3);background:var(--g3b);color:#90b0d8;}
+.tab-btn[data-g="4"].active{border-color:var(--g4);background:var(--g4b);color:#e8c870;}
+.tab-badge{font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;opacity:.7;}
+
+.gen-panel{max-width:900px;margin:0 auto;padding:20px 24px 0;display:none;}
+.gen-panel.visible{display:block;}
+.gp-inner{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;overflow:hidden;animation:panel-in .3s ease;}
+@keyframes panel-in{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.gp-header{padding:26px 28px 18px;border-bottom:1px solid var(--border);display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;}
+.gp-roman{font-family:var(--cinzel);font-size:2.8rem;font-weight:600;line-height:1;opacity:.25;}
+.gp-badge{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px;}
+.gp-name{font-family:var(--cinzel);font-size:2rem;font-weight:600;line-height:1;margin-bottom:4px;}
+.gp-years{font-family:var(--mono);font-size:.75rem;color:var(--text2);margin-bottom:8px;}
+.gp-identity{font-family:var(--serif);font-size:1.05rem;font-style:italic;color:var(--text2);line-height:1.4;}
+.gp-body{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+@media(max-width:640px){.gp-body{grid-template-columns:1fr;}}
+.gp-col{padding:22px 26px;}
+.gp-col+.gp-col{border-left:1px solid var(--border);}
+@media(max-width:640px){.gp-col+.gp-col{border-left:none;border-top:1px solid var(--border);}}
+.gp-col-label{font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;}
+.gp-desc{font-size:.9rem;color:var(--text2);line-height:1.75;margin-bottom:16px;}
+.gp-cv-box{background:var(--bg2);border-radius:8px;padding:14px 16px;margin-bottom:4px;}
+.gp-cv-text{font-family:var(--serif);font-size:.98rem;font-style:italic;color:var(--text);line-height:1.65;margin-bottom:6px;}
+.gp-cv-ref{font-family:var(--mono);font-size:.7rem;color:var(--text3);}
+.moments-list{display:flex;flex-direction:column;gap:12px;}
+.moment-item{display:flex;gap:12px;align-items:flex-start;}
+.moment-icon{font-size:1.1rem;flex-shrink:0;width:28px;text-align:center;}
+.moment-title{font-size:.83rem;font-weight:700;color:var(--text);margin-bottom:3px;line-height:1.2;}
+.moment-desc{font-size:.82rem;color:var(--text2);line-height:1.6;}
+
+
+.compare-section{max-width:900px;margin:32px auto 0;padding:0 24px;}
+.compare-toggle-wrap{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;}
+.compare-toggle-label{font-family:var(--mono);font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);}
+.compare-toggle{display:flex;gap:6px;flex-wrap:wrap;}
+.cmp-btn{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:5px 12px;color:var(--text3);font-family:var(--mono);font-size:.68rem;cursor:pointer;transition:all .15s;}
+.cmp-btn:hover{color:var(--text2);}
+.cmp-btn[data-g="1"].active{border-color:var(--g1);color:#e8a060;background:var(--g1b);}
+.cmp-btn[data-g="2"].active{border-color:var(--g2);color:#a0c890;background:var(--g2b);}
+.cmp-btn[data-g="3"].active{border-color:var(--g3);color:#90b0d8;background:var(--g3b);}
+.cmp-btn[data-g="4"].active{border-color:var(--g4);color:#e8c870;background:var(--g4b);}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:580px){.compare-grid{grid-template-columns:1fr;}}
+.compare-col{background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:20px 22px;display:none;}
+.compare-col.visible{display:block;}
+.cc-name{font-family:var(--cinzel);font-size:1.3rem;font-weight:600;margin-bottom:4px;}
+.cc-identity{font-family:var(--serif);font-size:.95rem;font-style:italic;color:var(--text2);margin-bottom:14px;line-height:1.4;padding-bottom:12px;border-bottom:1px solid var(--border);}
+.cc-dim-label{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;}
+.dim-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.dim-name{font-size:.8rem;color:var(--text2);min-width:110px;flex-shrink:0;}
+.dim-bar-wrap{flex:1;height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;}
+.dim-bar{height:100%;border-radius:3px;}
+.compare-note{font-size:.78rem;color:var(--text3);font-style:italic;margin-top:14px;line-height:1.5;}
+
+.ruben-section{max-width:900px;margin:40px auto 0;padding:0 24px;}
+.ruben-box{background:var(--surface);border:1px solid rgba(180,60,60,.25);border-radius:12px;padding:22px 26px;}
+.ruben-header{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+.ruben-icon{font-size:1.5rem;}
+.ruben-eyebrow{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(200,80,80,.7);margin-bottom:2px;}
+.ruben-title{font-family:var(--serif);font-size:1.15rem;font-weight:600;color:var(--text);}
+.ruben-text{font-size:.88rem;color:var(--text2);line-height:1.75;margin-bottom:10px;}
+.ruben-text strong{color:var(--text);}
+.ruben-note{font-size:.8rem;color:var(--text3);font-style:italic;border-left:2px solid rgba(180,60,60,.25);padding-left:10px;line-height:1.5;}
+
+.disc-section{max-width:900px;margin:40px auto 0;padding:0 24px;}
+.disc-box{background:var(--surf2);border:1px solid rgba(201,168,76,.18);border-radius:8px;padding:14px 18px;font-size:.81rem;color:var(--text3);line-height:1.65;}
+.disc-box strong{color:rgba(201,168,76,.8);}
+
+.foot-nav{max-width:900px;margin:24px auto;padding:0 24px 70px;display:flex;gap:10px;flex-wrap:wrap;}
+.nav-btn{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 16px;color:var(--text2);font-size:.84rem;font-weight:600;text-decoration:none;transition:all .15s;}
+.nav-btn:hover{border-color:rgba(255,255,255,.2);color:var(--text);}
+.nav-btn.primary{border-color:var(--g4t);color:var(--g4);}
+.nav-btn.primary:hover{background:var(--g4b);}
+
+/* ── ECOSYSTEM FOOTER ── */
+.eco-footer {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px 24px 60px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+.eco-footer-text {
+  font-size: 0.8rem;
+  color: var(--text2);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+.eco-hub-link {
+  color: var(--g4);
+  text-decoration: none;
+  font-weight: 600;
+}
+.eco-hub-link:hover { text-decoration: underline; }
+.eco-footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.footer-tool-link {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.73rem;
+  color: var(--text2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.footer-tool-link:hover {
+  color: var(--g4);
+  border-color: var(--g4t);
+  background: var(--g4b);
+}
+
+/* ── FOCUS STATES ── */
+.nav-btn:focus-visible,
+.tab-btn:focus-visible,
+.gp-dot:focus-visible,
+.compare-toggle:focus-visible,
+.footer-tool-link:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--g4);
+  outline-offset: 2px;
+}
+
+/* ── PRINT ── */
+@media print {
+  .foot-nav, .eco-footer-grid, .compare-toggle-wrap { display: none !important; }
+  body { background: white; color: #1a1a1a; }
+  .hero { min-height: auto; padding: 40px 24px; }
+  .gen-panel { box-shadow: none; border: 1px solid #ddd; }
+  .tl-strip-inner { background: white; border: 1px solid #ddd; }
+}
+
+/* ── MOBILE FOOTER ── */
+@media (max-width: 640px) {
+  .eco-footer-grid { gap: 6px; }
+  .footer-tool-link { font-size: 0.68rem; padding: 4px 10px; }
+  .foot-nav { flex-direction: column; }
+  .nav-btn { width: 100%; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Ekosistem · Pertemuan yang Terlupakan</div>
+    <h1 class="hero-title">Empat Generasi<br>Satu Iman Perjanjian</h1>
+    <p class="hero-verse">"Keturunan yang keempat akan kembali ke sini"</p>
+    <div class="hero-ref">Kejadian 15:16 · Tafsiran Buku · Kategori B</div> <span style="font-family:monospace;font-size:0.62rem;padding:2px 8px;border:1px solid rgba(212,87,10,0.3);border-radius:4px;color:rgba(212,87,10,0.9);background:rgba(212,87,10,0.06);margin-left:8px;">📖 Buku hal. 93–246 · Bab 7–10 amp; Bab 16</span>
+    <p class="hero-desc">Buku ini berargumen bahwa Abraham, Ishak, Yakub, dan Yusuf bukan empat tokoh berbeda — melainkan empat dimensi dari satu iman perjanjian yang sama. Klik tokoh untuk membuka. Gunakan mode perbandingan untuk melihat perbedaan dimensinya.</p>
+    <div class="gen-preview">
+      <div class="gp-dot" data-g="1" onclick="openGen(1)">🔥</div>
+      <div class="gp-dot" data-g="2" onclick="openGen(2)">✦</div>
+      <div class="gp-dot" data-g="3" onclick="openGen(3)">⚡</div>
+      <div class="gp-dot" data-g="4" onclick="openGen(4)">🦴</div>
+    </div>
+  </div>
+</section>
+
+<div class="tl-strip">
+  <div class="tl-strip-inner">
+    <div class="tl-ruler"><span>2166 SM</span><span>2066 SM</span><span>1966 SM</span><span>1866 SM</span><span>1766 SM</span></div>
+    <div class="tl-rows" id="tl-rows">
+      <div class="cov-line"></div>
+      <div class="cov-label">🔥 Kej 15 · 2082 SM</div>
+      <div class="tl-row" data-g="1" onclick="openGen(1)">
+        <div class="tl-row-label" style="color:#e8a060;">Abraham</div>
+        <div class="tl-bar-area"><div class="tl-bar" style="left:0%;width:43.75%;background:rgba(196,98,45,.22);border:1px solid rgba(196,98,45,.4);color:#e8a060;">175 th</div></div>
+      </div>
+      <div class="tl-row" data-g="2" onclick="openGen(2)">
+        <div class="tl-row-label" style="color:#a0c890;">Ishak</div>
+        <div class="tl-bar-area"><div class="tl-bar" style="left:25%;width:45%;background:rgba(122,158,106,.18);border:1px solid rgba(122,158,106,.35);color:#a0c890;">180 th</div></div>
+      </div>
+      <div class="tl-row" data-g="3" onclick="openGen(3)">
+        <div class="tl-row-label" style="color:#90b0d8;">Yakub</div>
+        <div class="tl-bar-area"><div class="tl-bar" style="left:40%;width:36.75%;background:rgba(90,126,168,.18);border:1px solid rgba(90,126,168,.35);color:#90b0d8;">147 th</div></div>
+      </div>
+      <div class="tl-row" data-g="4" onclick="openGen(4)">
+        <div class="tl-row-label" style="color:#e8c870;">Yusuf</div>
+        <div class="tl-bar-area"><div class="tl-bar" style="left:62.5%;width:27.5%;background:rgba(201,168,76,.16);border:1px solid rgba(201,168,76,.35);color:#e8c870;">110 th</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="tab-nav">
+  <button class="tab-btn" data-g="1" onclick="openGen(1)"><span>🔥</span><span>Abraham</span><span class="tab-badge">Gen I</span></button>
+  <button class="tab-btn" data-g="2" onclick="openGen(2)"><span>✦</span><span>Ishak</span><span class="tab-badge">Gen II</span></button>
+  <button class="tab-btn" data-g="3" onclick="openGen(3)"><span>⚡</span><span>Yakub</span><span class="tab-badge">Gen III</span></button>
+  <button class="tab-btn" data-g="4" onclick="openGen(4)"><span>🦴</span><span>Yusuf</span><span class="tab-badge">Gen IV</span></button>
+</div>
+
+<!-- GEN 1 -->
+<div class="gen-panel" id="gen-panel-1">
+  <div class="gp-inner" style="border-color:rgba(196,98,45,.35);">
+    <div class="gp-header">
+      <div class="gp-roman" style="color:var(--g1);">I</div>
+      <div>
+        <div class="gp-badge" style="color:var(--g1);">Generasi Pertama</div>
+        <div class="gp-name" style="color:#e8a060;">Abraham</div>
+        <div class="gp-years">2166 SM – 1991 SM · 175 tahun · Kej 25:7</div>
+        <div class="gp-identity">"Bapak orang beriman" — dipanggil keluar tanpa tahu ke mana.</div>
+      </div>
+    </div>
+    <div class="gp-body">
+      <div class="gp-col">
+        <div class="gp-col-label">Narasi</div>
+        <p class="gp-desc">Perjanjian dimulai dari Abraham — bukan karena kebaikannya, tapi karena inisiatif sepihak Allah. Di Kejadian 15, Abraham tertidur. Allah yang melewati potongan korban sendirian. Artinya: jika perjanjian gagal, Allah sendiri yang menanggung akibatnya. Seluruh 692 tahun berikutnya berdiri di atas satu momen ini.</p>
+        <div class="gp-cv-box" style="border-left:3px solid var(--g1);">
+          <div class="gp-cv-text">"Aku akan memberikan negeri ini kepada keturunanmu, dari sungai Mesir sampai sungai yang besar, sungai Efrat."</div>
+          <div class="gp-cv-ref">Kejadian 15:18</div>
+        </div>
+      </div>
+      <div class="gp-col">
+        <div class="gp-col-label">Tiga Momen Kunci</div>
+        <div class="moments-list">
+          <div class="moment-item"><span class="moment-icon">🌟</span><div><div class="moment-title">Panggilan dari Haran (2091 SM)</div><div class="moment-desc">Keluar pada usia 75 tanpa tahu tujuan akhir. — Kej 12:1–4</div></div></div>
+          <div class="moment-item"><span class="moment-icon">🔥</span><div><div class="moment-title">Perjanjian Suluh (2082 SM)</div><div class="moment-desc">Suluh berapi melewati daging saat Abraham tertidur. Satu janji, 692 tahun untuk digenapi. — Kej 15</div></div></div>
+          <div class="moment-item"><span class="moment-icon">⛰</span><div><div class="moment-title">Gunung Moria</div><div class="moment-desc">"Allah yang akan menyediakan." Siap mengorbankan Ishak. Iman tertinggi PL. — Kej 22</div></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- GEN 2 -->
+<div class="gen-panel" id="gen-panel-2">
+  <div class="gp-inner" style="border-color:rgba(122,158,106,.35);">
+    <div class="gp-header">
+      <div class="gp-roman" style="color:var(--g2);">II</div>
+      <div>
+        <div class="gp-badge" style="color:var(--g2);">Generasi Kedua</div>
+        <div class="gp-name" style="color:#a0c890;">Ishak</div>
+        <div class="gp-years">2066 SM – 1886 SM · 180 tahun · Kej 35:28</div>
+        <div class="gp-identity">"Mata rantai paling tenang" — mewarisi perjanjian tanpa pertanyaan besar.</div>
+      </div>
+    </div>
+    <div class="gp-body">
+      <div class="gp-col">
+        <div class="gp-col-label">Narasi</div>
+        <p class="gp-desc">Ishak bukan pencari, bukan petarung. Ia anak yang hampir dikurbankan, lalu hidup tenang dalam bayang-bayang sang ayah. Perannya sering diremehkan — tapi tanpa Ishak, rantai perjanjian itu putus. Ketenangan dan ketaatannya adalah bentuk kesetiaan yang paling konsisten.</p>
+        <div class="gp-cv-box" style="border-left:3px solid var(--g2);">
+          <div class="gp-cv-text">"Tinggallah di negeri ini sebagai orang asing, maka Aku akan menyertai engkau dan memberkati engkau, sebab kepadamu dan kepada keturunanmu akan Kuberikan segenap negeri ini."</div>
+          <div class="gp-cv-ref">Kejadian 26:3</div>
+        </div>
+      </div>
+      <div class="gp-col">
+        <div class="gp-col-label">Tiga Momen Kunci</div>
+        <div class="moments-list">
+          <div class="moment-item"><span class="moment-icon">⛰</span><div><div class="moment-title">Di atas Moria</div><div class="moment-desc">Berbaring di mezbah dalam ketaatan penuh — bayangan Kristus. — Kej 22</div></div></div>
+          <div class="moment-item"><span class="moment-icon">🌊</span><div><div class="moment-title">Menggali kembali sumur</div><div class="moment-desc">Mewarisi warisan ayah tanpa malu saat orang Filistin menutupnya. — Kej 26:18</div></div></div>
+          <div class="moment-item"><span class="moment-icon">✦</span><div><div class="moment-title">Berkat untuk Yakub</div><div class="moment-desc">Berkat yang dimaksud untuk Esau jatuh ke Yakub. Allah mengizinkan ini untuk melanjutkan perjanjian-Nya. — Kej 27</div></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- GEN 3 -->
+<div class="gen-panel" id="gen-panel-3">
+  <div class="gp-inner" style="border-color:rgba(90,126,168,.35);">
+    <div class="gp-header">
+      <div class="gp-roman" style="color:var(--g3);">III</div>
+      <div>
+        <div class="gp-badge" style="color:var(--g3);">Generasi Ketiga</div>
+        <div class="gp-name" style="color:#90b0d8;">Yakub</div>
+        <div class="gp-years">2006 SM – 1859 SM · 147 tahun · Kej 47:28</div>
+        <div class="gp-identity">"Yang bergumul dengan Allah" — menipu, melarikan diri, dan tetap dipilih.</div>
+      </div>
+    </div>
+    <div class="gp-body">
+      <div class="gp-col">
+        <div class="gp-col-label">Narasi</div>
+        <p class="gp-desc">Yakub adalah bukti bahwa perjanjian Allah tidak bergantung pada karakter manusia. Ia menipu ayahnya, melarikan diri dari saudaranya, bekerja 20 tahun untuk Laban — dan Allah tetap setia. Ketidaksetiaan manusia tidak pernah membatalkan kesetiaan Allah.</p>
+        <div class="gp-cv-box" style="border-left:3px solid var(--g3);">
+          <div class="gp-cv-text">"Sesungguhnya Aku menyertai engkau dan Aku akan melindungi engkau ke manapun engkau pergi, dan Aku akan membawa engkau kembali ke negeri ini."</div>
+          <div class="gp-cv-ref">Kejadian 28:15</div>
+        </div>
+      </div>
+      <div class="gp-col">
+        <div class="gp-col-label">Tiga Momen Kunci</div>
+        <div class="moments-list">
+          <div class="moment-item"><span class="moment-icon">🌙</span><div><div class="moment-title">Tangga ke sorga di Betel (~1930 SM)</div><div class="moment-desc">Melarikan diri dari Esau. Allah datang mengkonfirmasi perjanjian. — Kej 28:10–22</div></div></div>
+          <div class="moment-item"><span class="moment-icon">⚡</span><div><div class="moment-title">Bergumul di Peniel (~1910 SM)</div><div class="moment-desc">Namanya diubah: Yakub ("penipu") → Israel ("yang bergumul dengan Allah"). — Kej 32:22–32</div></div></div>
+          <div class="moment-item"><span class="moment-icon">💔</span><div><div class="moment-title">Yusuf "mati" (1899 SM)</div><div class="moment-desc">Berkabung bertahun-tahun — tanpa tahu ini adalah langkah Allah. — Kej 37:33–35</div></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- GEN 4 -->
+<div class="gen-panel" id="gen-panel-4">
+  <div class="gp-inner" style="border-color:rgba(201,168,76,.4);">
+    <div class="gp-header">
+      <div class="gp-roman" style="color:var(--g4);">IV</div>
+      <div>
+        <div class="gp-badge" style="color:var(--g4);">Generasi Keempat — Ujung Janji</div>
+        <div class="gp-name" style="color:#e8c870;">Yusuf</div>
+        <div class="gp-years">1916 SM – 1806 SM · 110 tahun · Kej 50:26</div>
+        <div class="gp-identity">"Ujung dari empat generasi janji" — 13 tahun pencobaan, satu pesan iman yang menunggu 400 tahun.</div>
+      </div>
+    </div>
+    <div class="gp-body">
+      <div class="gp-col">
+        <div class="gp-col-label">Narasi</div>
+        <p class="gp-desc">Yusuf adalah generasi keempat — tepat seperti yang dinubuatkan di Kej 15:16 dalam tafsiran buku ini. 13 tahun dijual, difitnah, dipenjara. Lalu dalam satu hari menjadi perdana menteri Mesir. Setiap hari penderitaannya adalah bagian dari rencana Allah yang membawa Israel ke Mesir — supaya kelak mereka bisa "kembali" ke Kanaan.</p>
+        <div class="gp-cv-box" style="border-left:3px solid var(--g4);">
+          <div class="gp-cv-text">"Allah pasti akan memperhatikan kamu, dan kamu harus membawa tulang-tulangku dari sini."</div>
+          <div class="gp-cv-ref">Kejadian 50:25 — pesan terakhir Yusuf, 1806 SM</div>
+        </div>
+      </div>
+      <div class="gp-col">
+        <div class="gp-col-label">Tiga Momen Kunci</div>
+        <div class="moments-list">
+          <div class="moment-item"><span class="moment-icon">⛓</span><div><div class="moment-title">Dijual ke Mesir (1899 SM)</div><div class="moment-desc">Saudara-saudaranya menjualnya 20 keping perak. Pergi sebagai budak — tapi ini adalah jalan Allah. — Kej 37:28</div></div></div>
+          <div class="moment-item"><span class="moment-icon">👑</span><div><div class="moment-title">Perdana Menteri Mesir (1886 SM)</div><div class="moment-desc">Dari penjara ke istana dalam satu hari. Yusuf berusia 30 tahun. — Kej 41:40–41</div></div></div>
+          <div class="moment-item"><span class="moment-icon">🦴</span><div><div class="moment-title">Wasiat tulang (1806 SM)</div><div class="moment-desc">Iman yang konkret kepada janji yang belum digenapi. Ibrani 11:22 menyebut ini tindakan iman terbesarnya.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- COMPARE -->
+<section class="compare-section">
+  <div class="compare-toggle-wrap">
+    <span class="compare-toggle-label">Mode Perbandingan — pilih dua</span>
+    <div class="compare-toggle">
+      <button class="cmp-btn" data-g="1" onclick="toggleCmp(1)">Abraham</button>
+      <button class="cmp-btn" data-g="2" onclick="toggleCmp(2)">Ishak</button>
+      <button class="cmp-btn" data-g="3" onclick="toggleCmp(3)">Yakub</button>
+      <button class="cmp-btn" data-g="4" onclick="toggleCmp(4)">Yusuf</button>
+    </div>
+  </div>
+  <div class="compare-grid">
+    <div class="compare-col" id="cmp-col-1" style="border-color:rgba(196,98,45,.3);">
+      <div class="cc-name" style="color:#e8a060;">Abraham</div>
+      <div class="cc-identity">"Bapak orang beriman" — dipanggil keluar tanpa tahu ke mana.</div>
+      <div class="cc-dim-label">Dimensi Iman (tafsiran buku ini · B)</div>
+      <div class="dim-row"><span class="dim-name">Meninggalkan</span><div class="dim-bar-wrap"><div class="dim-bar" style="width:95%;background:rgba(196,98,45,.6);"></div></div></div>
+      <div class="dim-row"><span class="dim-name">Menunggu</span><div class="dim-bar-wrap"><div class="dim-bar" style="width:80%;background:rgba(196,98,45,.45);"></div></div></div>
+      <div class="dim-row"><span class="dim-name">Bergumul</span><div class="dim-bar-wrap"><div class="dim-bar" style="width:55%;background:rgba(196,98,45,.35);"></div></div></div>
+      <div class="dim-row"><span class="dim-name">Memikul melampaui hidup</span><div class="dim-bar-wrap"><div class="dim-bar" style="width:40%;background:rgba(196,98,45,.25);"></div></div></div>
+      <div class="compare-note">Dimensi utama Abraham: "berangkat" — meninggalkan yang dikenal demi yang tidak terlihat.</div>
+    </div>
+    <div class="compare-col" id="cmp-col-2" style="border-color:rgba(122,158,106,.3);">
+      <div class="cc-name" style="color:#a0c890;">Ishak</div>
+      <div class="cc-identity">"Mata rantai paling tenang" — mewarisi perjanjian tanpa pertanyaan besar.</div>
+      <div class="cc-dim-label">Dimensi Iman (tafsiran buku ini · B)</div>
+      <div class="dim-row"><span class="dim-name">Meninggalkan</span><div class="dim-bar-wrap"><div class="dim-bar" style="width:30%;background:rgba(122,158,106,.5);"></div></div></div>
+      <div class="dim-row"><span class="dim-name">Menunggu</span><div class="dim-bar-wrap"><div class="dim-bar" style="width:90%;background:rgba(122,158,106,.65);"></div></div></div>
+      <div class="dim-row"><span class="dim-name">Bergumul</span><div class="dim-bar-wrap"><div class="dim-bar" style="width:35%;background:rgba(122,158,106,.4);"></div></div></div>
+      <div class="dim-row"><span class="dim-name">Memikul melampaui hidup</span><div class="dim-bar-wrap"><div class="dim-bar" style="width:40%;background:rgba(122,158,106,.3);"></div></div></div>
+      <div class="compare-note">Dimensi utama Ishak: "diam dalam perjanjian" — kesetiaan yang tidak dramatis tapi tidak pernah putus.</div>
+    </div>
+    <div class="compare-col" id="cmp-col-3" style="border-color:rgba(90,126,168,.3);">
+      <div class="cc-name" style="color:#90b0d8;">Yakub</div>
+      <div class="cc-identity">"Yang bergumul dengan Allah" — menipu, melarikan diri, dan tetap dipilih.</div>
+      <div class="cc-dim-label">Dimensi Iman (tafsiran buku ini · B)</div>
+      <div class="dim-row"><span class="dim-name">Meninggalkan</span><div class="dim-bar-wrap"><div class="dim-bar" style="width:45%;background:rgba(90,126,168,.5);"></div></div></div>
+      <div class="dim-row"><span class="dim-name">Menunggu</span><div class="dim-bar-wrap"><div class="dim-bar" style="width:50%;background:rgba(90,126,168,.4);"></div></div></div>
+      <div class="dim-row"><span class="dim-name">Bergumul</span><div class="dim-bar-wrap"><div class="dim-bar" style="width:95%;background:rgba(90,126,168,.65);"></div></div></div>
+      <div class="dim-row"><span class="dim-name">Memikul melampaui hidup</span><div class="dim-bar-wrap"><div class="dim-bar" style="width:60%;background:rgba(90,126,168,.4);"></div></div></div>
+      <div class="compare-note">Dimensi utama Yakub: "bergumul dan tidak melepaskan" — bahkan saat tidak mengerti apa yang terjadi.</div>
+    </div>
+    <div class="compare-col" id="cmp-col-4" style="border-color:rgba(201,168,76,.35);">
+      <div class="cc-name" style="color:#e8c870;">Yusuf</div>
+      <div class="cc-identity">"Ujung dari empat generasi janji" — beriman melampaui kematiannya sendiri.</div>
+      <div class="cc-dim-label">Dimensi Iman (tafsiran buku ini · B)</div>
+      <div class="dim-row"><span class="dim-name">Meninggalkan</span><div class="dim-bar-wrap"><div class="dim-bar" style="width:50%;background:rgba(201,168,76,.5);"></div></div></div>
+      <div class="dim-row"><span class="dim-name">Menunggu</span><div class="dim-bar-wrap"><div class="dim-bar" style="width:75%;background:rgba(201,168,76,.5);"></div></div></div>
+      <div class="dim-row"><span class="dim-name">Bergumul</span><div class="dim-bar-wrap"><div class="dim-bar" style="width:60%;background:rgba(201,168,76,.4);"></div></div></div>
+      <div class="dim-row"><span class="dim-name">Memikul melampaui hidup</span><div class="dim-bar-wrap"><div class="dim-bar" style="width:98%;background:rgba(201,168,76,.65);"></div></div></div>
+      <div class="compare-note">Dimensi utama Yusuf: "memikul melampaui kematian" — wasiat tulangnya adalah iman yang melewati batas hidupnya sendiri.</div>
+    </div>
+  </div>
+</section>
+
+<!-- RUBEN -->
+<section class="ruben-section">
+  <div class="ruben-box">
+    <div class="ruben-header">
+      <span class="ruben-icon">⚖</span>
+      <div>
+        <div class="ruben-eyebrow">Kontras · Kategori B · Bab 16 Reading Companion</div>
+        <div class="ruben-title">Ruben — Sulung yang Kehilangan Hak</div>
+      </div>
+    </div>
+    <p class="ruben-text">Buku ini menggunakan Ruben sebagai kontras langsung. Ruben adalah sulung Yakub — secara biologis ia harusnya menjadi penerus. Tapi Kejadian 35:22 mencatat bahwa ia menajiskan ranjang ayahnya. Berkat Yakub (Kej 49:3–4): <strong>"Engkau mendidih seperti air — tidak akan yang utama, karena engkau telah naik ke ranjang ayahmu."</strong></p>
+    <p class="ruben-text">Berkat anak sulung dipecah: kepemimpinan ke Yehuda (Kej 49:8–12), hak ganda ke Yusuf melalui Efraim dan Manasye (Kej 48). <strong>Pola ini konsisten:</strong> garis perjanjian bergerak bukan melalui hak biologis, melainkan melalui pilihan rohani Allah.</p>
+    <div class="ruben-note">Kategori B: bahwa berkat sulung "dipindahkan" dan "bersifat final" adalah tafsiran khas buku ini. Teks-teksnya bisa diverifikasi — tafsiran tentang "pemindahan permanen" memerlukan keputusan hermeneutis tambahan. Lihat Referensi 2 di Reading Companion.</div>
+  </div>
+</section>
+
+<section class="disc-section">
+  <div class="disc-box"><strong>Kategori B — "empat dimensi satu iman" adalah tafsiran buku ini.</strong> Pembacaan bahwa keempat patriark mewakili empat dimensi iman yang berbeda adalah kerangka teologis khas buku ini — bukan konsensus eksegetis. Bar "dimensi iman" di atas adalah visualisasi dari kerangka itu, bukan data objektif. Usia dan tahun hidup bisa diverifikasi dari teks; interpretasi tentang makna setiap kehidupan adalah bagian yang perlu dinilai sendiri.</div>
+</section>
+
+<nav class="foot-nav">
+  <a href="reading-companion.html#c7" class="nav-btn">← RC Bab 7 · Abraham</a>
+  <a href="reading-companion.html#c10" class="nav-btn">← RC Bab 10 · Yusuf</a>
+  <a href="kalkulator-692-tahun.html" class="nav-btn primary">Kalkulator 692 →</a>
+  <a href="perjanjian-suluh-genesis15.html" class="nav-btn">Perjanjian Suluh →</a>
+  <a href="timeline-suluh-kanaan.html" class="nav-btn">Timeline →</a>
+  <a href="index.html" class="nav-btn">Hub</a>
+</nav>
+
+<footer class="eco-footer">
+  <div class="eco-footer-text">
+    <em>Pertemuan yang Terlupakan</em> · Ekosistem Digital Buku 2<br>
+    <a href="index.html" class="eco-hub-link">← Hub Utama</a>
+  </div>
+  <div class="eco-footer-grid">
+    <a class="footer-tool-link" href="reading-companion.html">📖 Reading Companion</a>
+    <a class="footer-tool-link" href="perjanjian-suluh-genesis15.html">🔥 Perjanjian Suluh</a>
+    <a class="footer-tool-link" href="kalkulator-692-tahun.html">🔢 Kalkulator 692</a>
+    <a class="footer-tool-link" href="timeline-suluh-kanaan.html">📜 Timeline</a>
+    <a class="footer-tool-link" href="42-camps.html">⛺ 42 Perkemahan</a>
+    <a class="footer-tool-link" href="cermin-setelah-buku.html">🪞 Cermin</a>
+  </div>
+</footer>
+<script>
+let currentGen=null;
+function openGen(g){
+  if(currentGen){
+    document.getElementById('gen-panel-'+currentGen).classList.remove('visible');
+    document.querySelector('.tab-btn[data-g="'+currentGen+'"]').classList.remove('active');
+    document.querySelector('.tl-row[data-g="'+currentGen+'"]').classList.remove('active');
+  }
+  if(currentGen===g){currentGen=null;return;}
+  currentGen=g;
+  const panel=document.getElementById('gen-panel-'+g);
+  panel.classList.add('visible');
+  document.querySelector('.tab-btn[data-g="'+g+'"]').classList.add('active');
+  document.querySelector('.tl-row[data-g="'+g+'"]').classList.add('active');
+  panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+let cmpActive=[];
+function toggleCmp(g){
+  const btn=document.querySelector('.cmp-btn[data-g="'+g+'"]');
+  const col=document.getElementById('cmp-col-'+g);
+  const idx=cmpActive.indexOf(g);
+  if(idx>-1){cmpActive.splice(idx,1);btn.classList.remove('active');col.classList.remove('visible');}
+  else{
+    if(cmpActive.length>=2){const old=cmpActive.shift();document.querySelector('.cmp-btn[data-g="'+old+'"]').classList.remove('active');document.getElementById('cmp-col-'+old).classList.remove('visible');}
+    cmpActive.push(g);btn.classList.add('active');col.classList.add('visible');
+  }
+}
+window.addEventListener('DOMContentLoaded',function(){openGen(1);});
+</script>
+</body>
+</html>

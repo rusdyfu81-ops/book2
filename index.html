@@ -2,857 +2,944 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>The Covenant of the Torch — Abraham Park</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pertemuan yang Terlupakan — Hub Ekosistem</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=JetBrains+Mono:wght@400;500;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 
+/* ── TOKENS (sesuai design system Buku 2) ── */
 :root {
-  --black:   #0c0a10;
-  --deep:    #110e18;
-  --surface: #1a1624;
-  --edge:    rgba(255,255,255,.07);
-  --edge2:   rgba(255,255,255,.04);
-  --parch:   #e8e0d0;
-  --parch2:  #b8a898;
-  --fog:     #3a3448;
-  --gold:    #c9a84c;
-  --gold-dim:rgba(201,168,76,.12);
-  --gold-b:  rgba(201,168,76,.30);
-  --ember:   #c4622d;
-  --ember-dim:rgba(196,98,45,.10);
-  --ember-b: rgba(196,98,45,.30);
-  --teal:    #3a9a8c;
-  --teal-dim:rgba(58,154,140,.10);
+  --bg:      #0a0907;
+  --bg2:     #0e0c09;
+  --bg3:     #131109;
+  --surface: #1a1710;
+  --sur2:    #1e1b13;
+  --sur3:    #252016;
+  --border:  rgba(212,87,10,0.18);
+  --border2: rgba(212,87,10,0.10);
+  --accent:  #D4570A;
+  --accent2: #f07030;
+  --amber:   #C9A84C;
+  --amber2:  rgba(201,168,76,0.14);
+  --text:    #e8e0cc;
+  --text2:   #b8a888;
+  --text3:   #7a6a50;
+  --text4:   #3d3020;
+  --success: #4caf82;
+  --wip:     #C9A84C;
+  --mono:    'JetBrains Mono', monospace;
+  --serif:   'Crimson Pro', Georgia, serif;
+  --sans:    'Nunito Sans', system-ui, sans-serif;
 }
 
-* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
 html { scroll-behavior:smooth; }
-
 body {
-  font-family: 'Inter', sans-serif;
-  background: var(--black);
-  color: var(--parch);
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  min-height:100vh;
+  line-height:1.6;
+  overflow-x:hidden;
 }
 
-/* ── AMBIENT BACKGROUND ── */
-body::before {
-  content:'';
-  position:fixed;
-  inset:0;
+/* ── COVER — full viewport, gelap, suluh berapi ── */
+.cover {
+  min-height:100vh;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  text-align:center;
+  padding:80px 28px 60px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* radial glow dari bawah, seperti api yang memancar ke atas */
+.cover-bg {
+  position:absolute; inset:0; z-index:0;
   background:
-    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(196,98,45,.08) 0%, transparent 60%),
-    radial-gradient(ellipse 40% 30% at 80% 80%, rgba(201,168,76,.04) 0%, transparent 50%);
-  pointer-events:none;
-  z-index:0;
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(212,87,10,0.10) 0%, transparent 65%),
+    radial-gradient(ellipse 30% 20% at 50% 100%, rgba(212,87,10,0.07) 0%, transparent 50%),
+    radial-gradient(ellipse 100% 60% at 50% 120%, rgba(201,168,76,0.03) 0%, transparent 60%);
 }
 
-/* ── NAV ── */
-.nav {
-  position:fixed;
-  top:0; left:0; right:0;
-  z-index:100;
-  height:52px;
-  background:rgba(12,10,16,.92);
-  border-bottom:1px solid var(--edge);
-  backdrop-filter:blur(12px);
-  display:flex;
-  align-items:center;
-  padding:0 24px;
+/* Flame particles — naik dari bawah halaman */
+.flame-wrap {
+  position:absolute; inset:0; z-index:0; pointer-events:none;
 }
-.nav-brand {
-  font-family:'Cinzel', serif;
-  font-size:12px;
-  font-weight:400;
-  letter-spacing:2px;
-  color:var(--gold);
+.fp {
+  position:absolute; bottom:-10px;
+  width:2px; height:2px;
+  border-radius:50%;
+  background:var(--accent);
+  animation:float-up linear infinite;
+  opacity:0;
 }
-.nav-sub {
-  font-size:12px;
-  color:var(--fog);
-  margin-left:8px;
-}
-
-/* ── HERO ── */
-.hero {
-  position:relative;
-  z-index:1;
-  padding:120px 24px 80px;
-  text-align:center;
-  max-width:600px;
-  margin:0 auto;
+.fp:nth-child(1)  { left:20%;  width:2px; height:30px; animation-delay:0s;    animation-duration:6s;   }
+.fp:nth-child(2)  { left:35%;  width:1px; height:20px; animation-delay:1.4s;  animation-duration:8s;   background:var(--amber); }
+.fp:nth-child(3)  { left:48%;  width:3px; height:40px; animation-delay:0.6s;  animation-duration:5.5s; background:var(--accent2); }
+.fp:nth-child(4)  { left:50%;  width:2px; height:28px; animation-delay:2.2s;  animation-duration:7s;   }
+.fp:nth-child(5)  { left:52%;  width:1px; height:18px; animation-delay:3.5s;  animation-duration:6.5s; background:var(--amber); }
+.fp:nth-child(6)  { left:65%;  width:2px; height:35px; animation-delay:0.9s;  animation-duration:5.8s; background:var(--accent2); }
+.fp:nth-child(7)  { left:78%;  width:1px; height:22px; animation-delay:1.8s;  animation-duration:7.2s; }
+.fp:nth-child(8)  { left:12%;  width:2px; height:26px; animation-delay:4.0s;  animation-duration:6.2s; background:var(--amber); }
+.fp:nth-child(odd)  { --drift:  10px; }
+.fp:nth-child(even) { --drift: -10px; }
+@keyframes float-up {
+  0%   { transform:translateY(0)   translateX(0); opacity:0; }
+  10%  { opacity:0.7; }
+  85%  { opacity:0.25; }
+  100% { transform:translateY(-200px) translateX(var(--drift)); opacity:0; }
 }
 
-.hero-pre {
-  font-family:'Cinzel', serif;
-  font-size:10px;
-  font-weight:400;
-  letter-spacing:4px;
-  text-transform:uppercase;
-  color:var(--ember);
-  margin-bottom:28px;
-  opacity:.8;
-}
-
-.hero-title {
-  font-family:'Cormorant Garamond', serif;
-  font-size:clamp(40px, 9vw, 80px);
-  font-weight:300;
-  line-height:1.05;
-  color:var(--parch);
-  margin-bottom:10px;
-  letter-spacing:-1px;
-}
-.hero-title em {
-  font-style:italic;
-  color:var(--gold);
-}
-
-.hero-author {
-  font-size:13px;
-  color:var(--fog);
-  letter-spacing:1px;
-  margin-bottom:32px;
-}
-
-.hero-verse {
-  font-family:'Cormorant Garamond', serif;
-  font-size:17px;
-  font-style:italic;
-  font-weight:300;
-  color:var(--parch2);
-  line-height:1.75;
-  max-width:440px;
-  margin:0 auto 56px;
-}
-.hero-verse-ref {
-  font-family:'Cinzel', serif;
-  font-size:10px;
-  letter-spacing:2px;
-  color:var(--gold);
-  opacity:.6;
-  margin-top:10px;
-}
-
-/* ── QUESTION ── */
-.question-section {
-  max-width:520px;
-  margin:0 auto;
-  position:relative;
-  z-index:1;
-  padding:0 16px;
-}
-
-.question-label {
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:3px;
-  text-transform:uppercase;
-  color:var(--fog);
-  margin-bottom:20px;
-  text-align:center;
-}
-
-/* ── PERSONA CARDS ── */
-.persona-cards {
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-}
-
-.persona-card {
-  background:var(--surface);
-  border:1px solid var(--edge);
-  border-radius:14px;
-  padding:20px 22px;
-  cursor:pointer;
-  transition:all .25s;
-  text-align:left;
-  display:flex;
-  align-items:center;
-  gap:18px;
-  position:relative;
-  overflow:hidden;
-}
-.persona-card::before {
-  content:'';
-  position:absolute;
-  left:0; top:0; bottom:0;
-  width:3px;
-  background:var(--edge);
-  transition:background .25s;
-}
-.persona-card:hover {
-  border-color:var(--gold-b);
-  background:rgba(201,168,76,.05);
-  transform:translateY(-1px);
-}
-.persona-card:hover::before { background:var(--gold); }
-.persona-card.active {
-  border-color:var(--gold-b);
-  background:rgba(201,168,76,.06);
-  box-shadow:0 4px 32px rgba(201,168,76,.08);
-}
-.persona-card.active::before { background:var(--gold); }
-
-.persona-icon {
-  font-size:24px;
-  flex-shrink:0;
-  width:40px;
-  text-align:center;
-  opacity:.85;
-}
-.persona-text { flex:1; }
-.persona-title {
-  font-size:15px;
-  font-weight:600;
-  color:var(--parch);
-  margin-bottom:3px;
-  letter-spacing:-.1px;
-}
-.persona-sub {
-  font-size:12px;
-  color:var(--parch2);
-  line-height:1.5;
-}
-.persona-arrow {
-  font-size:18px;
-  color:var(--fog);
-  transition:all .25s;
-  flex-shrink:0;
-}
-.persona-card:hover .persona-arrow,
-.persona-card.active .persona-arrow {
-  color:var(--gold);
-  transform:translateX(3px);
-}
-
-/* ── PANELS ── */
-.panels-wrap {
-  max-width:520px;
-  margin:0 auto;
-  padding:0 16px;
-  position:relative;
+/* Scan line — efek seperti bintang jatuh diagonal */
+.scan-line {
+  position:absolute; top:0; left:-100%;
+  width:100%; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(212,87,10,0.25), transparent);
+  animation:scan 10s linear infinite;
   z-index:1;
 }
-
-.tool-panel { display:none; padding-top:32px; }
-.tool-panel.on { display:block; }
-
-.panel-head {
-  padding-bottom:24px;
-  margin-bottom:20px;
-  border-bottom:1px solid var(--edge);
-}
-.panel-head-label {
-  font-family:'Cinzel', serif;
-  font-size:9px;
-  letter-spacing:3px;
-  text-transform:uppercase;
-  color:var(--ember);
-  margin-bottom:8px;
-}
-.panel-head-title {
-  font-family:'Cormorant Garamond', serif;
-  font-size:26px;
-  font-weight:400;
-  color:var(--parch);
-  margin-bottom:8px;
-  line-height:1.2;
-}
-.panel-head-desc {
-  font-size:13px;
-  color:var(--parch2);
-  line-height:1.65;
+@keyframes scan {
+  0%   { top:10%;  left:-100%; }
+  100% { top:90%;  left:200%; }
 }
 
-/* ── TOOL CARDS ── */
-.tool-grid {
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  margin-bottom:24px;
+.cover-content { position:relative; z-index:2; max-width:620px; }
+
+.cover-eyebrow {
+  font-family:var(--mono);
+  font-size:0.65rem; letter-spacing:0.22em; text-transform:uppercase;
+  color:var(--accent); margin-bottom:30px;
+  opacity:0; animation:fade-up 0.6s ease 0.2s forwards;
 }
 
-.tool-card {
-  background:var(--surface);
-  border:1px solid var(--edge);
-  border-radius:12px;
-  padding:18px 20px;
-  display:flex;
-  align-items:flex-start;
-  gap:14px;
-  text-decoration:none;
-  color:inherit;
-  transition:all .2s;
-  cursor:pointer;
-  position:relative;
-  overflow:hidden;
+.cover-title {
+  font-family:var(--serif);
+  font-size:clamp(2.2rem, 6vw, 4rem);
+  font-weight:300; line-height:1.1; color:var(--text);
+  margin-bottom:14px;
+  opacity:0; animation:fade-up 0.7s ease 0.45s forwards;
 }
-.tool-card::after {
-  content:'→';
-  position:absolute;
-  right:18px; top:50%;
-  transform:translateY(-50%);
-  font-size:14px;
-  color:var(--fog);
-  transition:all .2s;
-}
-.tool-card:hover {
-  border-color:var(--gold-b);
-  background:rgba(201,168,76,.04);
-  transform:translateY(-1px);
-}
-.tool-card:hover::after { color:var(--gold); transform:translateY(-50%) translateX(3px); }
+.cover-title em { font-style:italic; color:var(--accent2); }
 
-.tool-card.primary {
-  border-color:var(--ember-b);
-  background:var(--ember-dim);
-}
-.tool-card.primary::before {
-  content:'MULAI DI SINI';
-  position:absolute;
-  top:10px; right:38px;
-  font-size:8px;
-  font-weight:700;
-  letter-spacing:1.5px;
-  color:var(--ember);
-  background:rgba(196,98,45,.12);
-  padding:2px 7px;
-  border-radius:8px;
-}
-.tool-card.primary:hover { border-color:var(--ember); }
-.tool-card.primary:hover::after { color:var(--ember); }
-
-.tool-num {
-  width:34px; height:34px;
-  border-radius:8px;
-  background:rgba(255,255,255,.04);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:15px;
-  flex-shrink:0;
-  margin-top:2px;
-}
-.tool-card.primary .tool-num { background:rgba(196,98,45,.12); }
-
-.tool-info { flex:1; padding-right:28px; }
-.tool-name {
-  font-size:14px;
-  font-weight:600;
-  color:var(--parch);
-  margin-bottom:3px;
-}
-.tool-desc {
-  font-size:12px;
-  color:var(--parch2);
-  line-height:1.55;
-}
-.tool-tag {
-  display:inline-block;
-  font-size:9px;
-  font-weight:700;
-  letter-spacing:1px;
-  text-transform:uppercase;
-  padding:2px 7px;
-  border-radius:4px;
-  margin-top:6px;
-}
-.tool-tag.gold  { background:var(--gold-dim);  color:var(--gold); }
-.tool-tag.ember { background:var(--ember-dim); color:var(--ember); }
-.tool-tag.teal  { background:var(--teal-dim);  color:var(--teal); }
-.tool-tag.grey  { background:rgba(255,255,255,.05); color:var(--fog); }
-
-/* ── PANEL NOTE ── */
-.panel-note {
-  background:rgba(201,168,76,.04);
-  border-left:2px solid var(--gold-b);
-  border-radius:0 8px 8px 0;
-  padding:14px 16px;
-  margin-bottom:24px;
-}
-.panel-note p {
-  font-size:13px;
-  color:var(--parch2);
-  line-height:1.65;
-}
-.panel-note strong { font-weight:600; color:var(--parch); }
-
-/* ── DIVIDER ── */
-.panel-divider {
-  height:1px;
-  background:var(--edge);
-  margin:28px 0;
+.cover-subtitle {
+  font-family:var(--serif);
+  font-size:clamp(0.9rem, 2.5vw, 1.1rem);
+  color:var(--text2); font-style:italic; margin-bottom:12px;
+  opacity:0; animation:fade-up 0.7s ease 0.65s forwards;
 }
 
-/* ── VIDEO SECTION ── */
-.video-section { margin-bottom:8px; }
-
-.video-list {
-  display:flex;
-  flex-direction:column;
-  gap:8px;
+/* angka 692 sebagai motif visual besar — samar di belakang judul */
+.cover-number {
+  font-family:var(--mono);
+  font-size:clamp(5rem, 18vw, 12rem);
+  font-weight:700; letter-spacing:-0.04em;
+  color:var(--accent); opacity:0.055;
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%, -50%);
+  pointer-events:none; user-select:none;
+  z-index:1; line-height:1;
 }
 
-.video-card {
-  display:flex;
-  align-items:center;
-  gap:14px;
-  background:var(--surface);
-  border:1px solid var(--edge);
-  border-radius:10px;
-  padding:14px 16px;
-  text-decoration:none;
-  color:inherit;
-  transition:all .2s;
-  position:relative;
-  overflow:hidden;
-  opacity:.5;
-  cursor:default;
-  pointer-events:none;
-}
-.video-card.ready {
-  opacity:1;
-  cursor:pointer;
-  pointer-events:auto;
-}
-.video-card.ready:hover {
-  border-color:var(--gold-b);
-  background:rgba(201,168,76,.04);
-  transform:translateY(-1px);
+/* teks provocatif pembuka */
+.cover-provoke {
+  font-family:var(--serif);
+  font-size:clamp(0.85rem, 2vw, 0.95rem);
+  color:var(--text3); line-height:1.9;
+  max-width:460px; margin:0 auto 40px;
+  opacity:0; animation:fade-up 0.7s ease 0.85s forwards;
 }
 
-.video-thumb {
-  width:46px; height:32px;
-  background:rgba(255,255,255,.04);
-  border-radius:6px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-shrink:0;
-  font-size:12px;
-  color:var(--fog);
+.cover-scroll-btn {
+  display:inline-flex; align-items:center; gap:10px;
+  border:1px solid var(--border); border-radius:8px;
+  padding:12px 28px; color:var(--text2);
+  font-size:0.85rem; font-weight:600;
+  background:none; cursor:pointer; font-family:var(--sans);
+  transition:all 0.2s;
+  opacity:0; animation:fade-up 0.6s ease 1.05s forwards;
 }
-.video-card.ready .video-thumb {
-  background:var(--ember-dim);
-  color:var(--ember);
-}
+.cover-scroll-btn:hover { border-color:var(--accent); color:var(--accent); }
+.cover-scroll-btn svg { transition:transform 0.3s; }
+.cover-scroll-btn:hover svg { transform:translateY(3px); }
 
-.video-info { flex:1; }
-
-.video-part {
-  font-size:9px;
-  font-weight:700;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  color:var(--fog);
-  margin-bottom:3px;
-}
-.video-card.ready .video-part { color:var(--gold); }
-
-.video-title {
-  font-family:'Cormorant Garamond', serif;
-  font-size:14px;
-  font-weight:400;
-  color:var(--parch);
-  line-height:1.35;
-}
-
-.video-badge {
-  font-size:8px;
-  font-weight:700;
-  letter-spacing:1px;
-  text-transform:uppercase;
-  padding:3px 8px;
-  border-radius:8px;
-  flex-shrink:0;
-  background:rgba(255,255,255,.04);
-  color:var(--fog);
-  white-space:nowrap;
-}
-.video-card.ready .video-badge {
-  background:var(--ember-dim);
-  color:var(--ember);
-}
-
-/* ── ALL TOOLS ── */
-.all-tools {
-  padding:60px 24px 100px;
-  position:relative;
-  z-index:1;
-  border-top:1px solid var(--edge);
-  margin-top:60px;
-}
-.all-tools-inner {
-  max-width:520px;
-  margin:0 auto;
-}
-.section-title {
-  font-size:9px;
-  font-weight:700;
-  letter-spacing:3px;
-  text-transform:uppercase;
-  color:var(--fog);
-  margin-bottom:20px;
-  padding-bottom:12px;
-  border-bottom:1px solid var(--edge);
-}
-.all-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:8px;
-  margin-bottom:48px;
-}
-.mini-card {
-  background:var(--surface);
-  border:1px solid var(--edge);
-  border-radius:10px;
-  padding:14px 16px;
-  cursor:pointer;
-  transition:all .2s;
-  text-decoration:none;
-  color:inherit;
-  display:block;
-}
-.mini-card:hover {
-  border-color:var(--gold-b);
-  transform:translateY(-1px);
-}
-.mini-icon { font-size:18px; margin-bottom:8px; }
-.mini-name {
-  font-size:12px;
-  font-weight:600;
-  color:var(--parch);
-  margin-bottom:3px;
-  line-height:1.3;
-}
-.mini-desc {
-  font-size:11px;
-  color:var(--parch2);
-  line-height:1.5;
-}
-
-/* ── VERSE FOOTER ── */
-.verse-footer {
-  text-align:center;
-  padding:40px 0 0;
-  border-top:1px solid var(--edge);
-}
-.verse-text {
-  font-family:'Cormorant Garamond', serif;
-  font-size:16px;
-  font-style:italic;
-  font-weight:300;
-  color:var(--parch2);
-  line-height:1.8;
-  margin-bottom:12px;
-}
-.verse-ref {
-  font-family:'Cinzel', serif;
-  font-size:9px;
-  letter-spacing:2.5px;
-  color:var(--gold);
-  opacity:.6;
-}
-
-/* ── MOBILE ── */
-@media(max-width:560px) {
-  .hero { padding:96px 20px 64px; }
-  .all-grid { grid-template-columns:1fr; }
-  .persona-card { gap:12px; }
-  .persona-icon { width:32px; font-size:20px; }
-}
-
-/* ── FADE IN ── */
-@keyframes fadeUp {
-  from { opacity:0; transform:translateY(12px); }
+@keyframes fade-up {
+  from { opacity:0; transform:translateY(10px); }
   to   { opacity:1; transform:translateY(0); }
 }
-.hero-pre    { animation:fadeUp .6s ease both; }
-.hero-title  { animation:fadeUp .6s .1s ease both; }
-.hero-author { animation:fadeUp .6s .18s ease both; }
-.hero-verse  { animation:fadeUp .6s .26s ease both; }
-.question-section { animation:fadeUp .6s .36s ease both; }
 
+/* ── MAIN CONTENT ── */
+.main-wrap {
+  max-width:720px; margin:0 auto; padding:0 24px 100px;
+}
+
+/* ── SECTION EYEBROW ── */
+.sec-eyebrow {
+  font-family:var(--mono); font-size:0.63rem; letter-spacing:0.2em;
+  text-transform:uppercase; color:var(--accent); margin-bottom:8px;
+}
+
+/* ── PERSONA SELECTOR ── */
+.persona-section { padding-top:80px; }
+
+.persona-question {
+  font-family:var(--serif); font-size:clamp(1.3rem, 3.5vw, 1.7rem);
+  font-weight:300; color:var(--text); line-height:1.35; margin-bottom:8px;
+}
+.persona-question em { font-style:italic; color:var(--text2); }
+
+.persona-subtext {
+  font-family:var(--serif); font-size:0.9rem;
+  color:var(--text3); font-style:italic; margin-bottom:28px;
+}
+
+/* tiga tombol tab postur */
+.persona-tabs {
+  display:grid; grid-template-columns:repeat(3, 1fr);
+  gap:10px; margin-bottom:32px;
+}
+.ptab {
+  background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:10px; padding:16px 10px;
+  cursor:pointer; text-align:center;
+  transition:all 0.2s; font-family:var(--sans);
+}
+.ptab-icon  { font-size:1.4rem; display:block; margin-bottom:8px; }
+.ptab-main  { font-size:0.82rem; font-weight:700; color:var(--text2); display:block; line-height:1.3; }
+.ptab-sub   { font-family:var(--mono); font-size:0.58rem; color:var(--text3);
+              letter-spacing:0.1em; text-transform:uppercase; display:block; margin-top:4px; }
+.ptab:hover { border-color:var(--border); background:var(--sur2); }
+.ptab.active {
+  border-color:var(--accent);
+  background:rgba(212,87,10,0.07);
+}
+.ptab.active .ptab-main  { color:var(--accent2); }
+.ptab.active .ptab-sub   { color:var(--accent); opacity:0.7; }
+
+/* ── PANEL PERSONA ── */
+.persona-panels { }
+.persona-panel  { display:none; }
+.persona-panel.active { display:block; animation:panel-in 0.35s ease both; }
+@keyframes panel-in {
+  from { opacity:0; transform:translateY(8px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.panel-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px; padding:32px 30px 28px;
+  position:relative; overflow:hidden;
+  margin-bottom:20px;
+}
+/* garis aksen kiri */
+.panel-card::before {
+  content:''; position:absolute; top:0; left:0;
+  width:3px; height:100%;
+  background:linear-gradient(180deg, var(--accent) 0%, transparent 100%);
+}
+
+.panel-label {
+  font-family:var(--mono); font-size:0.6rem; letter-spacing:0.18em;
+  text-transform:uppercase; color:var(--accent); margin-bottom:16px;
+}
+.panel-headline {
+  font-family:var(--serif); font-size:clamp(1.2rem, 3vw, 1.55rem);
+  font-weight:400; color:var(--text); line-height:1.4; margin-bottom:16px;
+}
+.panel-body {
+  font-family:var(--serif); font-size:0.97rem;
+  color:var(--text2); line-height:1.8;
+}
+.panel-body p + p { margin-top:12px; }
+.panel-body strong { color:var(--text); font-weight:600; }
+.panel-body em { font-style:italic; }
+
+.panel-cta {
+  margin-top:24px; display:flex; gap:10px; flex-wrap:wrap;
+}
+
+.btn-fire {
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--accent); color:#fff;
+  font-family:var(--sans); font-size:0.84rem; font-weight:700;
+  padding:11px 22px; border-radius:7px; text-decoration:none;
+  border:none; cursor:pointer;
+  transition:background 0.2s, transform 0.15s;
+}
+.btn-fire:hover { background:var(--accent2); transform:translateY(-1px); }
+
+.btn-ghost {
+  display:inline-flex; align-items:center; gap:8px;
+  background:transparent; color:var(--text2);
+  font-family:var(--sans); font-size:0.84rem; font-weight:600;
+  padding:11px 20px; border-radius:7px; text-decoration:none;
+  border:1px solid var(--border); cursor:pointer;
+  transition:border-color 0.2s, color 0.2s;
+}
+.btn-ghost:hover { border-color:var(--accent); color:var(--accent2); }
+
+/* bab quick-nav (Panel B) */
+.bab-nav {
+  background:var(--sur2); border:1px solid var(--border2);
+  border-radius:10px; padding:16px 20px;
+}
+.bab-nav-label {
+  font-family:var(--mono); font-size:0.6rem; letter-spacing:0.14em;
+  color:var(--text3); text-transform:uppercase; margin-bottom:12px;
+}
+.bab-pills { display:flex; flex-wrap:wrap; gap:7px; }
+.bab-pill {
+  font-family:var(--sans); font-size:0.78rem;
+  color:var(--text2); border:1px solid var(--border2);
+  border-radius:5px; padding:5px 13px; text-decoration:none;
+  transition:all 0.18s;
+}
+.bab-pill:hover { border-color:var(--accent); color:var(--accent2); background:rgba(212,87,10,0.06); }
+
+/* ── DIVIDER ── */
+.section-divider {
+  margin:64px 0 48px;
+  border:none; border-top:1px solid var(--border2);
+  position:relative;
+}
+.section-divider::after {
+  content:''; position:absolute;
+  top:-1px; left:50%; transform:translateX(-50%);
+  width:60px; height:1px; background:var(--accent); opacity:0.4;
+}
+
+/* ── TOOLS GRID ── */
+.tools-header { margin-bottom:24px; }
+.tools-title {
+  font-family:var(--serif); font-size:1.2rem; color:var(--text); font-weight:400;
+}
+.tools-subtitle {
+  font-family:var(--serif); font-size:0.88rem; color:var(--text3);
+  font-style:italic; margin-top:4px;
+}
+
+.tools-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(290px, 1fr));
+  gap:12px;
+}
+
+/* Tool card featured — full width */
+.tool-card {
+  background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:10px; padding:18px 20px;
+  text-decoration:none; display:block;
+  position:relative;
+  transition:border-color 0.2s, background 0.2s, transform 0.15s;
+}
+.tool-card:hover {
+  border-color:var(--border); background:var(--sur2);
+  transform:translateY(-2px);
+}
+.tool-card.featured {
+  grid-column:1 / -1;
+  display:grid; grid-template-columns:52px 1fr; gap:0 18px;
+  align-items:start;
+  border-color:var(--border);
+  background:linear-gradient(135deg, var(--sur2), var(--surface));
+}
+.tool-card.featured::after {
+  content:''; position:absolute; inset:0; border-radius:10px;
+  background:radial-gradient(ellipse at top left, rgba(212,87,10,0.05), transparent 55%);
+  pointer-events:none;
+}
+.tool-icon { font-size:1.5rem; line-height:1.2; }
+.tool-card.featured .tool-icon { font-size:2.1rem; padding-top:2px; }
+.tool-name {
+  font-family:var(--serif); font-size:1.0rem; font-weight:600;
+  color:var(--text); line-height:1.3;
+}
+.tool-card.featured .tool-name { font-size:1.15rem; }
+.tool-role {
+  font-family:var(--mono); font-size:0.58rem; color:var(--accent);
+  letter-spacing:0.1em; text-transform:uppercase; margin-top:2px;
+}
+.tool-desc {
+  font-family:var(--serif); font-size:0.86rem; color:var(--text2);
+  line-height:1.65; margin-top:8px;
+}
+/* status dot */
+.tool-status {
+  position:absolute; top:12px; right:12px;
+  width:7px; height:7px; border-radius:50%;
+}
+.status-ready  { background:var(--success); box-shadow:0 0 6px rgba(76,175,130,0.6); }
+.status-wip    { background:var(--wip); opacity:0.75; }
+.status-coming { background:var(--text3); }
+
+/* tools opaque jika coming soon */
+.tool-card.soon { opacity:0.45; pointer-events:none; }
+
+/* ── JALUR BACA ── */
+.jalur-section { margin-top:56px; }
+.jalur-title {
+  font-family:var(--serif); font-size:1.1rem; color:var(--text);
+  font-weight:400; margin-bottom:6px;
+}
+.jalur-desc {
+  font-family:var(--serif); font-size:0.86rem; color:var(--text3);
+  font-style:italic; margin-bottom:20px;
+}
+
+.jalur-path {
+  display:flex; align-items:center; gap:0;
+  overflow-x:auto; padding:18px 0 12px;
+  scrollbar-width:thin; scrollbar-color:var(--border2) transparent;
+}
+.jalur-stop { flex-shrink:0; text-align:center; width:100px; }
+.jalur-stop a { text-decoration:none; display:block; }
+.j-circle {
+  width:38px; height:38px; border-radius:50%;
+  background:var(--sur2); border:1.5px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1rem; margin:0 auto 8px;
+  transition:border-color 0.2s, background 0.2s;
+}
+.jalur-stop a:hover .j-circle { border-color:var(--accent); background:rgba(212,87,10,0.08); }
+.j-label { font-family:var(--sans); font-size:0.6rem; color:var(--text3); line-height:1.35; }
+.jalur-connector {
+  flex:1; min-width:14px; height:1px;
+  background:linear-gradient(90deg, var(--border2), rgba(212,87,10,0.2), var(--border2));
+}
+
+/* ── FOOTER ── */
+.eco-footer {
+  margin-top:80px; padding-top:28px;
+  border-top:1px solid var(--border2);
+  text-align:center;
+}
+.eco-footer-text {
+  font-family:var(--serif); font-size:0.82rem;
+  color:var(--text2); line-height:1.7; margin-bottom:16px;
+  font-style:italic;
+}
+.eco-footer-verse {
+  font-family:var(--serif); font-size:0.9rem;
+  color:var(--text2); font-style:italic; margin-bottom:18px;
+}
+.eco-footer-verse cite {
+  font-family:var(--mono); font-size:0.68rem;
+  color:var(--text3); font-style:normal; margin-left:8px;
+}
+.eco-footer-grid {
+  display:flex; flex-wrap:wrap; gap:8px; justify-content:center;
+}
+.footer-tool-link {
+  padding:5px 12px; border-radius:20px;
+  font-size:0.73rem; color:var(--text2);
+  background:var(--surface); border:1px solid var(--border2);
+  text-decoration:none; transition:all 0.2s;
+}
+.footer-tool-link:hover {
+  color:var(--accent); border-color:rgba(212,87,10,0.35);
+  background:rgba(212,87,10,0.06);
+}
+.eco-footer-meta {
+  font-family:var(--mono); font-size:0.58rem; color:var(--text4);
+  margin-top:20px; letter-spacing:0.08em;
+}
+
+/* status legend */
+.status-legend {
+  display:flex; justify-content:center; align-items:center;
+  gap:16px; margin-top:14px; flex-wrap:wrap;
+}
+.legend-item {
+  display:inline-flex; align-items:center; gap:5px;
+  font-family:var(--mono); font-size:0.6rem; color:var(--text3);
+}
+.legend-dot { width:6px; height:6px; border-radius:50%; display:inline-block; }
+
+/* ── PRINT ── */
+@media print {
+  .cover, .flame-wrap, .scan-line, .eco-footer-grid { display:none; }
+  body { background:white; color:#1a1a1a; }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width:600px) {
+  .cover { padding:60px 20px 48px; }
+  .main-wrap { padding:0 16px 70px; }
+  .persona-tabs { grid-template-columns:repeat(3,1fr); gap:6px; }
+  .ptab { padding:12px 6px; }
+  .ptab-icon { font-size:1.1rem; }
+  .ptab-main { font-size:0.72rem; }
+  .panel-card { padding:22px 18px 20px; }
+  .panel-cta { flex-direction:column; }
+  .btn-fire, .btn-ghost { text-align:center; justify-content:center; }
+  .tools-grid { grid-template-columns:1fr; }
+  .tool-card.featured { grid-template-columns:1fr; }
+  .tool-card.featured .tool-icon { font-size:1.5rem; }
+  .jalur-stop { width:80px; }
+  .eco-footer-grid { gap:6px; }
+  .footer-tool-link { font-size:0.68rem; padding:4px 10px; }
+}
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav class="nav">
-  <div class="nav-brand">Covenant of the Torch</div>
-  <div class="nav-sub">— Abraham Park</div>
-</nav>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-pre">Ekosistem Digital · Buku 2</div>
-  <h1 class="hero-title">The Covenant<br><em>of the Torch</em></h1>
-  <div class="hero-author">Abraham Park</div>
-  <div class="hero-verse">
-    "Allah mendengar rintihan mereka; Allah mengingat perjanjian-Nya."
-    <div class="hero-verse-ref">Keluaran 2:24</div>
+<!-- ══ COVER ══ -->
+<section class="cover" id="cover">
+  <div class="cover-bg"></div>
+  <div class="scan-line"></div>
+  <div class="flame-wrap" aria-hidden="true">
+    <div class="fp"></div><div class="fp"></div><div class="fp"></div>
+    <div class="fp"></div><div class="fp"></div><div class="fp"></div>
+    <div class="fp"></div><div class="fp"></div>
   </div>
 
-  <div class="question-section">
-    <div class="question-label">Di mana kamu sekarang?</div>
-    <div class="persona-cards">
+  <span class="cover-number" aria-hidden="true">692</span>
 
-      <div class="persona-card" onclick="selectPersona('a')" id="card-a">
-        <div class="persona-icon">👀</div>
-        <div class="persona-text">
-          <div class="persona-title">Belum punya buku ini</div>
-          <div class="persona-sub">Ingin tahu isinya sebelum mulai</div>
-        </div>
-        <div class="persona-arrow">›</div>
-      </div>
+  <div class="cover-content">
+    <p class="cover-eyebrow">History of Redemption · Buku 2 · Ekosistem Digital</p>
 
-      <div class="persona-card" onclick="selectPersona('b')" id="card-b">
-        <div class="persona-icon">📖</div>
-        <div class="persona-text">
-          <div class="persona-title">Sudah punya buku, sedang membaca</div>
-          <div class="persona-sub">Butuh pendamping bab per bab</div>
-        </div>
-        <div class="persona-arrow">›</div>
-      </div>
+    <h1 class="cover-title">
+      <em>Pertemuan yang Terlupakan</em>
+    </h1>
+    <p class="cover-subtitle">Perjanjian Suluh dan Penggenapannya &nbsp;·&nbsp; Abraham Park</p>
 
-      <div class="persona-card" onclick="selectPersona('c')" id="card-c">
-        <div class="persona-icon">🤔</div>
-        <div class="persona-text">
-          <div class="persona-title">Sudah selesai membaca</div>
-          <div class="persona-sub">Mengerti isinya, tapi sesuatu belum selesai</div>
-        </div>
-        <div class="persona-arrow">›</div>
-      </div>
+    <p class="cover-provoke">
+      Satu malam di Kejadian 15.<br>
+      Satu suluh berapi yang berjalan melewati belahan daging.<br>
+      Dan satu janji yang diklaim terpenuhi persis —<br>
+      <em>692 tahun kemudian, kata per kata.</em><br><br>
+      Apakah klaim itu bisa diverifikasi?<br>
+      Ekosistem ini dirancang agar kamu yang menjawabnya.
+    </p>
 
-    </div>
+    <button class="cover-scroll-btn" onclick="document.getElementById('main-content').scrollIntoView({behavior:'smooth'})">
+      Masuk ke ekosistem
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path d="M7 2v10M2 7l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
   </div>
 </section>
 
-<!-- PANELS -->
-<div class="panels-wrap">
+<!-- ══ MAIN CONTENT ══ -->
+<main class="main-wrap" id="main-content">
 
-  <!-- PANEL A: Belum punya buku -->
-  <div class="tool-panel" id="panel-a">
-    <div class="panel-head">
-      <div class="panel-head-label">Untuk kamu yang belum mulai</div>
-      <div class="panel-head-title">Rasakan dulu — sebelum membeli</div>
-      <div class="panel-head-desc">Satu perjanjian dibuat 692 tahun sebelum digenapi. Mulai dari momen itu — dan rasakan mengapa buku ini ditulis.</div>
+  <!-- ── PERSONA SELECTOR ── -->
+  <section class="persona-section">
+    <p class="sec-eyebrow">Posisi Pembaca</p>
+    <h2 class="persona-question">
+      Di mana kamu berada sekarang<br>
+      <em>dalam perjalanan dengan buku ini?</em>
+    </h2>
+    <p class="persona-subtext">Pilih posturmu — ekosistem akan menunjukkan jalur masuk yang paling relevan.</p>
+
+    <div class="persona-tabs" role="tablist">
+      <button class="ptab active" role="tab" aria-selected="true" onclick="switchPanel('belum')">
+        <span class="ptab-icon">📖</span>
+        <span class="ptab-main">Belum membaca</span>
+        <span class="ptab-sub">zakhor — ingat</span>
+      </button>
+      <button class="ptab" role="tab" aria-selected="false" onclick="switchPanel('sedang')">
+        <span class="ptab-icon">🔥</span>
+        <span class="ptab-main">Sedang membaca</span>
+        <span class="ptab-sub">biyn — duduk lama</span>
+      </button>
+      <button class="ptab" role="tab" aria-selected="false" onclick="switchPanel('selesai')">
+        <span class="ptab-icon">🪞</span>
+        <span class="ptab-main">Sudah selesai</span>
+        <span class="ptab-sub">sha'al — bertanya</span>
+      </button>
     </div>
-    <div class="tool-grid">
-      <div class="tool-card primary" onclick="go('covenant-of-the-torch.html')">
-        <div class="tool-num">🔥</div>
-        <div class="tool-info">
-          <div class="tool-name">Perjanjian Obor</div>
-          <div class="tool-desc">Visualisasi interaktif Kejadian 15 — Abraham tertidur, gelap gulita, obor api menyala melewati potongan daging. Satu janji, tujuh konfirmasi, 692 tahun untuk digenapi.</div>
-          <span class="tool-tag ember">Orientasi · 15 menit</span>
+
+    <div class="persona-panels">
+
+      <!-- PANEL A: Belum membaca — zakhor -->
+      <div class="persona-panel active" id="panel-belum">
+        <div class="panel-card">
+          <p class="panel-label">Panel A &mdash; Zakhor (Ingat)</p>
+          <h3 class="panel-headline">
+            Ada satu malam di padang gurun yang mengubah segalanya.<br>
+            Dan kemungkinan besar kamu melewatinya begitu saja.
+          </h3>
+          <div class="panel-body">
+            <p>Di Kejadian 15, Allah tidak sekadar berjanji kepada Abraham. Ia melakukan sesuatu yang tidak lazim dalam seluruh Alkitab: Ia berjalan sendiri melewati belahan daging — sebagai <strong>suluh berapi</strong> — dan menanggung sendiri seluruh konsekuensi perjanjian yang Ia buat.</p>
+            <p>Buku ini mengklaim bahwa dari malam itu, setiap kata nubuat yang diucapkan terpenuhi secara historis, kronologis, dan terukur — berakhir <strong>692 tahun kemudian</strong> ketika tulang Yusuf dikubur di Yosua 24.</p>
+            <p>Ekosistem ini bukan untuk meyakinkanmu. Ia dirancang agar kamu bisa <strong>melihat sendiri apakah klaim itu ada di dalam teks</strong> — bukan di dalam buku ini.</p>
+          </div>
+          <div class="panel-cta">
+            <div style="margin-bottom:14px;padding:14px 16px;background:rgba(212,87,10,0.06);border:1px solid rgba(212,87,10,0.2);border-radius:8px;">
+              <p style="font-family:var(--mono);font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;">Urutan yang disarankan</p>
+              <div style="display:flex;flex-direction:column;gap:7px;">
+                <div style="display:flex;align-items:baseline;gap:10px;font-size:0.83rem;color:var(--text2);">
+                  <span style="font-family:var(--mono);font-size:0.68rem;color:var(--accent);min-width:16px;flex-shrink:0;">1</span>
+                  <span>🕊️ <a href="pusat-sejarah-penebusan.html" style="color:var(--accent2);text-decoration:none;border-bottom:1px solid rgba(240,112,48,0.3);">Pusat Sejarah Penebusan</a> &mdash; fondasi Kristologis sebelum angka-angka apa pun</span>
+                </div>
+                <div style="display:flex;align-items:baseline;gap:10px;font-size:0.83rem;color:var(--text2);">
+                  <span style="font-family:var(--mono);font-size:0.68rem;color:var(--accent);min-width:16px;flex-shrink:0;">2</span>
+                  <span>🔥 <a href="perjanjian-suluh-genesis15.html" style="color:var(--accent2);text-decoration:none;border-bottom:1px solid rgba(240,112,48,0.3);">Perjanjian Suluh</a> &mdash; malam di Kejadian 15, kunci seluruh buku</span>
+                </div>
+                <div style="display:flex;align-items:baseline;gap:10px;font-size:0.83rem;color:var(--text2);">
+                  <span style="font-family:var(--mono);font-size:0.68rem;color:var(--accent);min-width:16px;flex-shrink:0;">3</span>
+                  <span>📖 <a href="reading-companion.html" style="color:var(--accent2);text-decoration:none;border-bottom:1px solid rgba(240,112,48,0.3);">Reading Companion</a> &mdash; bab per bab sambil baca buku</span>
+                </div>
+              </div>
+            </div>
+            <a href="pusat-sejarah-penebusan.html" class="btn-fire">🕊️ Mulai dari fondasi →</a>
+            <a href="perjanjian-suluh-genesis15.html" class="btn-ghost">🔥 Langsung ke Kejadian 15</a>
+          </div>
+        </div>
+
+        <div class="panel-card" style="margin-top:12px; background:var(--sur2); border-color:var(--border2);">
+          <p class="panel-label" style="color:var(--text3);">Belum punya bukunya?</p>
+          <div class="panel-body" style="color:var(--text3); font-size:0.88rem;">
+            <p>Ekosistem ini dirancang sebagai pendamping buku fisik. Kamu bisa menjelajahi tools di sini terlebih dahulu — tapi argumennya akan jauh lebih hidup saat kamu pegang bukunya sendiri.</p>
+          </div>
+          <div class="panel-cta" style="margin-top:16px;">
+            <a href="https://sejarahpenebusan.com/shop/" target="_blank" class="btn-ghost">🛒 Dapatkan buku ini →</a>
+          </div>
         </div>
       </div>
-    </div>
-    <div class="panel-note">
-      <p>Setelah melihat gambaran besarnya, kamu bisa memutuskan apakah ingin membaca bukunya. Jika ya, kembali ke sini dan pilih <strong>"Sedang membaca"</strong>.</p>
-    </div>
-    <div class="panel-divider"></div>
-    <div class="section-title" style="margin-bottom:14px">Lihat Lebih Dalam</div>
-    <div class="tool-grid">
-      <div class="tool-card" onclick="go('part1-theology-diagram.html')">
-        <div class="tool-num">✝</div>
-        <div class="tool-info">
-          <div class="tool-name">Struktur Teologi Bagian 1</div>
-          <div class="tool-desc">Diagram interaktif tentang 7 ucapan Yesus di kayu salib dan 3 jenis perjanjian dalam sejarah penebusan — fondasi teologi yang menjadi dasar seluruh buku.</div>
-          <span class="tool-tag gold">Orientasi Teologi · Bab 1–2</span>
+
+      <!-- PANEL B: Sedang membaca — biyn -->
+      <div class="persona-panel" id="panel-sedang">
+        <div class="panel-card">
+          <p class="panel-label">Panel B &mdash; Biyn (Duduk Lama)</p>
+          <h3 class="panel-headline">
+            Kamu sudah tahu ada suluh berapi di Kejadian 15.<br>
+            Pertanyaannya: sudahkah kamu <em>menghitung sendiri</em>?
+          </h3>
+          <div class="panel-body">
+            <p>Seluruh argumen buku ini berdiri di atas satu angka: <strong>692 tahun</strong>. Dari perjanjian di Kejadian 15 sampai penguburan tulang Yusuf di Yosua 24.</p>
+            <p>Angka itu bukan untuk dipercaya — tapi untuk <strong>dihitung sendiri</strong>. Buka Kej 15, Kej 50:25, Kel 12:40-41, dan Yos 24:32. Masukkan angkanya satu per satu. Lihat apa yang muncul.</p>
+            <p>Jika hasilnya 692 — dan itu tepat seperti yang dihitung di buku ini — momen itu tidak bisa disimulasikan dengan cara lain.</p>
+          </div>
+          <div class="panel-cta">
+            <a href="kalkulator-692-tahun.html" class="btn-fire">🔢 Hitung 692 tahun sendiri →</a>
+            <a href="reading-companion.html" class="btn-ghost">Lanjutkan Reading Companion</a>
+          </div>
+        </div>
+
+        <div class="bab-nav">
+          <p class="bab-nav-label">Lanjut ke bab mana sekarang?</p>
+          <div class="bab-pills">
+            <a href="reading-companion.html#c1"         class="bab-pill">Bab 1–2</a>
+            <a href="reading-companion.html#c3"         class="bab-pill">Bab 3–6 ⭐</a>
+            <a href="reading-companion.html#c7"         class="bab-pill">Bab 7–10</a>
+            <a href="reading-companion.html#c11"        class="bab-pill">Bab 11–14</a>
+            <a href="reading-companion.html#c15"        class="bab-pill">Bab 15–17</a>
+            <a href="reading-companion.html#conclusion" class="bab-pill">Kesimpulan</a>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="video-section">
-      <div class="section-title" style="margin-bottom:14px">5 Video Pengantar</div>
-      <div class="video-list">
-
-        <a class="video-card" href="#" target="_blank">
-          <div class="video-thumb">▶</div>
-          <div class="video-info">
-            <div class="video-part">Bagian Pertama</div>
-            <div class="video-title">Perjanjian Obor dan Administrasi Allah dalam Sejarah Penebusan</div>
+      <!-- PANEL C: Sudah selesai — sha'al -->
+      <div class="persona-panel" id="panel-selesai">
+        <div class="panel-card">
+          <p class="panel-label">Panel C &mdash; Sha'al (Bertanya)</p>
+          <h3 class="panel-headline">
+            Kamu sudah selesai membaca buku ini.<br>
+            Tapi sudahkah kamu <em>menghitung sendiri 692 tahun itu</em>?
+          </h3>
+          <div class="panel-body">
+            <p>Banyak pembaca menerima angka 692 sebagai fakta yang disajikan buku ini. Tapi ekosistem ini dirancang untuk satu hal: <strong>undangan verifikasi mandiri</strong>.</p>
+            <p>Kejadian 15:13–16 berisi empat klausa nubuat yang sangat spesifik. Setiap klausa memiliki teks penggenapannya di tempat lain dalam Alkitab. Pertanyaan yang perlu kamu jawab sendiri: <em>apakah setiap klausa itu benar-benar ada di sana?</em></p>
+            <p>Bukan karena buku ini berkata demikian. Tapi karena kamu sudah membukanya — dan melihatnya sendiri.</p>
+            <p>Dan setelah semua itu — <strong>apa yang kamu pikul?</strong></p>
           </div>
-          <span class="video-badge">Segera Hadir</span>
-        </a>
-
-        <a class="video-card" href="#" target="_blank">
-          <div class="video-thumb">▶</div>
-          <div class="video-info">
-            <div class="video-part">Bagian Kedua</div>
-            <div class="video-title">Perjanjian Obor dan Empat Generasi</div>
+          <div class="panel-cta">
+            <a href="perjanjian-suluh-genesis15.html" class="btn-fire">Verifikasi tiap klausa →</a>
+            <a href="kalkulator-692-tahun.html" class="btn-ghost">🔢 Hitung 692 tahun</a>
+            <a href="cermin-setelah-buku.html" class="btn-ghost">🪞 Cermin setelah buku</a>
           </div>
-          <span class="video-badge">Segera Hadir</span>
-        </a>
-
-        <a class="video-card" href="#" target="_blank">
-          <div class="video-thumb">▶</div>
-          <div class="video-info">
-            <div class="video-part">Bagian Ketiga</div>
-            <div class="video-title">Sejarah Para Leluhur</div>
-          </div>
-          <span class="video-badge">Segera Hadir</span>
-        </a>
-
-        <a class="video-card" href="#" target="_blank">
-          <div class="video-thumb">▶</div>
-          <div class="video-info">
-            <div class="video-part">Bagian Keempat</div>
-            <div class="video-title">Sejarah Keluaran Hingga Penaklukan Kanaan</div>
-          </div>
-          <span class="video-badge">Segera Hadir</span>
-        </a>
-
-        <a class="video-card" href="#" target="_blank">
-          <div class="video-thumb">▶</div>
-          <div class="video-info">
-            <div class="video-part">Bagian Kelima</div>
-            <div class="video-title">Penggenapan Perjanjian</div>
-          </div>
-          <span class="video-badge">Segera Hadir</span>
-        </a>
-
+        </div>
       </div>
-    </div>
-  </div>
 
-  <!-- PANEL B: Sedang membaca -->
-  <div class="tool-panel" id="panel-b">
-    <div class="panel-head">
-      <div class="panel-head-label">Untuk kamu yang sedang membaca</div>
-      <div class="panel-head-title">Buku Park butuh pendamping</div>
-      <div class="panel-head-desc">Bukan untuk menggantikan buku — tapi untuk menemaninya. Setiap bab punya peta argumen, pertanyaan sebelum membaca, dan tools visual yang dipanggil di momen yang tepat.</div>
+    </div><!-- /persona-panels -->
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- ── SEMUA TOOLS ── -->
+  <section>
+    <p class="sec-eyebrow">Navigasi Ekosistem</p>
+    <div class="tools-header">
+      <h2 class="tools-title">Semua Tools</h2>
+      <p class="tools-subtitle">Tidak ada urutan wajib — kecuali Cermin yang paling baik digunakan setelah buku selesai.</p>
     </div>
-    <div class="tool-grid">
-      <div class="tool-card primary" onclick="go('reading-journey.html')">
-        <div class="tool-num">🗺️</div>
-        <div class="tool-info">
+
+    <div class="tools-grid">
+
+      <!-- Featured: Reading Companion -->
+      <a href="reading-companion.html" class="tool-card featured">
+        <div class="tool-status status-ready"></div>
+        <div class="tool-icon">📖</div>
+        <div>
           <div class="tool-name">Reading Companion</div>
-          <div class="tool-desc">Pendamping bab per bab. Peta argumen Park, tiga pertanyaan sebelum membaca, satu pertanyaan sesudah. Tools visual dipanggil di momen yang relevan.</div>
-          <span class="tool-tag gold">Pendamping Utama · Semua Bab</span>
+          <div class="tool-role">Tulang Punggung Ekosistem &middot; Panduan Baca</div>
+          <p class="tool-desc">Pendamping bab per bab yang memastikan kamu bergulat dengan firman sebelum bergulat dengan argumennya. Dirancang agar momen penemuan itu milikmu — bukan sesuatu yang diberikan kepadamu.</p>
         </div>
-      </div>
-    </div>
-    <div class="panel-note">
-      <p>Reading Companion akan memanggilmu ke <strong>Peta 42 Kemah</strong> saat kamu tiba di Bab 13, dan ke <strong>Empat Generasi</strong> saat kamu di Bab 7–11. Kamu tidak perlu membuka tools itu sendiri.</p>
-    </div>
-    <div class="panel-divider"></div>
-    <div class="section-title" style="margin-bottom:14px">Tools Referensi Visual</div>
-    <div class="tool-grid">
-      <div class="tool-card" onclick="go('42-camps.html')">
-        <div class="tool-num">🏕️</div>
-        <div class="tool-info">
-          <div class="tool-name">42 Kemah Padang Gurun</div>
-          <div class="tool-desc">Peta interaktif perjalanan Israel — dari Rameses sampai Gilgal. Setiap kemah bisa diklik: nama, arti, apa yang terjadi di sana.</div>
-          <span class="tool-tag teal">Referensi · Bab 13</span>
-        </div>
-      </div>
-      <div class="tool-card" onclick="go('four-generations.html')">
-        <div class="tool-num">⧖</div>
-        <div class="tool-info">
-          <div class="tool-name">Empat Generasi</div>
-          <div class="tool-desc">Timeline interaktif Abraham → Ishak → Yakub → Yusuf. 360 tahun, satu perjanjian yang diwariskan generasi demi generasi.</div>
-          <span class="tool-tag teal">Referensi · Bab 7–11</span>
-        </div>
-      </div>
-    </div>
-  </div>
+      </a>
 
-  <!-- PANEL C: Sudah selesai baca -->
-  <div class="tool-panel" id="panel-c">
-    <div class="panel-head">
-      <div class="panel-head-label">Untuk kamu yang sudah selesai</div>
-      <div class="panel-head-title">Mengerti belum berarti percaya</div>
-      <div class="panel-head-desc">Kamu tahu seluruh argumen Park. Kamu bisa menceritakannya kepada orang lain. Tapi ada satu pertanyaan yang tidak bisa dijawab dengan teologi.</div>
+      <a href="pusat-sejarah-penebusan.html" class="tool-card">
+        <div class="tool-status status-ready"></div>
+        <div class="tool-icon">🕊️</div>
+        <div class="tool-name">Pusat Sejarah Penebusan</div>
+        <div class="tool-role">Fondasi Teologis &middot; Bab 1–2 &middot; Mulai dari sini</div>
+        <p class="tool-desc">Sebelum angka-angka, sebelum 692 tahun — buku ini dimulai dengan Kristologi. Halaman ini membuka premis, tipologi, dan lensa tafsir yang Park bangun di Bab 1–2 sebagai fondasi seluruh argumen berikutnya.</p>
+      </a>
+
+      <a href="kalkulator-692-tahun.html" class="tool-card">
+        <div class="tool-status status-ready"></div>
+        <div class="tool-icon">🔢</div>
+        <div class="tool-name">Kalkulator 692 Tahun</div>
+        <div class="tool-role">Alat Bantu &middot; Center of Gravity</div>
+        <p class="tool-desc">Angka 692 tahun bukan untuk dipercaya begitu saja — tapi untuk dihitung sendiri dari empat teks Alkitab. Kalau kamu tiba di angka yang sama, momen itu tidak bisa disimulasikan.</p>
+      </a>
+
+      <a href="perjanjian-suluh-genesis15.html" class="tool-card">
+        <div class="tool-status status-ready"></div>
+        <div class="tool-icon">🔥</div>
+        <div class="tool-name">Perjanjian Suluh Genesis 15</div>
+        <div class="tool-role">Konten Visual &middot; Momen Inti</div>
+        <p class="tool-desc">Malam di Kejadian 15 dibuka klausa per klausa — adegan, janji, dan penggenapannya masing-masing. Setiap klausa bisa dibuka dan diperiksa langsung dari teks.</p>
+      </a>
+
+      <a href="timeline-suluh-kanaan.html" class="tool-card">
+        <div class="tool-status status-ready"></div>
+        <div class="tool-icon">📜</div>
+        <div class="tool-name">Timeline Suluh ke Kanaan</div>
+        <div class="tool-role">Konten Visual &middot; Orientasi Kronologis</div>
+        <p class="tool-desc">692 tahun lebih panjang dari seluruh sejarah Amerika Serikat. Garis waktu ini membantu merasakan skalanya — dan enam titik kunci bisa dihitung sendiri selisihnya.</p>
+      </a>
+
+      <a href="empat-generasi-iman.html" class="tool-card">
+        <div class="tool-status status-wip"></div>
+        <div class="tool-icon">👤</div>
+        <div class="tool-name">Empat Generasi Iman</div>
+        <div class="tool-role">Konten Visual &middot; Abraham · Ishak · Yakub · Yusuf</div>
+        <p class="tool-desc">Abraham, Ishak, Yakub, Yusuf — bukan empat biografi, tapi satu iman dengan empat wajah yang berbeda. Membuka keempatnya bersama mengungkap sesuatu yang tidak terlihat jika dibaca satu per satu.</p>
+      </a>
+
+      <a href="42-camps.html" class="tool-card">
+        <div class="tool-status status-ready"></div>
+        <div class="tool-icon">⛺</div>
+        <div class="tool-name">42 Perkemahan</div>
+        <div class="tool-role">Alat Bantu &middot; Bilangan 33</div>
+        <p class="tool-desc">40 tahun, 42 kemah, satu peti tulang yang ikut di setiap langkah. Dua mode untuk menelusuri perjalanan Israel — sebagai peziarah atau sebagai pelajar.</p>
+      </a>
+
+      <a href="cermin-setelah-buku.html" class="tool-card">
+        <div class="tool-status status-ready"></div>
+        <div class="tool-icon">🪞</div>
+        <div class="tool-name">Cermin Setelah Buku</div>
+        <div class="tool-role">Refleksi Akhir &middot; Gunakan setelah buku selesai</div>
+        <p class="tool-desc">Setelah buku selesai, ada satu pertanyaan yang tidak bisa dijawab dengan analisis: apa yang terjadi dalam dirimu? Cermin ini memberi ruang untuk itu — tanpa jawaban yang benar.</p>
+      </a>
+
     </div>
-    <div class="tool-grid">
-      <div class="tool-card primary" onclick="go('forgotten-encounter.html')">
-        <div class="tool-num">✦</div>
-        <div class="tool-info">
-          <div class="tool-name">The Forgotten Encounter</div>
-          <div class="tool-desc">Satu pertanyaan saja — tapi yang paling menusuk: "Di mana kamu menunggu Allah, dan sudah berapa lama?" Bukan assessment. Bukan skor. Hanya ruang untuk jujur.</div>
-          <span class="tool-tag ember">Pergumulan · 20 menit</span>
+  </section>
+
+  <!-- ── JALUR BACA ── -->
+  <section class="jalur-section">
+    <p class="sec-eyebrow">Jalur yang Disarankan</p>
+    <h2 class="jalur-title">Dari Suluh ke Cermin</h2>
+    <p class="jalur-desc">Setiap tool bisa diakses langsung. Ini hanya satu jalur yang memaksimalkan momen penemuan mandiri.</p>
+
+    <div class="jalur-path">
+      <div class="jalur-stop">
+        <a href="pusat-sejarah-penebusan.html">
+          <div class="j-circle">🕊️</div>
+          <div class="j-label">Pusat Sejarah Penebusan</div>
+        </a>
+      </div>
+      <div class="jalur-connector"></div>
+      <div class="jalur-stop">
+        <a href="perjanjian-suluh-genesis15.html">
+          <div class="j-circle">🔥</div>
+          <div class="j-label">Perjanjian Suluh</div>
+        </a>
+      </div>
+      <div class="jalur-connector"></div>
+      <div class="jalur-stop">
+        <a href="reading-companion.html">
+          <div class="j-circle">📖</div>
+          <div class="j-label">Reading Companion Bab 1–6</div>
+        </a>
+      </div>
+      <div class="jalur-connector"></div>
+      <div class="jalur-stop">
+        <a href="kalkulator-692-tahun.html">
+          <div class="j-circle">🔢</div>
+          <div class="j-label">Kalkulator 692 Tahun</div>
+        </a>
+      </div>
+      <div class="jalur-connector"></div>
+      <div class="jalur-stop">
+        <a href="empat-generasi-iman.html">
+          <div class="j-circle">👤</div>
+          <div class="j-label">Empat Generasi</div>
+        </a>
+      </div>
+      <div class="jalur-connector"></div>
+      <div class="jalur-stop">
+        <a href="timeline-suluh-kanaan.html">
+          <div class="j-circle">📜</div>
+          <div class="j-label">Timeline</div>
+        </a>
+      </div>
+      <div class="jalur-connector"></div>
+      <div class="jalur-stop">
+        <a href="42-camps.html">
+          <div class="j-circle">⛺</div>
+          <div class="j-label">42 Perkemahan</div>
+        </a>
+      </div>
+      <div class="jalur-connector"></div>
+      <div class="jalur-stop">
+        <a href="reading-companion.html#conclusion">
+          <div class="j-circle">📖</div>
+          <div class="j-label">RC Bab 11–Kesimpulan</div>
+        </a>
+      </div>
+      <div class="jalur-connector"></div>
+      <div class="jalur-stop">
+        <a href="cermin-setelah-buku.html">
+          <div class="j-circle">🪞</div>
+          <div class="j-label">Cermin Setelah Buku</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── KONTEKS SERI ── -->
+  <section style="padding-top:60px;">
+    <p class="sec-eyebrow">Dalam Seri History of Redemption</p>
+    <h2 style="font-family:var(--serif);font-size:clamp(1.2rem,3vw,1.5rem);font-weight:300;color:var(--text);margin-bottom:8px;">Buku ini adalah Seri ke-2 dari 12</h2>
+    <p style="font-family:var(--serif);font-size:0.9rem;color:var(--text3);font-style:italic;margin-bottom:28px;">Bisa dibaca sendiri, tapi lebih dalam jika dibaca dalam urutan.</p>
+
+    <div style="display:grid;gap:10px;">
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid rgba(212,87,10,0.15);border-radius:8px;background:var(--sur2);">
+        <span style="font-family:var(--mono);font-size:0.7rem;color:var(--text3);min-width:36px;padding-top:2px;">Buku 1</span>
+        <div>
+          <div style="font-family:var(--serif);font-size:0.95rem;font-weight:600;color:var(--text);margin-bottom:3px;">Silsilah di Kitab Kejadian</div>
+          <div style="font-size:0.82rem;color:var(--text3);">Membangun fondasi: mengapa setiap nama dalam silsilah Adam sampai Abraham punya makna dalam sejarah penebusan. <em>Buku ini menganggap pembaca sudah memahami konsep "sejarah penebusan" dari Buku 1.</em></div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid rgba(212,87,10,0.35);border-radius:8px;background:var(--sur3);">
+        <span style="font-family:var(--mono);font-size:0.7rem;color:var(--accent);min-width:36px;padding-top:2px;font-weight:700;">Buku 2</span>
+        <div>
+          <div style="font-family:var(--serif);font-size:0.95rem;font-weight:600;color:var(--accent2);margin-bottom:3px;">Pertemuan yang Terlupakan <span style="font-size:0.72rem;font-family:var(--mono);color:var(--accent);margin-left:6px;">&#x2190; kamu di sini</span></div>
+          <div style="font-size:0.82rem;color:var(--text2);">Satu perjanjian di Kejadian 15 — dan 692 tahun pembuktiannya. Buku ini berargumen bahwa setiap kata nubuat dari malam itu terpenuhi secara historis, kronologis, dan terverifikasi dari teks.</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid rgba(255,255,255,0.06);border-radius:8px;background:var(--sur2);opacity:0.6;">
+        <span style="font-family:var(--mono);font-size:0.7rem;color:var(--text3);min-width:36px;padding-top:2px;">Buku 3+</span>
+        <div>
+          <div style="font-family:var(--serif);font-size:0.95rem;font-weight:600;color:var(--text2);margin-bottom:3px;">Seri berikutnya</div>
+          <div style="font-size:0.82rem;color:var(--text3);">Melanjutkan penelusuran sejarah penebusan dari era Hakim-hakim sampai kegenapan di dalam Kristus. Ekosistem untuk buku-buku berikutnya sedang dalam pengembangan.</div>
         </div>
       </div>
     </div>
-    <div class="panel-note">
-      <p>Ini adalah pintu yang berbeda dari semua tools lain. Tidak ada yang perlu dipahami di sini — hanya sesuatu yang perlu dijawab dengan jujur.</p>
-    </div>
-  </div>
+  </section>
 
-</div>
+  <!-- ── FOOTER ── -->
+  <footer class="eco-footer">
+    <p class="eco-footer-verse">
+      "Pada hari itu juga TUHAN mengadakan perjanjian dengan Abram..."
+      <cite>Kejadian 15:18</cite>
+    </p>
+    <p class="eco-footer-text">
+      Ekosistem Digital &middot; <em>Pertemuan yang Terlupakan</em> &middot; Buku 2 History of Redemption<br>
+      Abraham Park &middot; Maret 2026
+    </p>
+    <div class="eco-footer-grid">
+      <a class="footer-tool-link" href="pusat-sejarah-penebusan.html">🕊️ Pusat Sejarah Penebusan</a>
+      <a class="footer-tool-link" href="reading-companion.html">📖 Reading Companion</a>
+      <a class="footer-tool-link" href="kalkulator-692-tahun.html">🔢 Kalkulator 692</a>
+      <a class="footer-tool-link" href="perjanjian-suluh-genesis15.html">🔥 Perjanjian Suluh</a>
+      <a class="footer-tool-link" href="timeline-suluh-kanaan.html">📜 Timeline</a>
+      <a class="footer-tool-link" href="empat-generasi-iman.html">👤 Empat Generasi</a>
+      <a class="footer-tool-link" href="42-camps.html">⛺ 42 Perkemahan</a>
+      <a class="footer-tool-link" href="cermin-setelah-buku.html">🪞 Cermin</a>
+    </div>
+    <div class="status-legend">
+      <span class="legend-item">
+        <span class="legend-dot" style="background:#4caf82; box-shadow:0 0 5px rgba(76,175,130,0.6);"></span> Siap
+      </span>
+      <span class="legend-item">
+        <span class="legend-dot" style="background:#C9A84C;"></span> Dalam progress
+      </span>
+      <span class="legend-item">
+        <span class="legend-dot" style="background:#7a6a50;"></span> Segera hadir
+      </span>
+    </div>
+    <p class="eco-footer-meta">EKOSISTEM DIGITAL &middot; BUKU 2 &middot; HISTORY OF REDEMPTION</p>
+  </footer>
 
-<!-- ALL TOOLS -->
-<section class="all-tools">
-  <div class="all-tools-inner">
-    <div class="section-title">Semua Tools dalam Ekosistem Ini</div>
-    <div class="all-grid">
-      <div class="mini-card" onclick="go('covenant-of-the-torch.html')">
-        <div class="mini-icon">🔥</div>
-        <div class="mini-name">Perjanjian Obor</div>
-        <div class="mini-desc">Visualisasi Kejadian 15 — satu janji, 692 tahun</div>
-      </div>
-      <div class="mini-card" onclick="go('reading-journey.html')">
-        <div class="mini-icon">🗺️</div>
-        <div class="mini-name">Reading Companion</div>
-        <div class="mini-desc">Pendamping bab per bab buku Park</div>
-      </div>
-      <div class="mini-card" onclick="go('42-camps.html')">
-        <div class="mini-icon">🏕️</div>
-        <div class="mini-name">42 Kemah</div>
-        <div class="mini-desc">Peta interaktif perjalanan padang gurun</div>
-      </div>
-      <div class="mini-card" onclick="go('four-generations.html')">
-        <div class="mini-icon">⧖</div>
-        <div class="mini-name">Empat Generasi</div>
-        <div class="mini-desc">Timeline Abraham → Ishak → Yakub → Yusuf</div>
-      </div>
-      <div class="mini-card" onclick="go('forgotten-encounter.html')">
-        <div class="mini-icon">✦</div>
-        <div class="mini-name">The Forgotten Encounter</div>
-        <div class="mini-desc">Satu pertanyaan yang tidak bisa dijawab dengan teologi</div>
-      </div>
-      <div class="mini-card" onclick="go('jacob-twelve-sons.html')">
-        <div class="mini-icon">🌿</div>
-        <div class="mini-name">12 Anak Yakub</div>
-        <div class="mini-desc">Dari 12 anak jadi 12 suku — warisan yang membentuk Israel</div>
-      </div>
-      <div class="mini-card" onclick="go('part1-theology-diagram.html')">
-        <div class="mini-icon">✝</div>
-        <div class="mini-name">Struktur Teologi Bagian 1</div>
-        <div class="mini-desc">Diagram interaktif — 7 ucapan salib & 3 perjanjian</div>
-      </div>
-      <div class="mini-card" onclick="go('ten-plagues.html')">
-        <div class="mini-icon">⚡</div>
-        <div class="mini-name">Sepuluh Tulah</div>
-        <div class="mini-desc">Bab 12 · 1446 SM — setiap tulah vs dewa Mesir</div>
-      </div>
-    </div>
-    <div class="verse-footer">
-      <div class="verse-text">"Allah mendengar rintihan mereka;<br>Allah mengingat perjanjian-Nya."</div>
-      <div class="verse-ref">Keluaran 2:24</div>
-    </div>
-  </div>
-</section>
+</main>
 
 <script>
-function selectPersona(id) {
-  document.querySelectorAll('.persona-card').forEach(c => c.classList.remove('active'));
-  document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('on'));
-  document.getElementById('card-' + id).classList.add('active');
-  const panel = document.getElementById('panel-' + id);
-  panel.classList.add('on');
-  setTimeout(() => {
-    panel.scrollIntoView({ behavior:'smooth', block:'start' });
-  }, 80);
+/* ── PERSONA TABS ── */
+function switchPanel(key) {
+  const keys = ['belum','sedang','selesai'];
+  // Update tabs
+  document.querySelectorAll('.ptab').forEach((t, i) => {
+    const active = keys[i] === key;
+    t.classList.toggle('active', active);
+    t.setAttribute('aria-selected', active);
+  });
+  // Update panels
+  document.querySelectorAll('.persona-panel').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('panel-' + key);
+  if (target) target.classList.add('active');
+  // Simpan postur
+  try { localStorage.setItem('buku2-persona', key); } catch(e) {}
 }
-function go(url) { window.location.href = url; }
+
+/* ── RESTORE PERSONA TERSIMPAN ── */
+(function() {
+  try {
+    const saved = localStorage.getItem('buku2-persona');
+    if (saved && ['belum','sedang','selesai'].includes(saved)) {
+      switchPanel(saved);
+    }
+  } catch(e) {}
+})();
+
+/* ── BACA PROGRESS DARI SEMUA TOOL (localStorage aggregator) ── */
+(function() {
+  // Keys yang dipakai oleh tools lain untuk menandai progress
+  const progressKeys = {
+    'buku2-rc-progress':       'Reading Companion',
+    'buku2-kalk-complete':     'Kalkulator 692',
+    'buku2-genesis15-visited': 'Perjanjian Suluh',
+    'buku2-timeline-visited':  'Timeline',
+    'buku2-camps-visited':     '42 Perkemahan',
+    'buku2-generasi-visited':  'Empat Generasi',
+    'buku2-cermin-complete':   'Cermin',
+  };
+  // Jika pengguna sudah punya progress di beberapa tool,
+  // dan belum memilih persona, sarankan panel B atau C
+  try {
+    const saved = localStorage.getItem('buku2-persona');
+    if (!saved) {
+      let count = 0;
+      Object.keys(progressKeys).forEach(k => { if (localStorage.getItem(k)) count++; });
+      if (count >= 3) switchPanel('selesai');
+      else if (count >= 1) switchPanel('sedang');
+    }
+  } catch(e) {}
+})();
 </script>
+
 </body>
 </html>

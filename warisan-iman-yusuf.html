@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warisan Iman Yusuf</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Cinzel:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C9A84C;--gold-l:#E8C97A;
+  --dark:#0E0B05;--dark2:#181008;--dark3:#201408;--dark4:#2A1C0C;
+  --pg:#FBF5E6;--pg2:#F0E6C8;--st:#8B7355;--st2:#BFA880;
+  --c1:#3D7A68;--c1l:#6DB5A0;--c1d:rgba(61,122,104,.13);
+  --c2:#52458A;--c2l:#9585CC;--c2d:rgba(82,69,138,.13);
+  --c3:#7A4A18;--c3l:#D4935A;--c3d:rgba(122,74,24,.13);
+  --c4:#1A527A;--c4l:#52A8CC;--c4d:rgba(26,82,122,.13);
+  --c5:#6A3858;--c5l:#B07898;--c5d:rgba(106,56,88,.13);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--dark);color:var(--pg);min-height:100vh;}
+
+/* HERO */
+.hero{min-height:96vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:56px 24px 40px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 50%,rgba(201,168,76,.06) 0%,transparent 70%);pointer-events:none;}
+.eyebrow{font-family:'Cinzel',serif;font-size:9px;letter-spacing:5px;color:var(--gold);text-transform:uppercase;margin-bottom:18px;opacity:.75;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,6vw,54px);font-weight:300;line-height:1.1;}
+.hero h1 em{font-style:italic;color:var(--gold-l);}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(13px,2.2vw,18px);color:var(--st2);margin-top:8px;}
+.hero-verse{font-family:'Cormorant Garamond',serif;font-size:14px;font-style:italic;color:var(--st2);max-width:440px;margin:18px auto 0;line-height:1.7;}
+.hero-pills{display:flex;gap:9px;justify-content:center;margin-top:26px;flex-wrap:wrap;}
+.pill{padding:6px 13px;border-radius:2px;font-family:'Cinzel',serif;font-size:9px;letter-spacing:1.5px;cursor:pointer;transition:all .2s;border:1px solid transparent;display:flex;align-items:center;gap:6px;}
+.pill:hover{filter:brightness(1.3);transform:translateY(-1px);}
+.pd{width:5px;height:5px;border-radius:50%;}
+.p1{background:var(--c1d);border-color:rgba(61,122,104,.4);color:var(--c1l);}.p1 .pd{background:var(--c1l);}
+.p2{background:var(--c2d);border-color:rgba(82,69,138,.4);color:var(--c2l);}.p2 .pd{background:var(--c2l);}
+.p3{background:var(--c3d);border-color:rgba(122,74,24,.4);color:var(--c3l);}.p3 .pd{background:var(--c3l);}
+.p4{background:var(--c4d);border-color:rgba(26,82,122,.4);color:var(--c4l);}.p4 .pd{background:var(--c4l);}
+.p5{background:var(--c5d);border-color:rgba(106,56,88,.4);color:var(--c5l);}.p5 .pd{background:var(--c5l);}
+.scroll-hint{margin-top:32px;color:var(--st);font-size:10px;letter-spacing:2px;animation:bob 2.2s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(5px);}}
+
+/* OVERVIEW */
+.ov-wrap{max-width:960px;margin:0 auto;padding:48px 24px 0;}
+.ov-title{font-family:'Cinzel',serif;font-size:9px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;text-align:center;margin-bottom:20px;opacity:.6;}
+.ov-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;}
+.ov{border-radius:3px;padding:14px 10px;text-align:center;cursor:pointer;transition:all .2s;border:1px solid transparent;}
+.ov:hover{filter:brightness(1.2);transform:translateY(-2px);}
+.ov1{background:var(--c1d);border-color:rgba(61,122,104,.22);}
+.ov2{background:var(--c2d);border-color:rgba(82,69,138,.22);}
+.ov3{background:var(--c3d);border-color:rgba(122,74,24,.22);}
+.ov4{background:var(--c4d);border-color:rgba(26,82,122,.22);}
+.ov5{background:var(--c5d);border-color:rgba(106,56,88,.22);}
+.ov-n{font-family:'Cinzel',serif;font-size:20px;font-weight:700;line-height:1;margin-bottom:5px;}
+.ov1 .ov-n{color:var(--c1l);}.ov2 .ov-n{color:var(--c2l);}
+.ov3 .ov-n{color:var(--c3l);}.ov4 .ov-n{color:var(--c4l);}.ov5 .ov-n{color:var(--c5l);}
+.ov-lbl{font-size:10px;color:var(--st2);line-height:1.35;}
+
+/* SECTION */
+.sec{max-width:960px;margin:60px auto 0;padding:0 24px;}
+.sec-head{display:flex;align-items:flex-start;gap:18px;padding-bottom:18px;margin-bottom:24px;border-bottom:1px solid rgba(255,255,255,.05);}
+.badge{width:56px;height:56px;border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;}
+.badge .bn{font-family:'Cinzel',serif;font-size:20px;font-weight:700;line-height:1;}
+.badge .bs{font-size:9px;opacity:.65;margin-top:1px;}
+.bg1{background:var(--c1d);border:1.5px solid var(--c1);color:var(--c1l);}
+.bg2{background:var(--c2d);border:1.5px solid var(--c2);color:var(--c2l);}
+.bg3{background:var(--c3d);border:1.5px solid var(--c3);color:var(--c3l);}
+.bg4{background:var(--c4d);border:1.5px solid var(--c4);color:var(--c4l);}
+.bg5{background:var(--c5d);border:1.5px solid var(--c5);color:var(--c5l);}
+.sec-tb .cat{font-family:'Cinzel',serif;font-size:8px;letter-spacing:3px;text-transform:uppercase;margin-bottom:4px;opacity:.7;}
+.c1t{color:var(--c1l);}.c2t{color:var(--c2l);}.c3t{color:var(--c3l);}.c4t{color:var(--c4l);}.c5t{color:var(--c5l);}
+.sec-tb h2{font-family:'Cormorant Garamond',serif;font-size:clamp(17px,2.8vw,24px);font-weight:600;color:var(--pg);line-height:1.25;}
+.sec-tb .ref{font-size:11px;color:var(--st);margin-top:3px;}
+
+/* BODY GRID */
+.bdy{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.bdy.w1{grid-template-columns:1fr;}
+.bdy.w3{grid-template-columns:1fr 1fr 1fr;}
+
+/* CARD */
+.card{background:var(--dark3);border-radius:3px;padding:18px;border:1px solid rgba(255,255,255,.05);}
+.clbl{font-family:'Cinzel',serif;font-size:8px;letter-spacing:3px;text-transform:uppercase;margin-bottom:9px;opacity:.6;}
+.card p{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:300;line-height:1.75;color:var(--pg);margin-bottom:8px;}
+.card p:last-child{margin-bottom:0;}
+.card p em{color:var(--gold-l);font-style:italic;}
+
+/* SCRIPTURE */
+.sc{border-radius:0 2px 2px 0;padding:11px 14px;margin:10px 0;}
+.sc .r{font-family:'Cinzel',serif;font-size:8px;letter-spacing:2px;display:block;margin-bottom:6px;opacity:.8;}
+.sc p{font-style:italic;color:var(--pg2);font-size:13px!important;margin-bottom:0!important;line-height:1.6!important;}
+.sc1{background:rgba(61,122,104,.07);border-left:2px solid var(--c1);}.sc1 .r{color:var(--c1l);}
+.sc2{background:rgba(82,69,138,.07);border-left:2px solid var(--c2);}.sc2 .r{color:var(--c2l);}
+.sc3{background:rgba(122,74,24,.07);border-left:2px solid var(--c3);}.sc3 .r{color:var(--c3l);}
+.sc4{background:rgba(26,82,122,.07);border-left:2px solid var(--c4);}.sc4 .r{color:var(--c4l);}
+.sc5{background:rgba(106,56,88,.07);border-left:2px solid var(--c5);}.sc5 .r{color:var(--c5l);}
+
+/* HBOX */
+.hb{background:rgba(255,255,255,.025);border:1px solid rgba(201,168,76,.13);border-radius:2px;padding:11px 15px;margin:10px 0;}
+.hb .hl{font-family:'Cinzel',serif;font-size:8px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:5px;opacity:.65;}
+.hb p{font-size:13px!important;color:var(--pg2)!important;line-height:1.65!important;margin-bottom:0!important;}
+
+/* PELAYANAN TIMELINE */
+.pt{display:flex;flex-direction:column;gap:10px;}
+.pti{display:flex;gap:11px;align-items:flex-start;}
+.ptd{width:7px;height:7px;border-radius:50%;background:var(--c1);flex-shrink:0;margin-top:5px;}
+.pth{font-family:'Cinzel',serif;font-size:9px;letter-spacing:1px;color:var(--c1l);margin-bottom:2px;}
+.ptx{font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--pg);line-height:1.5;}
+.ptr{font-size:10px;color:var(--st);}
+
+/* SILSILAH */
+.tree{padding:10px 0;}
+.tr{display:flex;justify-content:center;gap:8px;margin-bottom:5px;}
+.tn{padding:6px 10px;border-radius:2px;font-family:'Cinzel',serif;font-size:9px;letter-spacing:.5px;text-align:center;min-width:76px;}
+.tn.anc{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:var(--st2);}
+.tn.yus{background:rgba(82,69,138,.18);border:1px solid var(--c2);color:var(--c2l);}
+.tn.yeh{background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.3);color:var(--gold-l);}
+.tn.sub{background:transparent;border:1px dashed rgba(82,69,138,.3);color:var(--c2);font-size:8px;}
+.tc{width:1px;height:11px;background:rgba(255,255,255,.09);margin:0 auto;}
+.tlbl{font-size:9px;color:var(--st);text-align:center;margin-top:5px;font-style:italic;}
+
+/* IBRANI CHAIN */
+.ic{display:flex;flex-direction:column;gap:5px;}
+.ici{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:2px;border:1px solid rgba(122,74,24,.14);background:rgba(122,74,24,.04);}
+.ici.hi{border-color:rgba(122,74,24,.4);background:rgba(122,74,24,.1);}
+.icv{font-family:'Cinzel',serif;font-size:9px;letter-spacing:1px;color:var(--c3l);flex-shrink:0;width:32px;}
+.icn{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;color:var(--pg);flex:1;}
+.ico{font-size:10px;color:var(--st2);}
+.ici.hi .icn{color:var(--c3l);}
+
+/* BERKAT COMPARE */
+.bc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0;}
+.bcc{border-radius:2px;padding:13px;text-align:center;}
+.bcy{background:rgba(26,82,122,.07);border:1px solid rgba(26,82,122,.22);}
+.bcm{background:rgba(26,82,122,.12);border:1px solid rgba(26,82,122,.38);}
+.bcw{font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;color:var(--c4l);margin-bottom:5px;}
+.bcr{font-size:10px;color:var(--st);margin-bottom:7px;}
+.bcwd{font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic;color:var(--c4l);margin-bottom:3px;}
+.bch{font-size:15px;direction:rtl;color:var(--gold);margin-bottom:5px;}
+.bcd{font-size:11px;color:var(--pg2);line-height:1.4;}
+
+/* HEBREW */
+.hv{text-align:center;padding:14px 8px;}
+.hb2{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;line-height:1;direction:rtl;margin-bottom:6px;}
+.ht{font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;margin-bottom:10px;}
+.hm{font-size:12px;color:var(--pg2);font-family:'Cormorant Garamond',serif;font-style:italic;line-height:1.5;}
+
+/* TANDA 3 */
+.db{padding:10px;text-align:center;}
+.dbr{display:flex;justify-content:center;align-items:center;gap:9px;margin:8px 0;flex-wrap:wrap;}
+.dbs{padding:7px 13px;border-radius:2px;font-family:'Cinzel',serif;font-size:9px;letter-spacing:1px;background:rgba(106,56,88,.14);border:1px solid rgba(106,56,88,.35);color:var(--c5l);}
+.dbp{color:var(--gold);opacity:.5;font-size:16px;}
+.dbe{font-family:'Cormorant Garamond',serif;font-size:13px;font-style:italic;color:var(--pg2);text-align:center;margin-top:4px;line-height:1.5;}
+
+/* JUBAH SVG wrap */
+.jubah-wrap{display:flex;justify-content:center;padding:10px 0 4px;}
+
+/* DIVIDER */
+.dv{display:flex;align-items:center;gap:10px;max-width:960px;margin:0 auto;padding:0 24px;}
+.dv::before,.dv::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(201,168,76,.18),transparent);}
+.dg{width:6px;height:6px;background:var(--gold);transform:rotate(45deg);opacity:.45;flex-shrink:0;}
+
+/* SYNTHESIS */
+.syn{max-width:960px;margin:60px auto 0;padding:0 24px 80px;}
+.synbox{background:linear-gradient(135deg,rgba(201,168,76,.08),rgba(201,168,76,.03));border:1px solid rgba(201,168,76,.26);border-radius:4px;padding:32px;text-align:center;}
+.synbox h3{font-family:'Cormorant Garamond',serif;font-size:clamp(17px,3vw,24px);font-weight:300;color:var(--gold-l);margin-bottom:14px;}
+.synbox p{font-family:'Cormorant Garamond',serif;font-size:15px;line-height:1.8;color:var(--pg);max-width:620px;margin:0 auto 10px;}
+.sps{display:flex;justify-content:center;gap:9px;margin:18px 0;flex-wrap:wrap;}
+.sp{padding:7px 14px;border-radius:2px;font-family:'Cinzel',serif;font-size:9px;letter-spacing:1px;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.sp .sn{font-size:13px;font-weight:700;}
+.sp1{background:var(--c1d);border:1px solid rgba(61,122,104,.3);color:var(--c1l);}
+.sp2{background:var(--c2d);border:1px solid rgba(82,69,138,.3);color:var(--c2l);}
+.sp3{background:var(--c3d);border:1px solid rgba(122,74,24,.3);color:var(--c3l);}
+.sp4{background:var(--c4d);border:1px solid rgba(26,82,122,.3);color:var(--c4l);}
+.sp5{background:var(--c5d);border:1px solid rgba(106,56,88,.3);color:var(--c5l);}
+
+/* STICKY */
+.snav{position:fixed;top:50%;right:16px;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:100;}
+.sd{width:9px;height:9px;border-radius:50%;border:1.5px solid rgba(255,255,255,.14);cursor:pointer;transition:all .2s;}
+.sd.d1:hover,.sd.d1.on{background:var(--c1);border-color:var(--c1);}
+.sd.d2:hover,.sd.d2.on{background:var(--c2);border-color:var(--c2);}
+.sd.d3:hover,.sd.d3.on{background:var(--c3);border-color:var(--c3);}
+.sd.d4:hover,.sd.d4.on{background:var(--c4);border-color:var(--c4);}
+.sd.d5:hover,.sd.d5.on{background:var(--c5);border-color:var(--c5);}
+
+@media(max-width:640px){
+  .bdy{grid-template-columns:1fr!important;}
+  .ov-grid{grid-template-columns:repeat(3,1fr);}
+  .bc{grid-template-columns:1fr;}
+  .snav{display:none;}
+}
+</style>
+</head>
+<body>
+
+<nav class="snav">
+  <div class="sd d1" onclick="go('b1')"></div>
+  <div class="sd d2" onclick="go('b2')"></div>
+  <div class="sd d3" onclick="go('b3')"></div>
+  <div class="sd d4" onclick="go('b4')"></div>
+  <div class="sd d5" onclick="go('b5')"></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="eyebrow">Bab 16 Tengah · 1 Tawarikh 5:1–2 · Park Yoon-sik</div>
+  <h1>Warisan Iman <em>Yusuf</em></h1>
+  <div class="hero-sub">Lima Bukti bahwa Yusuf adalah Keturunan Keempat Pewaris Iman Perjanjian</div>
+  <p class="hero-verse">"Hak sulung itu ada pada Yusuf."<br>— 1 Tawarikh 5:2</p>
+  <div class="hero-pills">
+    <div class="pill p1" onclick="go('b1')"><div class="pd"></div>① Pelayan Sejati</div>
+    <div class="pill p2" onclick="go('b2')"><div class="pd"></div>② Hak Sulung Dialihkan</div>
+    <div class="pill p3" onclick="go('b3')"><div class="pd"></div>③ Satu-satunya di Ibrani 11</div>
+    <div class="pill p4" onclick="go('b4')"><div class="pd"></div>④ Berkat Nāzir</div>
+    <div class="pill p5" onclick="go('b5')"><div class="pd"></div>⑤ Tiga Tanda Konkret</div>
+  </div>
+  <div class="scroll-hint">↓ &nbsp; gulir untuk menjelajahi</div>
+</section>
+
+<!-- OVERVIEW -->
+<div class="ov-wrap">
+  <div class="ov-title">Lima Bukti — Pandangan Sekilas</div>
+  <div class="ov-grid">
+    <div class="ov ov1" onclick="go('b1')"><div class="ov-n">①</div><div class="ov-lbl">Pelayan Sejati<br><span style="opacity:.55;font-size:9px;">Karakter Anak Sulung</span></div></div>
+    <div class="ov ov2" onclick="go('b2')"><div class="ov-n">②</div><div class="ov-lbl">Hak Sulung Dialihkan<br><span style="opacity:.55;font-size:9px;">1 Taw 5:1–2</span></div></div>
+    <div class="ov ov3" onclick="go('b3')"><div class="ov-n">③</div><div class="ov-lbl">Satu-satunya di Ibrani 11<br><span style="opacity:.55;font-size:9px;">Aula Ketenaran Iman</span></div></div>
+    <div class="ov ov4" onclick="go('b4')"><div class="ov-n">④</div><div class="ov-lbl">Berkat Nāzir<br><span style="opacity:.55;font-size:9px;">Yakub &amp; Musa Paralel</span></div></div>
+    <div class="ov ov5" onclick="go('b5')"><div class="ov-n">⑤</div><div class="ov-lbl">Tiga Tanda Konkret<br><span style="opacity:.55;font-size:9px;">Jubah · Nama · 2×</span></div></div>
+  </div>
+</div>
+
+<!-- ══════════════ BUKTI 1 ══════════════ -->
+<section id="b1" class="sec">
+  <div class="sec-head">
+    <div class="badge bg1"><div class="bn">①</div><div class="bs">BUKTI</div></div>
+    <div class="sec-tb">
+      <div class="cat c1t">Karakter Anak Sulung Sejati</div>
+      <h2>Yusuf adalah Orang Abdi — Pelayan Sejati</h2>
+      <div class="ref">Matius 20:26–28 · Kejadian 37:13 · 45:11 · 50:19–23</div>
+    </div>
+  </div>
+  <div class="bdy">
+    <div class="card">
+      <div class="clbl c1t">Prinsip: Siapa Anak Sulung Sejati?</div>
+      <p>Yesus mendefinisikan kebesaran: <em>"Siapa yang ingin menjadi yang terbesar, hendaklah ia menjadi pelayanmu"</em> (Mat 20:26). Anak sulung sejati bukan yang dilayani, melainkan yang melayani.</p>
+      <div class="sc sc1">
+        <span class="r">Matius 20:28</span>
+        <p>"Anak Manusia datang bukan untuk dilayani, melainkan untuk melayani dan untuk memberikan nyawa-Nya menjadi tebusan bagi banyak orang."</p>
+      </div>
+      <p>Yesus mencuci kaki murid-murid-Nya — termasuk Yudas yang hendak mengkhianati-Nya — di malam Ia ditangkap. Inilah teladan anak sulung sejati (Yoh 13:4–11).</p>
+    </div>
+    <div class="card">
+      <div class="clbl c1t">Kehidupan Yusuf sebagai Bukti Nyata</div>
+      <div class="pt">
+        <div class="pti"><div class="ptd"></div><div><div class="pth">Masa Remaja</div><div class="ptx">Rela menempuh 100 km dari Hebron ke Sikhem saat ayahnya mengutusnya — padahal tahu saudara-saudaranya membencinya.</div><div class="ptr">Kejadian 37:13</div></div></div>
+        <div class="pti"><div class="ptd"></div><div><div class="pth">Sebagai Mangkubumi Mesir</div><div class="ptx">Memelihara Yakub, ayahnya, dengan setia. Menampung seluruh keluarga di tanah Gosyen terbaik.</div><div class="ptr">Kejadian 45:11 · 47:11</div></div></div>
+        <div class="pti"><div class="ptd"></div><div><div class="pth">Setelah Yakub Mati</div><div class="ptx">Mengampuni semua kakak yang menjualnya. Menyediakan harta bagi mereka dan keturunan-keturunan mereka hingga akhir hayat.</div><div class="ptr">Kejadian 50:19–23</div></div></div>
+      </div>
+      <div class="hb" style="margin-top:10px;">
+        <span class="hl">Kesimpulan Bukti ①</span>
+        <p>Dari 12 anak Yakub, hanya Yusuf yang menjalani pola hidup pelayanan konsisten — dari remaja hingga usia 110 tahun. Karakter yang sama dengan Yesus Kristus.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="dv"><div class="dg"></div></div>
+
+<!-- ══════════════ BUKTI 2 ══════════════ -->
+<section id="b2" class="sec">
+  <div class="sec-head">
+    <div class="badge bg2"><div class="bn">②</div><div class="bs">BUKTI</div></div>
+    <div class="sec-tb">
+      <div class="cat c2t">Pengakuan Tekstual Paling Eksplisit</div>
+      <h2>Hak Sulung Ada pada Yusuf — Tidak Tercatat dalam Silsilah</h2>
+      <div class="ref">1 Tawarikh 5:1–2 · Kejadian 48:5–6 · Ulangan 21:15–17</div>
+    </div>
+  </div>
+  <div class="bdy">
+    <div class="card">
+      <div class="clbl c2t">Pernyataan Paling Langsung di Seluruh Alkitab</div>
+      <div class="sc sc2">
+        <span class="r">1 Tawarikh 5:1–2</span>
+        <p>"...karena ia telah melanggar kesucian petiduran ayahnya, maka hak kesulungannya diberikan kepada keturunan dari Yusuf... sekalipun tidak tercatat dalam silsilah sebagai anak sulung. Memang Yehudalah yang melebihi saudara-saudaranya... tetapi hak sulung itu ada pada Yusuf."</p>
+      </div>
+      <p>Ini bukan tafsiran — ini pernyataan langsung kitab suci. Tapi kalau hak sulung Yusuf, mengapa Yesus datang melalui silsilah Yehuda?</p>
+      <div class="hb">
+        <span class="hl">Dua Fungsi Berbeda dalam Satu Rencana</span>
+        <p><strong>Yehuda</strong> = jalur silsilah jasmani menuju Yesus (Mat 1:2–3)<br><strong>Yusuf</strong> = pewaris hak sulung dan iman perjanjian<br>Bukan kontradiksi — dua dimensi berbeda dari pemeliharaan Allah.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="clbl c2t">Mengapa Tidak Tercatat? — Paradoks yang Dijelaskan</div>
+      <div class="tree">
+        <div class="tr"><div class="tn anc">Yakub</div></div>
+        <div class="tc"></div>
+        <div class="tr">
+          <div class="tn yeh">Yehuda<br><span style="font-size:8px;opacity:.7;">silsilah → Yesus</span></div>
+          <div style="width:16px;"></div>
+          <div class="tn yus">Yusuf<br><span style="font-size:8px;opacity:.7;">hak sulung</span></div>
+        </div>
+        <div class="tc"></div>
+        <div class="tr"><div class="tn sub">Efraim + Manasye<br>diangkat jadi anak Yakub<br>→ berkat dua kali lipat</div></div>
+        <div class="tlbl">Yusuf "menghilang" dari silsilah sebagai satu suku<br>karena hadir melalui DUA suku — justru tanda berkat ganda!</div>
+      </div>
+      <div class="sc sc2">
+        <span class="r">Kejadian 48:5–6 — Yakub mengangkat cucu-cucunya</span>
+        <p>"Akulah yang empunya Efraim dan Manasye sama seperti Ruben dan Simeon." Dengan ini, Yakub memberi Yusuf 2 bagian warisan — persis hak anak sulung menurut Ulangan 21:17.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="dv"><div class="dg"></div></div>
+
+<!-- ══════════════ BUKTI 3 ══════════════ -->
+<section id="b3" class="sec">
+  <div class="sec-head">
+    <div class="badge bg3"><div class="bn">③</div><div class="bs">BUKTI</div></div>
+    <div class="sec-tb">
+      <div class="cat c3t">Bukti Struktural Kitab Suci</div>
+      <h2>Satu-satunya Anak Yakub yang Masuk "Aula Iman" Ibrani 11</h2>
+      <div class="ref">Ibrani 11:22 · Struktur Kitab Kejadian pasal 12–50</div>
+    </div>
+  </div>
+  <div class="bdy">
+    <div class="card">
+      <div class="clbl c3t">Urutan di Ibrani 11 — Bukan Kebetulan</div>
+      <p>Ibrani 11 adalah daftar selektif yang dipilih Roh Kudus — mereka yang hidupnya menjadi teladan iman dalam sejarah penebusan.</p>
+      <div class="ic">
+        <div class="ici"><div class="icv">Ay.8</div><div class="icn">Abraham</div><div class="ico">meninggalkan kampung halaman</div></div>
+        <div class="ici"><div class="icv">Ay.20</div><div class="icn">Ishak</div><div class="ico">memberkati dengan iman</div></div>
+        <div class="ici"><div class="icv">Ay.21</div><div class="icn">Yakub</div><div class="ico">memberkati kedua anak Yusuf</div></div>
+        <div class="ici hi"><div class="icv">Ay.22</div><div class="icn">Yusuf ✦</div><div class="ico">pesan Eksodus &amp; tulang-tulangnya</div></div>
+      </div>
+      <div class="sc sc3" style="margin-top:10px;">
+        <span class="r">Ibrani 11:22 — Yang dipilih dari ribuan prestasi Yusuf</span>
+        <p>"Karena iman maka Yusuf menjelang matinya memberitakan tentang keluarnya orang-orang Israel dan memberi pesan tentang tulang-tulangnya."</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="clbl c3t">Dua Lapisan Signifikansi</div>
+      <div class="hb">
+        <span class="hl">Lapisan 1 — Dari 12 Anak Yakub, Hanya Yusuf</span>
+        <p>Ruben, Simeon, Lewi, Yehuda, Isakhar, Zebulon, Dan, Naftali, Gad, Asyer, Benyamin — tidak satu pun masuk Ibrani 11. Hanya Yusuf yang mengikuti Abraham → Ishak → Yakub dalam urutan keempat. Ini konfirmasi dari penulis ilham ilahi sendiri.</p>
+      </div>
+      <div class="hb">
+        <span class="hl">Lapisan 2 — Struktur Kitab Kejadian</span>
+        <p>Kejadian pasal 12–50 merekam tepat <strong>4 bapa leluhur</strong>: Abraham (ps.12–25), Ishak (ps.25–27), Yakub (ps.28–36), Yusuf (ps.37–50). Bukan 12, bukan 15 — tepat 4. Struktur kanon sendiri sudah membuktikannya.</p>
+      </div>
+      <p>Dari semua prestasi Yusuf — tafsir mimpi Firaun, memimpin Mesir, memaafkan saudara-saudara — penulis Ibrani hanya memilih <em>satu hal</em>: pesan tentang tulang-tulangnya. Iman yang melampaui kematian.</p>
+    </div>
+  </div>
+</section>
+
+<div class="dv"><div class="dg"></div></div>
+
+<!-- ══════════════ BUKTI 4 ══════════════ -->
+<section id="b4" class="sec">
+  <div class="sec-head">
+    <div class="badge bg4"><div class="bn">④</div><div class="bs">BUKTI</div></div>
+    <div class="sec-tb">
+      <div class="cat c4t">Bukti Linguistis — Dua Berkat Paralel</div>
+      <h2>Berkat Tertinggi dari Yakub dan Musa: kata נָזִיר (nāzir)</h2>
+      <div class="ref">Kejadian 49:26 · Ulangan 33:16 · Bilangan 6:1–21 · LXX ἡγούμενος</div>
+    </div>
+  </div>
+  <div class="bdy">
+    <div class="card">
+      <div class="clbl c4t">Dua Berkat Paralel Identik</div>
+      <div class="bc">
+        <div class="bcc bcy">
+          <div class="bcw">YAKUB</div>
+          <div class="bcr">Kejadian 49:26</div>
+          <div class="bcwd">"teristimewa"</div>
+          <div class="bcd">di antara saudara-saudaranya — kepala orang yang teristimewa</div>
+        </div>
+        <div class="bcc bcm">
+          <div class="bcw">MUSA</div>
+          <div class="bcr">Ulangan 33:16</div>
+          <div class="bcwd">"teristimewa"</div>
+          <div class="bcd">di antara saudara-saudaranya — berkat kekal yang terus berlanjut</div>
+        </div>
+      </div>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:13px;color:var(--st2);font-style:italic;margin-top:8px;">Yakub dan Musa — dua tokoh, dua zaman, dua konteks berbeda — memberikan berkat <em>paralel identik</em> kepada Yusuf. Ini bukan kebetulan redaksional.</p>
+      <div class="sc sc4" style="margin-top:10px;">
+        <span class="r">Yosua 17:14,17 — Penggenapan historis berkat ini</span>
+        <p>Suku Efraim dan Manasye menerima bagian tanah terbesar dan terbanyak. Berkat Yakub dan Musa digenapi secara konkret dalam pembagian warisan Kanaan.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="clbl c4t">Bobot Kata: נָזִיר (nāzir)</div>
+      <div class="hv">
+        <div class="hb2" style="color:var(--c4l);">נָזִיר</div>
+        <div class="ht" style="color:var(--c4l);">NĀZIR</div>
+        <div class="hm">"yang dikhususkan / dikuduskan / dipisahkan untuk Allah"</div>
+      </div>
+      <div class="hb" style="margin-top:10px;">
+        <span class="hl">Tiga Penggunaan Kata yang Sama dalam Alkitab</span>
+        <p><strong>① Bilangan 6:1–21</strong> — kata dasar "orang nazir" yang dikuduskan khusus untuk Allah<br><strong>② New Living Translation</strong> — menerjemahkan sebagai <em>prince</em> (pangeran/pemimpin)<br><strong>③ LXX (Septuaginta)</strong> — ἡγούμενος (pemimpin) atau δοξαστός (yang dimuliakan)</p>
+      </div>
+      <p>Park menyimpulkan: <em>Yusuf adalah nāzir di antara saudara-saudaranya berarti ia hebat dan unggul — sebagai anak sulung sejati ia akan berkuasa atas mereka.</em></p>
+    </div>
+  </div>
+</section>
+
+<div class="dv"><div class="dg"></div></div>
+
+<!-- ══════════════ BUKTI 5 ══════════════ -->
+<section id="b5" class="sec">
+  <div class="sec-head">
+    <div class="badge bg5"><div class="bn">⑤</div><div class="bs">BUKTI</div></div>
+    <div class="sec-tb">
+      <div class="cat c5t">Tiga Tanda Kesulungan yang Konkret dan Historis</div>
+      <h2>Jubah Maha Indah, Nama Zafnat-Paaneah &amp; Berkat Dua Kali Lipat</h2>
+      <div class="ref">Kejadian 37:3 · 41:45 · 48:5–6 · Ulangan 21:15–17</div>
+    </div>
+  </div>
+  <div class="bdy w3">
+    <div class="card" style="border-color:rgba(106,56,88,.18);">
+      <div class="clbl c5t">Tanda ① — Jubah Maha Indah</div>
+      <div class="jubah-wrap">
+        <svg width="72" height="96" viewBox="0 0 72 96">
+          <defs>
+            <linearGradient id="jg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#B07898" stop-opacity=".9"/>
+              <stop offset="33%" stop-color="#C9A84C" stop-opacity=".85"/>
+              <stop offset="66%" stop-color="#6DB5A0" stop-opacity=".8"/>
+              <stop offset="100%" stop-color="#9585CC" stop-opacity=".9"/>
+            </linearGradient>
+          </defs>
+          <path d="M22 12 Q36 6 50 12 L63 32 L56 37 L51 27 L51 90 L21 90 L21 27 L16 37 L9 32 Z" fill="url(#jg)" opacity=".88"/>
+          <circle cx="36" cy="9" r="5" fill="#C9A84C" opacity=".75"/>
+          <line x1="36" y1="14" x2="36" y2="90" stroke="rgba(201,168,76,.25)" stroke-width="1"/>
+          <line x1="25" y1="40" x2="47" y2="40" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+          <line x1="23" y1="58" x2="49" y2="58" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="sc sc5">
+        <span class="r">Kejadian 37:3</span>
+        <p>Menurut kebudayaan zaman itu, hanya ayah dan <em>anak sulungnya</em> yang memakai jubah maha indah sebagai simbol garis keturunan dan otoritas warisan.</p>
+      </div>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:13px;color:var(--pg);margin-top:8px;">Kata Ibrani kasih Yakub kepada Yusuf: <strong>אָהֵב (ʾāhēb)</strong> — dalam perfect tense, menandakan kasih yang terus-menerus, tanpa syarat, tak berubah.</p>
+    </div>
+    <div class="card" style="border-color:rgba(106,56,88,.18);">
+      <div class="clbl c5t">Tanda ② — Nama Zafnat-Paaneah</div>
+      <div class="hv" style="padding:10px 4px;">
+        <div class="hb2" style="font-size:26px;color:var(--c5l);">צָפְנַת פַּעְנֵחַ</div>
+        <div class="ht" style="color:var(--c5l);font-size:9px;">ZAFNAT-PAANEAH</div>
+        <div class="hm" style="font-size:12px;">"Ia berfirman — seseorang yang memiliki nama ini akan memelihara kehidupan"</div>
+      </div>
+      <div class="sc sc5">
+        <span class="r">Kejadian 41:45 — Firaun yang memberi nama</span>
+        <p>Firaun melihat Yusuf sebagai tokoh yang dikirim Allah untuk menyelamatkan dunia. Kepercayaan Firaun bukan pada Yusuf — melainkan pada Allah yang bekerja melaluinya (Kej 41:38).</p>
+      </div>
+      <div class="hb" style="margin-top:8px;">
+        <span class="hl">Melampaui Batas Keluarga</span>
+        <p>Tugas anak sulung adalah menunjang kehidupan keluarganya. Yusuf melampaui itu — menjadi penopang seluruh bangsa bahkan dunia (Kej 41:54–57; 50:20). Nama Mesir-nya mengakui fungsi mesianik ini.</p>
+      </div>
+    </div>
+    <div class="card" style="border-color:rgba(106,56,88,.18);">
+      <div class="clbl c5t">Tanda ③ — Berkat Dua Kali Lipat</div>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:13px;color:var(--st2);font-style:italic;margin-bottom:8px;">Ulangan 21:17 — hak anak sulung = 2× bagian warisan</p>
+      <div class="db">
+        <div class="dbr">
+          <div class="dbs">Suku Efraim</div>
+          <div class="dbp">+</div>
+          <div class="dbs">Suku Manasye</div>
+        </div>
+        <div class="dbe">= 2 bagian warisan tanah Kanaan<br>= berkat ganda anak sulung</div>
+      </div>
+      <div class="sc sc5" style="margin-top:8px;">
+        <span class="r">Kejadian 48:5–6</span>
+        <p>"Akulah yang empunya Efraim dan Manasye sama seperti Ruben dan Simeon." Yakub mengangkat 2 cucu Yusuf sebagai anak-anaknya — cara resmi memberi berkat ganda tanpa mengubah silsilah resmi.</p>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:12px;border-color:rgba(106,56,88,.22);">
+    <div class="clbl c5t">Ketiga Tanda Ini Bersama-sama</div>
+    <p>Ketiga tanda ini berasal dari sumber dan konteks berbeda — jubah dari Yakub ayahnya, nama dari Firaun raja Mesir, berkat ganda dari Yakub menjelang ajalnya. Tiga sumber independen yang berbeda era dan konteks, semuanya menunjuk ke arah yang sama: <em>Yusuf adalah anak sulung sejati, pewaris hak perjanjian.</em></p>
+  </div>
+</section>
+
+<!-- SYNTHESIS -->
+<div class="syn">
+  <div class="synbox">
+    <h3>Lima Jalur, Satu Kesimpulan</h3>
+    <div class="sps">
+      <div class="sp sp1"><div class="sn">①</div>Karakter Pelayan</div>
+      <div class="sp sp2"><div class="sn">②</div>Hak Sulung Eksplisit</div>
+      <div class="sp sp3"><div class="sn">③</div>Struktur Ibrani 11</div>
+      <div class="sp sp4"><div class="sn">④</div>Berkat Nāzir</div>
+      <div class="sp sp5"><div class="sn">⑤</div>Tiga Tanda Konkret</div>
+    </div>
+    <p>Park Yoon-sik membangun kelima bukti ini secara bertingkat: karakter hidup, deklarasi tekstual, struktur kanon, padanan linguistis, dan tanda-tanda historis konkret. Ketika lima jenis bukti berbeda semuanya menunjuk ke arah yang sama, kesimpulannya bukan spekulasi — melainkan kepastian.</p>
+    <p style="font-size:13px;color:var(--st2);">1 Tawarikh 5:1–2 · Ibrani 11:22 · Kejadian 49:26 · Ulangan 33:16 · Kejadian 48:5–6</p>
+  </div>
+</div>
+
+<script>
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+const ids=['b1','b2','b3','b4','b5'];
+const dots=document.querySelectorAll('.sd');
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY+window.innerHeight/2;
+  ids.forEach((id,i)=>{
+    const el=document.getElementById(id);
+    if(!el)return;
+    dots[i].classList.toggle('on',y>=el.offsetTop&&y<el.offsetTop+el.offsetHeight);
+  });
+});
+</script>
+</body>
+</html>

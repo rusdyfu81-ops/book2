@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator 692 Tahun — Pertemuan yang Terlupakan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ── */
+:root {
+  --bg:        #0e0c09;
+  --bg2:       #131109;
+  --bg3:       #1a1710;
+  --surface:   #1e1b13;
+  --surface2:  #252016;
+  --border:    rgba(212,87,10,0.18);
+  --border2:   rgba(212,87,10,0.1);
+  --accent:    #D4570A;
+  --accent2:   #f07030;
+  --amber:     #C9A84C;
+  --amber2:    rgba(201,168,76,0.15);
+  --teal:      #17a79d;
+  --teal2:     rgba(23,167,157,0.12);
+  --text:      #e8e0cc;
+  --text2:     #b8a888;
+  --text3:     #7a6a50;
+  --success:   #4caf82;
+  --mono:      'JetBrains Mono', monospace;
+  --serif:     'Crimson Pro', Georgia, serif;
+  --sans:      'Nunito Sans', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 24px 60px;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 60%, rgba(212,87,10,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 30% 20% at 50% 80%, rgba(212,87,10,0.05) 0%, transparent 60%);
+}
+
+/* Flame particles */
+.flame-wrap {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+}
+.fp {
+  position: absolute;
+  width: 2px; height: 2px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: float-up 6s ease-in infinite;
+  opacity: 0;
+}
+.fp:nth-child(1)  { left:48%;  animation-delay:0s;    animation-duration:5s;   width:3px; height:3px; }
+.fp:nth-child(2)  { left:50%;  animation-delay:0.8s;  animation-duration:6.5s; }
+.fp:nth-child(3)  { left:46%;  animation-delay:1.6s;  animation-duration:4.5s; background:var(--amber); }
+.fp:nth-child(4)  { left:52%;  animation-delay:2.4s;  animation-duration:7s;   }
+.fp:nth-child(5)  { left:44%;  animation-delay:3.2s;  animation-duration:5.5s; width:3px; }
+.fp:nth-child(6)  { left:54%;  animation-delay:0.4s;  animation-duration:6s;   background:var(--accent2); }
+.fp:nth-child(7)  { left:49%;  animation-delay:1.2s;  animation-duration:4.8s; }
+.fp:nth-child(8)  { left:51%;  animation-delay:2.0s;  animation-duration:5.8s; background:var(--amber); }
+
+@keyframes float-up {
+  0%   { transform: translateY(0) translateX(0); opacity: 0; }
+  10%  { opacity: 0.8; }
+  80%  { opacity: 0.3; }
+  100% { transform: translateY(-180px) translateX(calc(var(--drift,0px))); opacity: 0; }
+}
+.fp:nth-child(odd)  { --drift:  8px; }
+.fp:nth-child(even) { --drift: -8px; }
+
+.hero-content { position: relative; z-index: 1; max-width: 680px; }
+
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fade-in 0.6s ease 0.2s forwards;
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 10px;
+  opacity: 0;
+  animation: fade-in 0.7s ease 0.4s forwards;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--accent2);
+}
+
+.hero-sub {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  color: var(--text2);
+  font-style: italic;
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fade-in 0.7s ease 0.6s forwards;
+}
+
+.hero-desc {
+  font-size: 0.93rem;
+  color: var(--text2);
+  line-height: 1.75;
+  max-width: 540px;
+  margin: 0 auto 40px;
+  opacity: 0;
+  animation: fade-in 0.7s ease 0.8s forwards;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--accent);
+  color: white;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 13px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  transition: background 0.2s, transform 0.15s;
+  opacity: 0;
+  animation: fade-in 0.7s ease 1.0s forwards;
+}
+.hero-cta:hover { background: var(--accent2); transform: translateY(-1px); }
+.hero-cta .arr { font-size: 1.1em; }
+
+@keyframes fade-in {
+  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+/* ── INSTRUCTION SECTION ── */
+.instr-section {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 80px 24px 40px;
+}
+
+.section-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.instr-title {
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.instr-body {
+  font-size: 0.93rem;
+  color: var(--text2);
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.open-bible-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 22px;
+  margin-bottom: 16px;
+}
+
+.open-bible-title {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 10px;
+}
+
+.open-bible-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.open-bible-list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 0.87rem;
+  color: var(--text2);
+}
+
+.obl-ref {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+  min-width: 100px;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.obl-note { color: var(--text2); line-height: 1.5; }
+
+.rule-note {
+  font-size: 0.83rem;
+  color: var(--text3);
+  font-style: italic;
+  border-left: 2px solid var(--border);
+  padding-left: 14px;
+  margin-bottom: 0;
+}
+
+/* ── CALCULATOR SECTION ── */
+.calc-section {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px 100px;
+}
+
+.step-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+
+.step-card.active {
+  border-color: var(--border);
+}
+
+.step-card.filled {
+  border-color: rgba(76,175,130,0.35);
+}
+
+.step-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 22px 22px 0;
+}
+
+.step-num {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: rgba(212,87,10,0.1);
+  border: 1px solid rgba(212,87,10,0.25);
+  border-radius: 20px;
+  padding: 3px 10px;
+  white-space: nowrap;
+  margin-top: 3px;
+}
+
+.step-card.filled .step-num {
+  color: var(--success);
+  background: rgba(76,175,130,0.1);
+  border-color: rgba(76,175,130,0.3);
+}
+
+.step-title-wrap {}
+.step-title {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+.step-subtitle {
+  font-size: 0.82rem;
+  color: var(--text3);
+  font-style: italic;
+}
+
+.step-body {
+  padding: 16px 22px 22px;
+}
+
+.step-instruction {
+  font-size: 0.88rem;
+  color: var(--text2);
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.step-instruction strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.step-refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.ref-chip {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--amber);
+  background: rgba(201,168,76,0.08);
+  border: 1px solid rgba(201,168,76,0.25);
+  border-radius: 4px;
+  padding: 3px 8px;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.input-label {
+  font-size: 0.82rem;
+  color: var(--text3);
+  min-width: 180px;
+}
+
+.year-input {
+  width: 110px;
+  background: var(--bg3);
+  border: 1.5px solid rgba(212,87,10,0.25);
+  border-radius: 7px;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 9px 12px;
+  text-align: center;
+  transition: border-color 0.2s, background 0.2s;
+  -moz-appearance: textfield;
+}
+.year-input::-webkit-outer-spin-button,
+.year-input::-webkit-inner-spin-button { -webkit-appearance: none; }
+.year-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: #1a1408;
+}
+.year-input.has-value {
+  border-color: rgba(76,175,130,0.5);
+  color: var(--success);
+}
+
+.input-suffix {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--text3);
+}
+
+.step-hint {
+  font-size: 0.8rem;
+  color: var(--text3);
+  font-style: italic;
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+.step-hint a {
+  color: var(--amber);
+  text-decoration: none;
+}
+
+/* ── TOTAL DISPLAY ── */
+.total-display {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 28px 28px;
+  margin-bottom: 28px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.total-display::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.6;
+}
+
+.total-label {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 8px;
+}
+
+.total-value {
+  font-family: var(--mono);
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--text3);
+  line-height: 1;
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+  transition: color 0.4s;
+}
+
+.total-value.active { color: var(--accent2); }
+.total-value.complete { color: var(--accent); }
+
+.total-unit {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--text3);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.total-equation {
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--text3);
+  letter-spacing: 0.05em;
+  min-height: 1.2em;
+  transition: color 0.3s;
+}
+
+.total-equation.active { color: var(--text2); }
+
+/* ── COMPARE BUTTON ── */
+.compare-wrap {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.compare-btn {
+  display: none;
+  background: transparent;
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 12px 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+  transition: all 0.2s;
+}
+.compare-btn.visible { display: inline-block; }
+.compare-btn:hover {
+  background: var(--accent);
+  color: white;
+}
+
+/* ── REVEAL PANEL ── */
+.reveal-panel {
+  display: none;
+  background: var(--surface);
+  border: 1.5px solid rgba(212,87,10,0.4);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 40px;
+  animation: reveal-in 0.5s ease forwards;
+}
+
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal-panel.visible { display: block; }
+
+.reveal-header {
+  background: rgba(212,87,10,0.08);
+  border-bottom: 1px solid rgba(212,87,10,0.2);
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.reveal-icon {
+  font-size: 1.3rem;
+}
+
+.reveal-title-wrap {}
+.reveal-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+.reveal-title {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.reveal-body { padding: 22px; }
+
+.reveal-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.comp-col {
+  background: var(--bg3);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.comp-label {
+  font-family: var(--mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.comp-label.yours { color: var(--teal); }
+.comp-label.park  { color: var(--accent); }
+
+.comp-number {
+  font-family: var(--mono);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.comp-number.yours { color: var(--teal); }
+.comp-number.park  { color: var(--accent); }
+
+.comp-breakdown {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--text3);
+  line-height: 1.6;
+}
+
+.reveal-note {
+  font-size: 0.85rem;
+  color: var(--text2);
+  line-height: 1.7;
+  font-style: italic;
+  border-left: 2px solid rgba(212,87,10,0.3);
+  padding-left: 14px;
+  margin-bottom: 20px;
+}
+
+/* ── REFLECTION SECTION ── */
+.reflection-section {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.refl-title {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+
+.refl-question {
+  font-size: 0.9rem;
+  color: var(--text2);
+  line-height: 1.75;
+  margin-bottom: 14px;
+}
+
+.refl-question em { color: var(--text); font-style: italic; }
+
+.refl-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.refl-option {
+  background: transparent;
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 11px 16px;
+  color: var(--text2);
+  font-size: 0.87rem;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s;
+  font-family: var(--sans);
+}
+.refl-option:hover { border-color: var(--accent); color: var(--text); background: rgba(212,87,10,0.05); }
+.refl-option.selected { border-color: var(--accent); color: var(--text); background: rgba(212,87,10,0.08); }
+
+.refl-response {
+  display: none;
+  font-size: 0.87rem;
+  color: var(--text2);
+  line-height: 1.75;
+  font-style: italic;
+  padding: 12px 16px;
+  background: var(--bg3);
+  border-radius: 8px;
+  border-left: 2px solid var(--accent);
+}
+.refl-response.visible { display: block; }
+
+/* ── DISCLAIMER ── */
+.disclaimer-section {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px 60px;
+}
+
+.disclaimer-box {
+  background: var(--surface);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 10px;
+  padding: 18px 22px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.disc-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 2px; }
+
+.disc-text {
+  font-size: 0.83rem;
+  color: var(--text3);
+  line-height: 1.7;
+}
+
+.disc-text strong { color: var(--amber); font-weight: 600; }
+
+/* ── NAV ── */
+.tool-nav {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 10px 18px;
+  color: var(--text2);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.15s;
+}
+.nav-btn:hover { border-color: var(--accent); color: var(--text); }
+.nav-btn.primary { border-color: var(--accent); color: var(--accent); }
+.nav-btn.primary:hover { background: rgba(212,87,10,0.08); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .reveal-comparison { grid-template-columns: 1fr; }
+  .input-row { flex-direction: column; align-items: flex-start; }
+  .total-value { font-size: 2.6rem; }
+
+  .eco-footer-grid { gap: 6px; }
+  .footer-tool-link { font-size: 0.68rem; padding: 4px 10px; }
+  .tool-nav { flex-direction: column; }
+}
+
+/* ── ECOSYSTEM FOOTER ── */
+.eco-footer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 30px 24px 60px;
+  text-align: center;
+  border-top: 1px solid var(--border2);
+}
+.eco-footer-text {
+  font-size: 0.8rem;
+  color: var(--text2);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+.eco-hub-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+.eco-hub-link:hover { text-decoration: underline; }
+.eco-footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.footer-tool-link {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.73rem;
+  color: var(--text2);
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.footer-tool-link:hover {
+  color: var(--accent);
+  border-color: rgba(212,87,10,0.35);
+  background: rgba(212,87,10,0.06);
+}
+
+/* ── PRINT ── */
+@media print {
+  .no-print, .eco-footer-grid, .tool-nav { display: none !important; }
+  body { background: white; color: #1a1a1a; }
+  .step-card { border: 1px solid #ddd; box-shadow: none; }
+}
+
+.skip-to-content {
+  display:inline-block;
+  margin-top:18px;
+  padding:8px 18px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:20px;
+  color:rgba(255,255,255,0.45);
+  font-family:var(--mono, monospace);
+  font-size:0.72rem;
+  letter-spacing:0.08em;
+  text-decoration:none;
+  transition:all 0.2s;
+}
+.skip-to-content:hover {
+  background:rgba(255,255,255,0.1);
+  color:rgba(255,255,255,0.75);
+}
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="flame-wrap">
+    <div class="fp"></div><div class="fp"></div><div class="fp"></div><div class="fp"></div>
+    <div class="fp"></div><div class="fp"></div><div class="fp"></div><div class="fp"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Ekosistem · Pertemuan yang Terlupakan</div>
+    <h1 class="hero-title">Hitung Sendiri<br><em>692 Tahun</em></h1>
+    <p class="hero-sub">Dari suluh berapi di Kejadian 15 sampai penguburan tulang di Yosua 24</p>
+    <p class="hero-desc">
+      Buku ini berargumen bahwa ada 692 tahun antara Perjanjian Suluh dan penggenapan akhirnya.
+      Tool ini bukan untuk memberitahumu jawabannya. Buka Alkitabmu, isi empat angka dari teks,
+      dan tiba sendiri di angka itu.
+    </p>
+    <a href="#mulai" class="hero-cta">Mulai menghitung <span class="arr">↓</span></a>
+  </div>
+</section>
+
+<!-- INSTRUCTIONS -->
+<section class="instr-section" id="mulai">
+  <div class="section-eyebrow">Sebelum mulai</div>
+  <h2 class="instr-title">Kamu butuh Alkitabmu terbuka</h2>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;margin-top:-4px;">
+    <span style="font-family:var(--mono,monospace);font-size:0.65rem;letter-spacing:0.12em;padding:4px 10px;border:1px solid rgba(212,87,10,0.3);border-radius:4px;color:var(--accent,#D4570A);background:rgba(212,87,10,0.06);">📖 Buku hal. 63–66 · Bab 4 — Waktu Perjanjian Suluh Dibuat</span>
+    <span style="font-family:var(--mono,monospace);font-size:0.65rem;letter-spacing:0.12em;padding:4px 10px;border:1px solid rgba(212,87,10,0.3);border-radius:4px;color:var(--accent,#D4570A);background:rgba(212,87,10,0.06);">📖 Buku hal. 406–411 · Bab 15 — Penggenapan Nubuat</span>
+  </div>
+  <p class="instr-body">
+    Empat langkah di bawah ini hanya bisa diisi jika kamu membuka teks. Angka-angkanya ada di sana —
+    bukan di kepalamu, bukan di tool ini. Panduan per langkah akan menunjuk ke ayat yang tepat.
+  </p>
+
+  <div class="open-bible-box">
+    <div class="open-bible-title">Siapkan teks-teks ini</div>
+    <ul class="open-bible-list">
+      <li>
+        <span class="obl-ref">Kej 12:4</span>
+        <span class="obl-note">Usia Abraham saat meninggalkan Haran — titik awal perhitungan</span>
+      </li>
+      <li>
+        <span class="obl-ref">Kej 16:3</span>
+        <span class="obl-note">Berapa tahun Abraham sudah di Kanaan saat mengambil Hagar?</span>
+      </li>
+      <li>
+        <span class="obl-ref">Kej 50:26</span>
+        <span class="obl-note">Usia Yusuf saat meninggal</span>
+      </li>
+      <li>
+        <span class="obl-ref">Kel 12:40–41</span>
+        <span class="obl-note">Berapa tahun Israel tinggal di Mesir?</span>
+      </li>
+      <li>
+        <span class="obl-ref">Yos 14:7, 10</span>
+        <span class="obl-note">Usia Kaleb saat mengintai dan saat menerima tanah — untuk menghitung lama penaklukan</span>
+      </li>
+      <li>
+        <span class="obl-ref">Yos 24:32</span>
+        <span class="obl-note">Di mana tulang Yusuf akhirnya dikuburkan?</span>
+      </li>
+    </ul>
+  </div>
+
+  <p class="rule-note">
+    Catatan: angka-angka yang kamu masukkan mungkin tidak persis sama dengan hitungan buku ini —
+    karena langkah 1 dan 2 memerlukan satu keputusan tafsiran kecil. Itu bukan masalah.
+    Kamu akan melihat perbedaannya di akhir.
+  </p>
+</section>
+
+<!-- CALCULATOR -->
+<section class="calc-section" id="konten">
+
+  <!-- STEP 1 -->
+  <div class="step-card" id="card-1">
+    <div class="step-header">
+      <span class="step-num">Langkah 1</span>
+      <div class="step-title-wrap">
+        <div class="step-title">Kapan Perjanjian Suluh dibuat?</div>
+        <div class="step-subtitle">Tahun kejadian — dalam SM</div>
+      </div>
+    </div>
+    <div class="step-body">
+      <p class="step-instruction">
+        Buka <strong>Kejadian 12:4</strong> — berapa usia Abraham saat meninggalkan Haran?<br>
+        Lalu buka <strong>Kejadian 16:3</strong> — berapa tahun Abraham sudah di Kanaan saat Hagar diambil?<br>
+        Perjanjian Suluh (Kej 15) terjadi <em>sebelum</em> Hagar diambil. Jadi: usia Abraham saat Kej 15 =
+        usia saat berangkat + tahun di Kanaan sebelum Kej 16:3, dikurangi sedikit.
+        <br><br>
+        Dalam sistem buku ini: Abraham <strong>84 tahun</strong> saat Kej 15 (75 + 10 − 1).
+        Lahir 2166 SM → Perjanjian Suluh = <strong>2166 − 84 = 2082 SM</strong>.
+        <br>Masukkan tahun yang kamu hitung:
+      </p>
+      <div class="step-refs">
+        <span class="ref-chip">Kej 12:4</span>
+        <span class="ref-chip">Kej 16:3</span>
+        <span class="ref-chip">Kej 15:1–21</span>
+      </div>
+      <div class="input-row">
+        <span class="input-label">Tahun Perjanjian Suluh:</span>
+        <input type="number" class="year-input" id="input-1"
+          placeholder="?????"
+          min="1800" max="2500"
+          oninput="onInput(1, this)">
+        <span class="input-suffix">SM</span>
+      </div>
+      <p class="step-hint">Dalam sistem buku ini: 2082 SM. Sistem lain mungkin berbeda — masukkan hitunganmu sendiri.</p>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step-card" id="card-2">
+    <div class="step-header">
+      <span class="step-num">Langkah 2</span>
+      <div class="step-title-wrap">
+        <div class="step-title">Kapan Yusuf meninggal?</div>
+        <div class="step-subtitle">Akhir garis perjanjian aktif sebelum Eksodus</div>
+      </div>
+    </div>
+    <div class="step-body">
+      <p class="step-instruction">
+        Buka <strong>Kejadian 41:46</strong> — berapa usia Yusuf saat mulai melayani Firaun?<br>
+        Buka <strong>Kejadian 45:6</strong> — sudah berapa tahun kelaparan saat Yusuf menyatakan diri?<br>
+        Buka <strong>Kejadian 47:9</strong> — berapa usia Yakub saat turun ke Mesir? Yakub lahir saat Yusuf berusia...<br>
+        Buka <strong>Kejadian 50:26</strong> — berapa usia Yusuf saat meninggal?
+        <br><br>
+        Dari usia + tahun lahir Yusuf, kamu bisa hitung tahun wafatnya.
+        Dalam sistem buku ini: Yusuf lahir <strong>1916 SM</strong>, wafat usia 110 tahun → <strong>1806 SM</strong>.
+      </p>
+      <div class="step-refs">
+        <span class="ref-chip">Kej 41:46</span>
+        <span class="ref-chip">Kej 45:6</span>
+        <span class="ref-chip">Kej 47:9</span>
+        <span class="ref-chip">Kej 50:26</span>
+      </div>
+      <div class="input-row">
+        <span class="input-label">Tahun Yusuf meninggal:</span>
+        <input type="number" class="year-input" id="input-2"
+          placeholder="?????"
+          min="1700" max="2000"
+          oninput="onInput(2, this)">
+        <span class="input-suffix">SM</span>
+      </div>
+      <p class="step-hint">Dalam sistem buku ini: 1806 SM. Ini 276 tahun setelah Perjanjian Suluh (2082 − 1806 = 276).</p>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step-card" id="card-3">
+    <div class="step-header">
+      <span class="step-num">Langkah 3</span>
+      <div class="step-title-wrap">
+        <div class="step-title">Kapan Eksodus?</div>
+        <div class="step-subtitle">Keluarnya Israel dari Mesir</div>
+      </div>
+    </div>
+    <div class="step-body">
+      <p class="step-instruction">
+        Buka <strong>Keluaran 12:40–41</strong> — berapa tahun Israel tinggal di Mesir?<br>
+        Dari angka ini dan titik mulai (kapan keluarga Yakub turun ke Mesir),
+        kamu bisa menghitung tahun Eksodus.
+        <br><br>
+        Cara lain: buka <strong>1 Raja-raja 6:1</strong> — ada angka 480 tahun antara Eksodus
+        dan tahun keempat Salomo (966 SM). Hitung mundur: 966 + 480 = ?
+        <br><br>
+        Kedua jalur ini seharusnya menghasilkan angka yang sama (atau hampir sama).
+      </p>
+      <div class="step-refs">
+        <span class="ref-chip">Kel 12:40–41</span>
+        <span class="ref-chip">1 Raj 6:1</span>
+        <span class="ref-chip">Kej 46:6</span>
+      </div>
+      <div class="input-row">
+        <span class="input-label">Tahun Eksodus:</span>
+        <input type="number" class="year-input" id="input-3"
+          placeholder="?????"
+          min="1200" max="1600"
+          oninput="onInput(3, this)">
+        <span class="input-suffix">SM</span>
+      </div>
+      <p class="step-hint">Dalam sistem buku ini: 1446 SM. Ada juga sarjana yang menempatkan Eksodus sekitar 1270 SM — masukkan yang kamu temukan dari teks.</p>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step-card" id="card-4">
+    <div class="step-header">
+      <span class="step-num">Langkah 4</span>
+      <div class="step-title-wrap">
+        <div class="step-title">Kapan tulang Yusuf dikuburkan?</div>
+        <div class="step-subtitle">Titik akhir perjalanan 692 tahun</div>
+      </div>
+    </div>
+    <div class="step-body">
+      <p class="step-instruction">
+        Buka <strong>Keluaran 13:19</strong> — siapa yang membawa tulang Yusuf saat Eksodus?<br>
+        Buka <strong>Yosua 24:32</strong> — di mana tulang itu akhirnya dikuburkan?<br>
+        Sekarang: berapa tahun antara Eksodus (Langkah 3) dan penguburan tulang?
+        <br><br>
+        Untuk menghitungnya: 40 tahun padang gurun (Bil 14:34) + lama penaklukan Kanaan.<br>
+        Buka <strong>Yosua 14:7 dan 14:10</strong> — Kaleb mengintai saat berusia 40 tahun,
+        dan saat menerima tanah ia berusia 85 tahun. Jarak antara pengintaian dan pembagian tanah = lama penaklukan.
+      </p>
+      <div class="step-refs">
+        <span class="ref-chip">Kel 13:19</span>
+        <span class="ref-chip">Yos 24:32</span>
+        <span class="ref-chip">Bil 14:34</span>
+        <span class="ref-chip">Yos 14:7, 10</span>
+      </div>
+      <div class="input-row">
+        <span class="input-label">Tahun tulang dikuburkan:</span>
+        <input type="number" class="year-input" id="input-4"
+          placeholder="?????"
+          min="1200" max="1500"
+          oninput="onInput(4, this)">
+        <span class="input-suffix">SM</span>
+      </div>
+      <p class="step-hint">
+        Dalam sistem buku ini: Eksodus 1446 SM + 40 th padang gurun + 6 th penaklukan awal = penguburan sekitar 1390 SM.
+        Kaleb berusia 79 tahun saat masuk (Yos 14:7 = 40 saat intai, Kel baru + 39 th) dan 85 saat mendapat tanah → selisih 6 th penaklukan (buku ini menyebut 16 th total, Yos 14:10).
+      </p>
+    </div>
+  </div>
+
+  <!-- TOTAL DISPLAY -->
+  <div class="total-display">
+    <div class="total-label">Selisih yang kamu hitung</div>
+    <div class="total-value" id="total-display">—</div>
+    <div class="total-unit">tahun</div>
+    <div class="total-equation" id="total-equation">Isi keempat langkah untuk melihat hasilmu</div>
+  </div>
+
+  <!-- COMPARE BUTTON -->
+  <div class="compare-wrap">
+    <button class="compare-btn" id="compare-btn" onclick="showReveal()">
+      Bandingkan dengan hitungan buku ini →
+    </button>
+  </div>
+
+  <!-- REVEAL PANEL -->
+  <div class="reveal-panel" id="reveal-panel">
+    <div class="reveal-header">
+      <span class="reveal-icon">🔥</span>
+      <div class="reveal-title-wrap">
+        <div class="reveal-eyebrow">Hitungan Buku Ini · Kategori B</div>
+        <div class="reveal-title">692 tahun — dari suluh berapi sampai tulang yang dikuburkan</div>
+      </div>
+    </div>
+    <div class="reveal-body">
+
+      <div class="reveal-comparison">
+        <div class="comp-col">
+          <div class="comp-label yours">Hitunganmu</div>
+          <div class="comp-number yours" id="reveal-yours">—</div>
+          <div class="comp-breakdown" id="reveal-yours-breakdown">—</div>
+        </div>
+        <div class="comp-col">
+          <div class="comp-label park">Hitungan Buku</div>
+          <div class="comp-number park">692</div>
+          <div class="comp-breakdown">
+            2082 SM (Perjanjian Suluh)<br>
+            − 1390 SM (Penguburan tulang)<br>
+            = 692 tahun
+          </div>
+        </div>
+      </div>
+
+      <p class="reveal-note">
+        Perbedaan antara hitunganmu dan hitungan buku ini kemungkinan ada di Langkah 1 (usia Abraham saat Kej 15)
+        atau Langkah 4 (lama penaklukan Kanaan). Keduanya memerlukan keputusan tafsiran kecil —
+        inilah yang disebut <strong>Kategori B</strong>: bisa diverifikasi dari teks, tapi tidak bisa
+        dihitung secara mekanis tanpa asumsi tambahan.
+      </p>
+
+      <!-- Breakdown Park -->
+      <div style="background:var(--bg3);border-radius:8px;padding:16px 18px;margin-bottom:20px;">
+        <div style="font-family:var(--mono);font-size:0.63rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;">Rincian Sistem Kronologi</div>
+        <div style="font-family:var(--mono);font-size:0.82rem;color:var(--text2);line-height:2;">
+          Perjanjian Suluh (2082 SM) — Kej 12:4 + 16:3<br>
+          <span style="color:var(--text3);font-size:0.75rem;">↓ 276 tahun</span><br>
+          Kematian Yusuf (1806 SM) — Kej 50:26<br>
+          <span style="color:var(--text3);font-size:0.75rem;">↓ 360 tahun</span><br>
+          Eksodus (1446 SM) — 1 Raj 6:1 + Kel 12:40<br>
+          <span style="color:var(--text3);font-size:0.75rem;">↓ 40 tahun padang gurun — Bil 14:34</span><br>
+          Masuk Kanaan (1406 SM)<br>
+          <span style="color:var(--text3);font-size:0.75rem;">↓ 16 tahun penaklukan — Yos 14:7,10</span><br>
+          Penguburan tulang Yusuf (1390 SM) — Yos 24:32<br>
+          <span style="color:var(--accent);font-size:0.9rem;font-weight:700;">= 2082 − 1390 = 692 tahun</span>
+        </div>
+      </div>
+
+      <!-- Reflection -->
+      <div class="reflection-section">
+        <div class="refl-title">Setelah kamu tiba di angka ini —</div>
+        <p class="refl-question">
+          Buku ini melihat 692 tahun ini bukan sebagai kebetulan sejarah, melainkan sebagai bukti
+          bahwa Allah menggenapi perjanjian-Nya dengan presisi yang bisa diperiksa.
+          <em>Apa yang kamu rasakan setelah menghitung sendiri?</em>
+        </p>
+        <div class="refl-options">
+          <button class="refl-option" onclick="selectRefl(this, 'a')">
+            Angka ini memang terasa signifikan — ada sesuatu yang berbeda saat menghitungnya sendiri
+          </button>
+          <button class="refl-option" onclick="selectRefl(this, 'b')">
+            Angkanya menarik, tapi aku masih belum yakin dengan asumsi kronologis buku ini
+          </button>
+          <button class="refl-option" onclick="selectRefl(this, 'c')">
+            Aku tidak yakin angka ini membuktikan apa-apa — tapi prosesnya membantu aku memahami buku ini lebih baik
+          </button>
+        </div>
+        <div class="refl-response" id="refl-resp-a">
+          Itulah yang disebut dalam buku ini sebagai "pertemuan melalui firman" — bukan cukup membaca tentang
+          perjanjian, tapi masuk ke dalam logikanya sendiri. Jika pengalaman ini membuat kamu ingin
+          membaca Kejadian 15 dan Yosua 24 berdampingan — itu adalah undangan yang sengaja dirancang di sini.
+        </div>
+        <div class="refl-response" id="refl-resp-b">
+          Respons yang jujur — dan sehat. Sistem kronologi buku ini memang memerlukan beberapa keputusan tafsiran
+          yang tidak semua sarjana setujui. Apa yang bisa kamu bawa dari perhitungan ini adalah pemahaman
+          tentang <em>bagaimana</em> buku ini membangun argumennya — dan di mana titik-titik yang masih
+          bisa diperdebatkan.
+        </div>
+        <div class="refl-response" id="refl-resp-c">
+          Itu sudah cukup — dan mungkin itulah yang paling penting. Penulisnya sendiri menulis bahwa
+          angka bukan tujuan akhir, melainkan cara membuka mata terhadap kesetiaan Allah yang bekerja
+          dalam sejarah yang panjang. Proses menghitung sudah mengajarkan sesuatu tentang teks
+          yang tidak bisa kamu dapat hanya dengan membaca.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- DISCLAIMER -->
+<section class="disclaimer-section">
+  <div class="disclaimer-box">
+    <span class="disc-icon">⚖</span>
+    <p class="disc-text">
+      <strong>Kategori B — sistem kronologi buku ini.</strong>
+      Kronologi yang digunakan di sini adalah sistem yang dibangun buku ini di atas
+      pembacaan literal 1 Raja-raja 6:1 dan beberapa keputusan tafsiran lain.
+      Banyak sarjana Injili mendukung Eksodus 1446 SM, tapi ada juga yang menempatkannya di abad ke-13 SM.
+      Angka 692 valid dalam sistem buku ini — tapi bukan satu-satunya cara membaca kronologi alkitabiah.
+      Perbedaan dalam hitunganmu tidak berarti kamu salah.
+    </p>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav class="tool-nav">
+  <a href="reading-companion.html#c6" class="nav-btn">← RC Bab 6 · Dor &amp; Generasi</a>
+  <a href="reading-companion.html#c15" class="nav-btn">← RC Bab 15 · Verifikasi</a>
+  <a href="perjanjian-suluh-genesis15.html" class="nav-btn primary">Perjanjian Suluh Kej 15 →</a>
+  <a href="empat-generasi-iman.html" class="nav-btn">Empat Generasi →</a>
+  <a href="timeline-suluh-kanaan.html" class="nav-btn">Timeline →</a>
+  <a href="index.html" class="nav-btn">Hub</a>
+</nav>
+
+<footer class="eco-footer">
+  <div class="eco-footer-text">
+    <em>Pertemuan yang Terlupakan</em> · Ekosistem Digital Buku 2<br>
+    <a href="index.html" class="eco-hub-link">← Hub Utama</a>
+  </div>
+  <div class="eco-footer-grid">
+    <a class="footer-tool-link" href="reading-companion.html">📖 Reading Companion</a>
+    <a class="footer-tool-link" href="perjanjian-suluh-genesis15.html">🔥 Perjanjian Suluh</a>
+    <a class="footer-tool-link" href="empat-generasi-iman.html">👤 Empat Generasi</a>
+    <a class="footer-tool-link" href="timeline-suluh-kanaan.html">📜 Timeline</a>
+    <a class="footer-tool-link" href="42-camps.html">⛺ 42 Perkemahan</a>
+    <a class="footer-tool-link" href="cermin-setelah-buku.html">🪞 Cermin</a>
+  </div>
+</footer>
+
+<script>
+const vals = { 1: null, 2: null, 3: null, 4: null };
+
+function onInput(step, el) {
+  const v = parseInt(el.value);
+  if (!isNaN(v) && v > 0) {
+    vals[step] = v;
+    el.classList.add('has-value');
+    document.getElementById('card-' + step).classList.add('filled');
+    document.getElementById('card-' + step).classList.remove('active');
+  } else {
+    vals[step] = null;
+    el.classList.remove('has-value');
+    document.getElementById('card-' + step).classList.remove('filled');
+  }
+  recalc();
+}
+
+function recalc() {
+  const filled = Object.values(vals).filter(v => v !== null).length;
+  const disp = document.getElementById('total-display');
+  const eq   = document.getElementById('total-equation');
+  const btn  = document.getElementById('compare-btn');
+
+  // Highlight active card
+  for (let i = 1; i <= 4; i++) {
+    const card = document.getElementById('card-' + i);
+    if (vals[i] === null) {
+      card.classList.add('active');
+      break;
+    }
+  }
+
+  if (vals[1] && vals[4]) {
+    const diff = vals[1] - vals[4];
+    disp.textContent = diff > 0 ? diff : '—';
+    disp.className = 'total-value ' + (filled === 4 ? 'complete' : 'active');
+    eq.className = 'total-equation active';
+
+    const parts = [];
+    if (vals[1]) parts.push(vals[1] + ' SM');
+    if (vals[4]) parts.push(vals[4] + ' SM');
+    eq.textContent = parts.length === 2 ? `${vals[1]} − ${vals[4]} = ${diff}` : '...';
+  } else {
+    disp.textContent = '—';
+    disp.className = 'total-value';
+    eq.className = 'total-equation';
+    eq.textContent = 'Isi Langkah 1 dan 4 untuk melihat selisih';
+  }
+
+  if (filled === 4) {
+    btn.classList.add('visible');
+  }
+}
+
+function showReveal() {
+  const panel = document.getElementById('reveal-panel');
+  panel.classList.add('visible');
+  document.getElementById('compare-btn').style.display = 'none';
+
+  // Fill "yours" column
+  const diff = vals[1] && vals[4] ? vals[1] - vals[4] : null;
+  document.getElementById('reveal-yours').textContent = diff !== null ? diff : '—';
+  document.getElementById('reveal-yours-breakdown').textContent =
+    vals[1] && vals[4]
+      ? `${vals[1]} SM (Langkah 1)\n− ${vals[4]} SM (Langkah 4)\n= ${diff} tahun`
+      : '—';
+
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function selectRefl(btn, key) {
+  document.querySelectorAll('.refl-option').forEach(b => b.classList.remove('selected'));
+  document.querySelectorAll('.refl-response').forEach(r => r.classList.remove('visible'));
+  btn.classList.add('selected');
+  document.getElementById('refl-resp-' + key).classList.add('visible');
+}
+
+// Restore from localStorage
+window.addEventListener('DOMContentLoaded', function() {
+  try {
+    for (let i = 1; i <= 4; i++) {
+      const saved = localStorage.getItem('sp-buku2-kalk692-step' + i);
+      if (saved) {
+        const el = document.getElementById('input-' + i);
+        el.value = saved;
+        onInput(i, el);
+      }
+    }
+  } catch(e) {}
+});
+
+// Save to localStorage on change
+for (let i = 1; i <= 4; i++) {
+  document.getElementById('input-' + i).addEventListener('change', function() {
+    try { localStorage.setItem('sp-buku2-kalk692-step' + i, this.value); } catch(e) {}
+  });
+}
+</script>
+</body>
+</html>
